@@ -3,7 +3,7 @@
 
 **Document Version:** 1.0  
 **Status:** Draft for Capstone Review  
-**Prepared By:** [Team Name / Authors]  
+**Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
 **Last Updated:** 2026-10-28
 
@@ -404,4 +404,4 @@ The project team should resolve and document these decisions during requirements
 
 | Version | Date | Description |
 |---|---|---|
-| 1.0 | 2026-10-28 | Initial SRS draft with makeup requirements |
+| 1.0 | 2026-10-29 | Initial SRS draft with makeup requirements |
