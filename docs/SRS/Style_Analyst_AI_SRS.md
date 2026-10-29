@@ -5,7 +5,7 @@
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
-**Last Updated:** 2026-10-28
+**Last Updated:** 2026-10-29
 
 ---
 
@@ -55,6 +55,7 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 | SRS | Software Requirements Specification |
 | Seasonal color analysis | A styling framework that groups color characteristics into seasonal palettes and subsets |
 | Style profile | A collection of user-provided preferences and analysis results used to personalize recommendations |
+| MVP | Minimum Viable Product |
 
 ### 1.5 Requirement Language
 
