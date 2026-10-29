@@ -1,0 +1,407 @@
+# Software Requirements Specification (SRS)
+## Personalized Style AI
+
+**Document Version:** 1.0  
+**Status:** Draft for Capstone Review  
+**Prepared By:** [Team Name / Authors]  
+**Course:** Senior Software Engineering Capstone (SWEG)  
+**Last Updated:** 2026-10-28
+
+---
+
+## Document Purpose
+
+This Software Requirements Specification (SRS) defines the intended functional and nonfunctional requirements for Personalized Style AI. It is intended to guide design, implementation, testing, and evaluation. Requirements marked as stretch goals are optional unless the project team formally moves them into the committed scope.
+
+## Table of Contents
+
+1. [Introduction](#1-introduction)
+2. [Overall Description](#2-overall-description)
+3. [Functional Requirements](#3-functional-requirements)
+4. [Nonfunctional Requirements](#4-nonfunctional-requirements)
+5. [Stretch Goals](#5-stretch-goals)
+6. [Acceptance and Verification Notes](#6-acceptance-and-verification-notes)
+7. [Open Questions](#7-open-questions)
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+This document specifies the requirements for Personalized Style AI, an application that provides personalized style, clothing, hair, and makeup recommendations. The SRS establishes a shared understanding of expected system behavior and provides a basis for implementation and testing.
+
+### 1.2 Scope
+
+Personalized Style AI is intended to help users explore personal style recommendations using optional photographs, body measurements, user preferences, occasion details, and location-based weather information. The system may combine computer vision, color analysis, recommendation logic, and conversational AI to provide context-aware suggestions.
+
+The system is intended to offer styling guidance, not medical advice or objective judgments about a person's attractiveness. Analysis results are estimates and may vary with image quality, lighting, camera angle, and other factors.
+
+### 1.3 Intended Users
+
+- Users seeking personalized clothing, hair, color, and makeup suggestions.
+- Users seeking outfit recommendations for a particular occasion or weather condition.
+- Project developers, testers, and maintainers responsible for implementing and evaluating the application.
+
+### 1.4 Definitions and Acronyms
+
+| Term | Definition |
+|---|---|
+| AI | Artificial Intelligence |
+| API | Application Programming Interface |
+| CV | Computer Vision |
+| FR | Functional Requirement |
+| NFR | Nonfunctional Requirement |
+| SRS | Software Requirements Specification |
+| Seasonal color analysis | A styling framework that groups color characteristics into seasonal palettes and subsets |
+| Style profile | A collection of user-provided preferences and analysis results used to personalize recommendations |
+
+### 1.5 Requirement Language
+
+The word **shall** indicates a required behavior. The word **should** indicates a recommended behavior that may be prioritized based on scope. Items in Section 5 are stretch goals and are not committed MVP requirements unless approved by the project team.
+
+---
+
+## 2. Overall Description
+
+### 2.1 Product Perspective
+
+The application is expected to include a user interface, backend application logic, a data store, image-analysis functionality, a recommendation engine, and integrations such as a weather service. The final architecture and technology stack will be selected during design.
+
+### 2.2 Product Functions
+
+At a high level, the system is expected to:
+- Create and maintain user profiles.
+- Accept facial and full-body images and/or user-entered measurements.
+- Estimate color characteristics, facial features, and styling-related body proportions.
+- Recommend hairstyles, hair colors, makeup, clothing, and complete outfits.
+- Use occasion, preferences, and weather information to contextualize recommendations.
+- Explain recommendations and communicate uncertainty.
+- Protect personal information and uploaded images.
+
+### 2.3 User Characteristics
+
+Users may have different levels of familiarity with color analysis, clothing terminology, cosmetics, and styling. The interface should use understandable language and explain specialized terms when practical.
+
+### 2.4 Assumptions and Constraints
+
+- Users will provide images or measurements voluntarily.
+- Image-based results depend on input quality and may not always be reliable.
+- Weather-aware recommendations depend on access to a suitable weather data source.
+- External AI models and APIs may have usage limits, cost, latency, or availability constraints.
+- Development time and available computing resources may require prioritizing core features over stretch goals.
+- The system should support a broad range of appearances, styles, and user preferences without assuming a single ideal appearance.
+
+---
+
+## 3. Functional Requirements
+
+### 3.1 Accounts and User Profiles
+
+#### FR-01 — User Account Creation
+The system shall allow a user to create an account and log in and log out.
+
+#### FR-02 — User Profile
+The system shall allow users to provide and update optional profile information, including:
+- Age range, if needed for the intended features.
+- Gender or style preferences, if the user chooses to provide them.
+- Height and body measurements.
+- Preferred clothing sizes.
+- Preferred styles and clothing preferences.
+- Budget.
+- Favorite colors.
+- Location or preferred weather location.
+
+The system shall not require optional profile information that is not necessary for the requested feature.
+
+### 3.2 Image Input and Processing
+
+#### FR-03 — Image Upload
+The system shall allow users to submit facial/portrait images and full-body images for supported analyses.
+
+#### FR-04 — Image Quality Validation
+The system shall check uploaded images for supported file type, size, and basic quality requirements. If an image is unsuitable for a requested analysis, the system shall explain the issue and ask the user to provide another image or use an alternative input method where available.
+
+#### FR-05 — Image Preprocessing
+The system shall preprocess images as needed for analysis. Processing may include resizing, cropping, face detection, pose/body detection, and lighting or blur checks.
+
+#### FR-06 — Visual Feature Detection
+Where supported by the selected models or libraries, the system shall extract relevant visual features such as facial landmarks, hair regions, skin regions, body landmarks, and clothing regions.
+
+### 3.3 Facial and Hair Recommendations
+
+#### FR-07 — Facial Feature Analysis
+The system shall estimate relevant facial characteristics, such as face shape, and distinguish estimated characteristics from styling recommendations.
+
+#### FR-08 — Hair Recommendations
+The system shall recommend hair colors and haircuts/styles based on available analysis results, the user's color palette, and stated preferences.
+
+#### FR-09 — Eyebrow Recommendations
+The system shall recommend eyebrow shapes or grooming styles based on estimated facial characteristics and user preferences. Recommendations may describe features such as arch, thickness, length, and overall shape.
+
+#### FR-10 — Eyelash Recommendations
+The system shall recommend eyelash styles based on the user's preferences and, where supported, estimated eye shape. Suggestions may include natural, wispy, curled, voluminous, or length-focused styles.
+
+#### FR-11 — Eyewear Recommendations
+The system should recommend glasses or frame shapes based on estimated facial characteristics and user preferences.
+
+### 3.4 Personal Color Analysis
+
+#### FR-12 — Personal Color Analysis
+The system shall analyze a suitable facial photograph to estimate the user's personal color characteristics and generate a palette. The analysis should consider undertone/hue, value (lightness or depth), and chroma (mutedness or clarity).
+
+#### FR-13 — Seasonal Palette Classification
+The system shall support seasonal color analysis using the following seasons and subsets, subject to the selected analysis method:
+
+- **Spring:** Light, Warm/True, Bright/Clear
+- **Summer:** Light, Cool/True, Soft
+- **Autumn:** Soft, Warm/True, Deep/Dark
+- **Winter:** Deep/Dark, Cool/True, Bright/Clear
+
+The system shall communicate that seasonal classification is a styling estimate rather than a definitive measurement.
+
+#### FR-14 — Color Palette and Metal Suggestions
+The system shall present recommended colors and may identify colors that are less likely to harmonize with the estimated palette. It shall provide guidance on silver, gold, or other metal tones when supported by the analysis method.
+
+#### FR-15 — Color-Based Recommendations
+The system shall use the user's estimated color palette when generating relevant clothing, outfit, hair-color, and makeup recommendations.
+
+### 3.5 Makeup Recommendations
+
+#### FR-16 — Personalized Makeup Recommendations
+The system shall provide optional makeup recommendations based on the user's estimated color palette, stated preferences, and relevant facial characteristics. Users shall be able to skip makeup recommendations.
+
+#### FR-17 — Foundation and Concealer Color Guidance
+The system should provide general foundation and concealer shade guidance based on available image analysis and user-provided information. The system shall communicate that photographs may not reliably determine an exact commercial product shade, especially when lighting or camera processing affects color.
+
+#### FR-18 — Blush and Bronzer Recommendations
+The system shall recommend blush and bronzer color families based on the user's estimated palette and preferences. Suggestions may include peach, coral, rose, mauve, berry, terracotta, or other relevant color families. The system may also suggest placement or finish when supported by the design.
+
+#### FR-19 — Eyeshadow Color Recommendations
+The system shall recommend eyeshadow color families and combinations based on the user's estimated palette, eye color if provided or reliably supported, occasion, and preferences. Suggestions may include neutral, warm, cool, muted, bright, or deeper shades.
+
+#### FR-20 — Eyeliner Recommendations
+The system should recommend eyeliner colors and styles based on the user's palette, preferences, and intended look. Suggestions may include brown or black liner, colored liner, and subtle or dramatic application styles.
+
+#### FR-21 — Lip Color Recommendations
+The system shall recommend lipstick, lip gloss, or lip tint color families based on the user's estimated palette, preferences, and occasion. Recommendations may include nude, pink, rose, coral, red, berry, mauve, or brown tones as appropriate.
+
+#### FR-22 — Makeup Finish and Intensity
+The system should recommend makeup finishes or intensity levels where relevant, such as matte, satin, shimmer, dewy, natural, soft glam, or dramatic. Recommendations shall take the requested occasion and user preferences into account.
+
+#### FR-23 — Makeup Shape and Placement Guidance
+Where supported, the system should provide optional guidance for makeup shape or placement, such as eyeshadow placement, eyeliner shape, blush placement, contour placement, and highlight placement. The system shall present these as optional styling suggestions rather than rules users must follow.
+
+#### FR-24 — Occasion-Aware Makeup
+The system shall consider the requested occasion when generating makeup recommendations. For example, the system may suggest different levels of intensity for everyday wear, professional settings, parties, weddings, or formal events.
+
+#### FR-25 — Makeup Explanation and Alternatives
+The system shall explain the main factors behind a makeup recommendation and, where practical, offer alternatives for different preferences, intensity levels, or budgets.
+
+### 3.6 Body Analysis and Clothing Recommendations
+
+#### FR-26 — Body Shape Analysis
+The system shall allow users to provide a full-body photograph or body measurements to estimate a styling-related body-shape classification. Potential categories include rectangle, triangle/pear, inverted triangle, hourglass, and oval/apple.
+
+The system shall describe these categories as styling classifications, not objective judgments about a user's body.
+
+#### FR-27 — Clothing Recommendations
+The system shall recommend clothing characteristics based on available body-shape information and preferences, including cuts, silhouettes, necklines, pant styles, skirt/dress styles, jacket styles, patterns, layering, and proportions.
+
+#### FR-28 — Clothing Alternatives
+The system should offer alternatives rather than presenting clothing styles as universally unsuitable. Recommendations shall be phrased in a respectful, preference-oriented manner.
+
+### 3.7 Integrated Personalization
+
+#### FR-29 — Unified Style Profile
+The system shall combine available analysis results and user preferences into a unified style profile. This may include color palette, estimated face shape, styling-related body shape, hair preferences, makeup preferences, clothing preferences, budget, and feedback.
+
+#### FR-30 — Cross-Feature Recommendations
+The system shall use multiple relevant attributes when generating recommendations. For example, outfit recommendations should consider available color analysis, body-shape information, style preferences, occasion, and weather rather than relying on only one attribute.
+
+### 3.8 Occasion and Weather
+
+#### FR-31 — Occasion Input
+The system shall allow users to specify an occasion or context, such as a job interview, business meeting, wedding, date, party, casual day, school, gym, vacation, outdoor event, or formal event.
+
+#### FR-32 — Occasion-Aware Outfit Recommendations
+The system shall adjust outfit recommendations based on the requested occasion, including relevant formality, user preferences, available color analysis, body-shape information, and available clothing items.
+
+#### FR-33 — Location Input
+The system shall allow users to enter a location or select a saved location for weather-based recommendations.
+
+#### FR-34 — Weather Integration
+The system shall retrieve relevant weather information for the selected location and requested date/time when a suitable weather service is available. Relevant information may include temperature, feels-like temperature, precipitation probability, wind, humidity, and general conditions.
+
+#### FR-35 — Weather-Aware Recommendations
+The system shall consider available weather information when generating outfit recommendations. If weather information cannot be retrieved, the system shall indicate that weather data is unavailable and continue without it when practical.
+
+### 3.9 Conversational Assistant and Explanations
+
+#### FR-36 — Natural-Language Style Assistant
+The system shall allow users to request styling recommendations using natural language, such as asking what to wear to an event or which hair or makeup colors may suit their preferences.
+
+#### FR-37 — Follow-Up Questions
+When required information is missing or ambiguous, the system should ask a relevant follow-up question rather than making an unsupported assumption.
+
+#### FR-38 — Recommendation Explanations
+The system shall explain the main factors used to produce a recommendation, such as color palette, stated preferences, occasion, weather, or available measurements.
+
+### 3.10 Clothing Catalog and Outfits
+
+#### FR-39 — Clothing Item Database
+If a clothing catalog is implemented, the system shall store relevant item attributes such as category, color, pattern, material, style, formality, season, price, brand, and sizing or gender/unisex information where available.
+
+#### FR-40 — Outfit Generation
+If outfit generation from catalog items is implemented, the system shall combine compatible items into a complete outfit, such as a top, bottom, shoes, outerwear, and accessories.
+
+#### FR-41 — User Wardrobe
+As a stretch goal, the system may allow users to upload images of clothing they own and use recognized wardrobe items to generate outfit suggestions.
+
+### 3.11 Feedback, History, and Saved Styles
+
+#### FR-42 — User Feedback
+The system should allow users to provide feedback on recommendations, such as like, dislike, save, not my style, too expensive, too formal, or too casual.
+
+#### FR-43 — Preference Adaptation
+As a stretch goal, the system may use user feedback to adjust future recommendations.
+
+#### FR-44 — Recommendation History
+The system should allow users to view previous recommendations, subject to user settings and data-retention rules.
+
+#### FR-45 — Saved Styles
+The system should allow users to save and remove selected outfits, hairstyles, makeup looks, and color palettes.
+
+#### FR-46 — Profile Updates
+The system shall allow users to update their profile, measurements, and preferences. New recommendations shall use the latest available profile information.
+
+---
+
+## 4. Nonfunctional Requirements
+
+### 4.1 Privacy and Security
+
+#### NFR-01 — Data Privacy
+The system shall explain how uploaded images and personal information are used before or when users submit them.
+
+#### NFR-02 — Secure Credential Storage
+If account authentication is implemented, the system shall not store passwords in plaintext and shall use an established authentication and password-storage approach.
+
+#### NFR-03 — Access Control
+The system shall restrict private profile information, saved recommendations, and stored images to the authorized user and authorized system processes.
+
+#### NFR-04 — Data Deletion
+The system shall provide a way for users to request deletion of uploaded images and associated personal data. The system shall document any necessary exceptions, such as legally required retention or backups that expire according to a defined schedule.
+
+### 4.2 Accuracy and Limitations
+
+#### NFR-05 — Uncertainty Communication
+The system shall communicate uncertainty when an image-based classification or recommendation may be unreliable. It shall not present estimates as guaranteed facts.
+
+#### NFR-06 — Input Quality
+The system shall detect supported image-quality problems, such as severe blur, very low lighting, extreme angles, obstructed facial features, or incomplete body framing, and explain when a new image or alternative input is needed.
+
+#### NFR-07 — Recommendation Consistency
+The team shall define evaluation cases to assess whether recommendations use the available profile, color palette, occasion, and weather information consistently.
+
+### 4.3 Performance and Reliability
+
+#### NFR-08 — Response Time
+The team shall define and measure a response-time target for typical recommendation requests. A proposed initial target is 10 seconds under normal test conditions, excluding clearly identified external-service delays; the final target shall be confirmed after implementation testing.
+
+#### NFR-09 — External Service Failure Handling
+The system shall handle unavailable or failed external services gracefully and provide a useful message or fallback where practical.
+
+#### NFR-10 — Scalability
+The system design should support multiple users without requiring a complete architectural redesign.
+
+### 4.4 Accessibility and Usability
+
+#### NFR-11 — Responsive Interface
+The interface shall support common desktop and mobile-sized viewports.
+
+#### NFR-12 — Readability and Color Accessibility
+The interface shall use readable text and shall not rely on color alone to convey important information.
+
+#### NFR-13 — Understandable Recommendations
+The system shall use respectful, understandable language and explain specialized styling terminology where practical.
+
+### 4.5 Inclusion and Ethical Design
+
+#### NFR-14 — Inclusive Recommendations
+The system shall support varied appearances, body proportions, styles, and preferences to the extent supported by its data and models. The team shall test across a range of representative inputs where feasible.
+
+#### NFR-15 — No Attractiveness Scoring
+The system shall not assign users numerical attractiveness scores or rank their worth based on appearance.
+
+#### NFR-16 — Recommendation Transparency
+The system shall identify the main user inputs or contextual factors that influenced a recommendation when those factors are available.
+
+#### NFR-17 — User Choice
+The system shall present styling suggestions as optional recommendations and shall allow users to specify preferences that differ from conventional styling guidance.
+
+---
+
+## 5. Stretch Goals
+
+The following items are potential enhancements and are not required for the initial release unless the team approves them:
+
+- **SG-01:** Hairstyle previews or image-based hairstyle visualization.
+- **SG-02:** Virtual makeup previews or makeup visualization.
+- **SG-03:** Eyewear/frame recommendations.
+- **SG-04:** Clothing image recognition and digital wardrobe.
+- **SG-05:** Outfit generation using clothing the user already owns.
+- **SG-06:** Adaptive recommendations based on likes, dislikes, and saved looks.
+- **SG-07:** Shopping catalog or product-link integration.
+- **SG-08:** Advanced makeup placement visualization.
+- **SG-09:** Outfit or style image generation.
+- **SG-10:** Expanded recommendations for accessories, nails, and other styling details.
+
+---
+
+## 6. Acceptance and Verification Notes
+
+Each committed requirement should be linked to at least one test or verification method before the project is considered complete.
+
+Suggested verification methods:
+- **Test:** Execute a defined test case and record the result.
+- **Inspection:** Review the UI, code, configuration, or stored data.
+- **Demonstration:** Show the feature working in a realistic workflow.
+- **Analysis:** Evaluate recorded results against a defined metric or acceptance threshold.
+
+Example requirement-to-test mapping:
+
+| Requirement | Verification Example |
+|---|---|
+| FR-03 Image Upload | Upload valid and invalid image files and verify validation behavior |
+| FR-12 Personal Color Analysis | Run a defined set of test images and review output format and consistency |
+| FR-15 Color-Based Recommendations | Verify that palette information is passed into makeup, hair-color, and outfit recommendations |
+| FR-25 Makeup Explanation and Alternatives | Request a makeup look and verify that the response explains its rationale and provides alternatives where practical |
+| FR-35 Weather-Aware Recommendations | Test with available weather data and with a simulated weather-service failure |
+| NFR-03 Access Control | Verify that one user cannot access another user's private records |
+| NFR-05 Uncertainty Communication | Submit low-quality images and verify that uncertainty or re-upload guidance is provided |
+
+---
+
+## 7. Open Questions
+
+The project team should resolve and document these decisions during requirements review and design:
+
+1. Which requirements are part of the MVP, and which remain stretch goals?
+2. Which image-analysis and AI models or services will be used?
+3. Will photographs be stored, processed temporarily, or deleted after analysis?
+4. Which database and backend framework will be used?
+5. Which weather service will be used, and what are its limits?
+6. Will the system provide general makeup color families or attempt to recommend specific commercial product shades?
+7. How will color analysis and recommendation quality be evaluated?
+8. What response-time and usability targets are achievable within the capstone schedule?
+9. Will users be able to correct or override an estimated color season, face shape, or body-shape classification?
+10. Which accessibility and privacy criteria will be used during testing?
+
+---
+
+## Revision History
+
+| Version | Date | Description |
+|---|---|---|
+| 1.0 | 2026-10-28 | Initial SRS draft with makeup requirements |
