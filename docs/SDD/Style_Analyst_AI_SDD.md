@@ -4,7 +4,7 @@
 
 | Document Information | Details |
 |---|---|
-| Document Version | 0.1 |
+| Document Version | 0.2 |
 | Status | Draft |
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
