@@ -5,7 +5,7 @@
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
-**Last Updated:** 2026-10-29
+**Last Updated:** 2026-11-23
 
 ---
 
@@ -60,6 +60,43 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 ### 1.5 Requirement Language
 
 The word **shall** indicates a required behavior. The word **should** indicates a recommended behavior that may be prioritized based on scope. Items in Section 5 are stretch goals and are not committed MVP requirements unless approved by the project team.
+
+### 1.6 Style Language
+
+The following are terms that are commonly used when discussing the physical characteristics of one’s features or appearance, as well as how these terms are defined:
+
+Personal Color Terminology
+- Undertone: Underlying color tone that can be seen through surface colors, can be either warm, cool, or neutral which would be somewhere in the middle.
+- Value: The lightness or darkness of a color.
+- Chroma: How intense or dull a color is. Bright, vivid colors are considered high chroma while softer, muted colors are low chroma.
+- Warm colors: Shades of(or any color with strong hints of) red, orange, or yellow.
+- Cool colors: Shades of(or any color with strong hints of) blue, purple, or green.
+- Neutral colors: Shades of black, white, or gray.
+
+Body Analysis Terminology
+- Rectangle: A body type where the shoulders, waist, and hips are roughly the same width.
+- Triangle/Pear: Body type where the hips are wider than the shoulders.
+- Inverted Triangle: Body type where the shoulders are wider than the hips.
+- Hourglass: A body type where the shoulders and hips are roughly equal in width and noticeably wider than the waist.
+- Oval/Apple: Body type where waist/midsection is wider than the shoulders and hips.
+
+Hair/Facial Hair Terminology
+- Wispy: Thin and loosely scattered hair 
+- Natural: A person’s hair as it is, unassisted by extensions or dyes.
+- Voluminous: Thick and full hair, the opposite of wispy.
+- Curled: Curved hairs as opposed to straightened.
+
+Makeup Terminology
+- Subtle: Makeup is softly/barely applied and less noticeable.
+- Dramatic: Makeup is heavily applied and far more noticeable.
+- Matte: Makeup that does not shine or give off a glossy appearance.
+- Dewy: Makeup that gives off a shiny glossy look, the opposite of matte makeup.
+
+Clothing Terminology
+- Silhouette: The shape or outline that a piece of clothing or outfit forms while being worn by someone. 
+- Neckline: The shape of the collar of a top, shirt, blouse, etc. 
+- Layering: How people wear multiple pieces of clothing especially for colder weather to maintain body heat.
+- Fit: How tightly or loosely a piece of clothing is on your body. Slim fit clothes are more tight than loose fit clothes.
 
 ---
 
