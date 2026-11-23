@@ -9,7 +9,7 @@
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
 | Authors | Jalyn Thompson, Will Miller, Cole Milam |
-| Last Updated | 2026-10-29 |
+| Last Updated | 2026-11-23 |
 
 ---
 
@@ -105,26 +105,35 @@ Suggested components:
 
 ## 2.3 Component Communication
 
-*Explain how the components exchange information.*
+This section explains how the modules communicate and share information to create personalized styling recommendations. The frontend will serve as the primary interface for users to upload images, enter preferences, request recommendations, and view results.
+The backend will process these requests and coordinate with the appropriate analysis and recommendation components.
+Depending on the user's request, the system may use one or more modules. This can depend on the user's color analysis, facial characteristics, body proportions, and weather information.
 
-Example workflow:
-1. The user submits an image or styling request through the interface.
-2. The backend validates the request.
-3. The appropriate analysis module processes the input.
-4. Analysis results are combined with the user’s style profile.
-5. The recommendation engine generates personalized suggestions.
-6. Weather and occasion data are incorporated when applicable.
-7. The interface displays the results and their explanations.
+**General Workflow**
+1. The user interacts with the frontend by entering information, uploading an image, or requesting a recommendation.
+2. The frontend sends the request and relevant information to the backend.
+3. The backend validates the input and determines which components are needed.
+4. If image analysis is required, the image processing module prepares the image before sending it to the appropriate analysis component.
+5. The analysis components return their results to the backend.
+6. The backend combines the analysis results with the user's saved profile, preferences, and any relevant context, such as occasion, budget, wardrobe items, or weather.
+7. The recommendation system generates personalized suggestions based on the available information.
+8. The backend returns the recommendations to the frontend, where they are displayed to the user.
+9. If implemented, the recommendation and user feedback may be saved to the database for future reference and personalization.
 
 ## 2.4 Architectural Constraints
 
-*List constraints that affect the design.*
+The design and implementation of Personalized Style AI will be influenced by the project's development timeline, available resources, privacy requirements, technical limitations, and the scope of the features the team can complete. These constraints may affect the selection of frameworks, AI models, APIs, and the overall architecture.
 
 - Development timeline: August 2026 – April 2027
-- Available computing resources: [Specify]
-- External API limits or costs: [Specify]
-- Image-processing limitations: [Specify]
-- Privacy and data-retention requirements: [Specify]
+- Project Scope: The application includes several complex features, including image analysis, color analysis, makeup recommendations, body-shape styling, clothing recommendations, and outfit generation. Not all features may be fully implemented in the initial version.
+- AI and image-processing limitations: Image-based analysis may be affected by lighting, image quality, camera angles, obstructions, and differences in the images provided by users. The system must account for unreliable inputs and avoid presenting uncertain analysis as guaranteed results.
+- External services: Weather services and AI-related APIs may have usage limits, subscription costs, rate limits, or downtime. The system should be designed to handle unavailable services without causing the entire application to fail.
+- Privacy and security: The application may process personal profile information, facial photographs, full-body photographs, and body measurements. The architecture must account for secure data handling, restricted access, and image/data deletion requirements.
+- User input: Some features may depend on information the user chooses to provide, such as measurements, preferred styles, budget, location, occasion, or wardrobe items. The system should still function when optional information is unavailable.
+- Computing resources: The available hardware and hosting resources may limit the size or complexity of AI models, image processing, and the number of simultaneous requests the application can handle.
+
+**Design considerations**
+These constraints will be considered when selecting the technology stack and determining which features belong in the MVP. The team will aim to use technologies that are accessible, affordable, maintainable, and appropriate for the project's requirements. Features that require significant additional resources or are outside the initial scope may be considered future enhancements.
 
 ---
 
@@ -683,6 +692,6 @@ Examples:
 
 ## Appendix E — Revision History
 
-| Version | Date | Changes | Author |
-|---|---|---|---|
-| 0.1 | 2026-10-29 | Initial SDD template | Jalyn Thompson |
+| Version | Date | Changes |
+|---|---|---|
+| 0.1 | 2026-10-29 | Initial SDD template |
