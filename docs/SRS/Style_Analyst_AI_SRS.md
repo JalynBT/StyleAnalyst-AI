@@ -130,6 +130,13 @@ Users may have different levels of familiarity with color analysis, clothing ter
 - Development time and available computing resources may require prioritizing core features over stretch goals.
 - The system should support a broad range of appearances, styles, and user preferences without assuming a single ideal appearance.
 
+### 2.5 Minimum Viable Product
+
+The Minimum Viable Product or MVP, is the most simple and raw version of a product to the point that said product is capable of performing only essential functions. It is a very barebone, yet acceptable version of a product with only features that are absolutely necessary. For instance the MVP of a cell phone would likely be a device capable of performing phone calls, and nothing else, because when a cell phone loses the ability to perform phone calls, can it still be accepted as a cell phone? The MVP for the Personalized Style AI would need the following capabilities:
+- User Input: Users need to be able to upload images, enter measurements, and provide information to the AI
+- Color Analysis: One of, if not, the main features of the app. The AI needs to be able to successfully process and perform personal color analysis on the images of users.
+- Body Analysis/Style Recommendations: The AI needs to be capable of analyzing a user’s body either through an image or through entered measurements and then be able to provide clothing, hair, and makeup style recommendations based on the analysis.
+
 ---
 
 ## 3. Functional Requirements
