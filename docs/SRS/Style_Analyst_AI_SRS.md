@@ -143,8 +143,8 @@ The Minimum Viable Product or MVP, is the most simple and raw version of a produ
 
 ### 3.1 Accounts and User Profiles
 
-#### FR-01 — User Account Creation
-The system shall allow a user to create an account and log in and log out.
+#### FR-01 — Anonymous Access
+The system shall allow users to access the app without needing to create an account. 
 
 #### FR-02 — User Profile
 The system shall allow users to provide and update optional profile information, including:
@@ -163,6 +163,13 @@ The system shall not require optional profile information that is not necessary 
 
 #### FR-03 — Image Upload
 The system shall allow users to submit facial/portrait images and full-body images for supported analyses.
+
+The system shall allow users to upload images of the following file types:
+- JPG/JPEG
+- PNG
+- HEIC/HEIF
+
+These are commonly used mobile image files types and if the user attempts to upload a file of any other type, the system should alert the user that the file type they are attempting to upload is unsupported.
 
 #### FR-04 — Image Quality Validation
 The system shall check uploaded images for supported file type, size, and basic quality requirements. If an image is unsuitable for a requested analysis, the system shall explain the issue and ask the user to provide another image or use an alternative input method where available.
