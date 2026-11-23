@@ -35,9 +35,11 @@
 
 ## 1.1 Purpose
 
-*Explain the purpose of this document.*
+The purpose of this Software Design Document (SDD) is to describe the planned design and technical structure of Personalized Style AI. This document outlines the system architecture, components, technology stack, data structures, interfaces, and design decisions that will guide development.
 
-This Software Design Document describes the planned architecture, components, data structures, interfaces, and technical implementation of Personalized Style AI. It serves as a reference for developers during implementation, testing, and maintenance.
+The SDD will serve as a reference for the development team throughout implementation, integration, testing, and maintenance. It is intended to help team members understand how the system is organized, how its components interact, and how the software requirements will be translated into a working mobile application.
+
+As development progresses, this document will be updated to reflect finalized design decisions and implementation changes.
 
 ## 1.2 Project Overview
 
