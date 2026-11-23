@@ -43,32 +43,43 @@ As development progresses, this document will be updated to reflect finalized de
 
 ## 1.2 Project Overview
 
-*Summarize the system and its primary goals.*
+Personalized Style AI is a mobile application designed to provide individualized style, beauty, and clothing recommendations based on a user's characteristics, preferences, and needs. The application aims to help users explore styles that complement their features, discover suitable colors, and make clothing and beauty decisions more easily.
 
-Personalized Style AI is an application that provides personalized styling recommendations based on user preferences, facial photographs, optional full-body photographs or measurements, color analysis, and contextual information.
+The application will provide personalized recommendations for seasonal color palettes, hairstyles, hair colors, makeup, body-related styling, clothing, and outfit combinations. Recommendations may incorporate user-provided photographs, measurements, style preferences, clothing sizes, budget, occasion, and local weather conditions when applicable.
 
-The system is intended to provide recommendations for clothing, hairstyles, hair colors, makeup, and outfits. Recommendations may also consider the user’s requested occasion, budget, and local weather conditions.
+The goal of Personalized Style AI is to bring multiple aspects of personal styling into one application, providing users with recommendations that consider their preferences and relevant personal information rather than relying solely on generic suggestions.
 
 ## 1.3 Scope
 
-*Identify which requirements from the SRS will be implemented in the initial version.*
-
 ### Included in the MVP
-- [Feature]
-- [Feature]
-- [Feature]
+- User account creation, login, and profile preferences.
+- Uploading photos for supported analysis.
+- Personal color analysis and personalized color recommendations.
+- Basic facial characteristic analysis.
+- Hair color and hairstyle recommendations.
+- Makeup recommendations based on color analysis and preferences.
+- Body styling recommendations based on body shape or provided measurements.
+- Clothing recommendations based on color, style preferences, and body styling information.
+- Basic outfit recommendations.
+- A way to view and understand recommendation results.
 
 ### Future Enhancements
-- [Feature]
-- [Feature]
-- [Feature]
+- Conversational AI styling assistant.
+- Digital wardrobe containing users' own clothing.
+- Advanced outfit generation using wardrobe items.
+- Weather-based outfit recommendations.
+- Occasion-specific styling.
+- Saving favorite outfits and recommendations.
+- Learning from user feedback over time.
+- Advanced facial/body analysis capabilities.
+- Shopping/product recommendations or integration with retailers.
 
 ## 1.4 References
 
 - Software Requirements Specification (SRS): `SRS.md`
 - Project README: `README.md`
-- [Course guidelines]
-- [Relevant API and model documentation]
+- Senior Software Engineering Capstone course guidelines and project requirements
+- [More to come]
 
 ---
 
