@@ -74,16 +74,14 @@ The system is intended to provide recommendations for clothing, hairstyles, hair
 
 ## 2.1 Architectural Approach
 
-*Describe the overall architecture and why it was selected.*
+Style Analyst AI will use a client-server architecture with a modular monolithic backend. 
 
-Selected architecture: [To be determined]
+The client-server architecture will separate the mobile user interface from backend processing and data management, while the modular structure will organize backend functionality into components responsible for specific application features.
+The mobile application will provide the user interface for account management, profile customization, image capture and uploads, requesting recommendations, and viewing results. The backend will handle application logic, coordinate analysis and recommendation components, manage communication with external services, and interact with the database.
 
-Potential options:
-- Client-server architecture
-- Modular monolithic application
-- Frontend and backend connected through an API
+The backend will be organized into modules based on their responsibilities, including image processing, facial analysis, personal color analysis, hair and makeup recommendations, body analysis, clothing recommendations, outfit generation, and weather integration. These modules will be designed to work together and share relevant information when generating personalized recommendations.
+This architecture will allow team members to develop and test individual components while maintaining a unified application. It will also reduce the complexity of deploying and maintaining multiple independent services, making it appropriate for the project's development timeline and available resources. The application will prioritize free and open-source technologies and support local development and testing to minimize project costs.
 
-Explain why the selected architecture is appropriate for the project scope, team size, and development timeline.
 
 ## 2.2 High-Level Architecture Diagram
 
