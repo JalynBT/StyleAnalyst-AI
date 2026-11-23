@@ -405,18 +405,35 @@ Potential entities:
 
 ## 5.4 Recommendation Data
 
-*Describe what information will be saved with a recommendation.*
+The system will generate recommendations based on the user's profile, analysis results, preferences, and any additional context provided during the request. Recommendation data may be stored to allow users to view previous suggestions, save recommendations they like, provide feedback, and receive more personalized suggestions in the future.
+Each recommendation should be associated with the user who requested it and contain enough information to identify what was recommended, why it was recommended, and what information was used to generate it.
 
-Potential fields:
-- Recommendation identifier
-- User identifier
-- Recommendation category
-- Generated suggestions
-- Explanation
-- Relevant profile attributes
-- Occasion and weather context
-- Creation timestamp
-- User feedback, if implemented
+**Potential data fields**
+| Field | Description |
+|---|---|
+| `Recommendation ID` | Unique identifier for each recommendation |
+| `User ID` | Identifies the user associated with the recommendation |
+| `Recommendation Category` | Identifies the type of recommendation, such as makeup, hair, clothing, or outfit |
+| `Recommendation Content` | The actual suggestions provided to the user |
+| `Explanation` | Reasoning or explanation for why the recommendation was generated |
+| `Color Analysis Data` | Relevant color palette or seasonal analysis used |
+| `Facial Analysis Data` | Relevant facial characteristics used, if applicable |
+| `Body Analysis Data` | Relevant body proportions or measurements used, if applicable |
+| `Style Preferences` | User's preferences considered when generating the recommendation |
+| `Occasion` | 	Event or activity the recommendation was intended for, if provided |
+| `Weather Context` | Weather information considered for the recommendation, if applicable |
+| `Budget` | User's budget considered during recommendation generation, if applicable |
+| `Wardrobe Items` | User-owned clothing items used to generate an outfit, if applicable |
+| `Date Created` | Date and time the recommendation was generated |
+| `Saved Status` | Indicates whether the user saved the recommendation for later |
+| `User Feedback` | Feedback provided by the user, such as liking, disliking, or requesting alternatives|
+
+**Data handling**
+- Recommendations should be associated with the correct user account.
+- Only relevant information should be included for each recommendation category. For example, makeup recommendations may use color and facial analysis data, while outfit recommendations may use color, body proportions, occasion, weather, and clothing preferences.
+- Optional information should not be required if the user has not provided it.
+- If implemented, saved recommendations and feedback may be used to improve future recommendations and better match the user's preferences.
+- - Recommendations should be stored in a format that allows them to be retrieved, updated, or deleted as appropriate.
 
 ---
 
