@@ -457,3 +457,4 @@ The project team should resolve and document these decisions during requirements
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-10-29 | Initial SRS draft with makeup requirements |
+| 1.1 | 2026-11-23 | Updated functional requirements and added explanations for definitions |
