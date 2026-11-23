@@ -712,3 +712,4 @@ Examples:
 | Version | Date | Changes |
 |---|---|---|
 | 0.1 | 2026-10-29 | Initial SDD template |
+| 0.2 | 2026-11-23 | Updated Sections 2 and 5 |
