@@ -710,13 +710,24 @@ Example requirement-to-test mapping:
 
 | Requirement | Verification Example |
 |---|---|
-| FR-03 Image Upload | Upload valid and invalid image files and verify validation behavior |
-| FR-12 Personal Color Analysis | Run a defined set of test images and review output format and consistency |
-| FR-15 Color-Based Recommendations | Verify that palette information is passed into makeup, hair-color, and outfit recommendations |
-| FR-25 Makeup Explanation and Alternatives | Request a makeup look and verify that the response explains its rationale and provides alternatives where practical |
-| FR-35 Weather-Aware Recommendations | Test with available weather data and with a simulated weather-service failure |
-| NFR-03 Access Control | Verify that one user cannot access another user's private records |
-| NFR-05 Uncertainty Communication | Submit low-quality images and verify that uncertainty or re-upload guidance is provided |
+| Requirement | Verification Example |
+|---|---|
+| FR-03 | Capture or select a facial image using the on-device facial analysis workflow and verify that supported image input is accepted. |
+| FR-04 | Submit images with poor lighting, blur, obstructed features, or extreme angles and verify that the system provides appropriate guidance. |
+| FR-05 | Inspect facial image preprocessing and verify that the facial geometry workflow operates locally on the device. |
+| FR-06 | Run the selected facial landmark detection model and verify that supported facial landmarks are extracted locally. |
+| FR-07 | Test facial proportion calculations and verify that supported styling attributes, such as face shape and eyelid type, are produced. |
+| FR-12 | Verify that the personal color analysis image-processing approach follows its documented data transmission and retention practices. |
+| NFR-04 | Request deletion of persistent user data and verify that stored images, profile information, analysis results, and saved recommendations are deleted according to the retention policy. |
+| NFR-18 | Inspect application network traffic and verify that the facial image and raw landmark coordinates are not transmitted during facial geometry analysis. |
+| NFR-19 | Inspect backend requests and verify that only approved derived styling attributes and relevant user preferences are transmitted. |
+| NFR-20 | Attempt to begin facial analysis without affirmative consent and verify that the scan cannot begin. Verify that declining facial analysis does not prevent access to unrelated application features. |
+| NFR-21 | Inspect device storage, application logs, caches, and analytics events to verify that temporary facial images and raw landmark coordinates are not intentionally persisted. |
+| NFR-22 | Review iOS and Android camera permissions, privacy policies, App Privacy Details, Google Play Data Safety disclosures, and third-party SDK data practices. |
+| NFR-23 | Obtain documented legal review of applicable biometric privacy requirements and verify that required notices, releases, retention policies, destruction procedures, and data protections are addressed. |
+| NFR-24 | Review privacy notices, application behavior, AI provider disclosures, and data-handling documentation to verify that statements about data collection, processing, accuracy, and sharing are accurate. |
+| NFR-25 | Determine whether COPPA applies based on the intended audience and actual user base. If applicable, verify parental notice, consent, retention, deletion, and security requirements. |
+| NFR-26 | Review planned features, integrations, and data sources to determine whether HIPAA or the Health Breach Notification Rule applies. Document the applicability assessment. |
 
 ---
 
