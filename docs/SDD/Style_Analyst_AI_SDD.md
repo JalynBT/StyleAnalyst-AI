@@ -9,7 +9,7 @@
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
 | Authors | Jalyn Thompson, Will Miller, Cole Milam |
-| Last Updated | 2026-12-02 |
+| Last Updated | 2026-12-03 |
 
 ---
 
@@ -479,22 +479,130 @@ Each recommendation should be associated with the user who requested it and cont
 
 ## 6.1 User Interface Overview
 
-*Describe the screens and navigation.*
+The Personalized Style AI mobile application will use a simple, user-friendly interface that guides users through creating a personalized style profile and viewing their recommendations. The MVP will prioritize the core functionality of the application, including anonymous access, account creation, profile information, image uploads, on-device image analysis, personal color analysis, body shape analysis, and personalized styling results.
 
-Potential screens:
-- Registration and login
-- User profile and preferences
-- Image upload
-- Color analysis results
-- Facial and hair recommendations
-- Makeup recommendations
-- Body analysis results
-- Clothing and outfit recommendations
-- Conversational assistant
-- Saved recommendations
-- Privacy and account settings
+The application will support two access options:
 
-[Insert wireframes or mockups here.]
+- **Anonymous Access:** Users can use the application's analysis features without creating an account. Their analysis results and finalized styling attributes will only be available during the active session and will not be saved persistently.
+- **Account Access:** Users can create an account or sign in to an existing account. Their finalized styling attributes and analysis results can be saved and accessed in future sessions.
+
+### 6.1.1 Welcome and Access Selection Screen
+
+The Welcome Screen will introduce the application and allow users to select how they want to access its features.
+
+**Primary elements:**
+- Brief introduction to the application's purpose.
+- Option to continue anonymously.
+- Option to create an account.
+- Option to sign in to an existing account.
+
+The user will be able to access the application's core analysis features through either anonymous or account access.
+
+### 6.1.2 Profile and Preferences Screen
+
+This screen will collect the information needed to personalize the user's analysis and recommendations.
+
+**Primary elements:**
+- Relevant profile information.
+- Style preferences.
+- Additional information required by the selected analysis features.
+- Option to review and update previously entered information.
+
+For anonymous users, profile information and preferences will only be retained temporarily during the active session. For account users, permitted profile information and preferences may be saved for future sessions.
+
+### 6.1.3 Image Upload and Review Screen
+
+This screen will allow users to provide the images needed for their style analysis.
+
+**Primary elements:**
+- Option to upload or capture a facial photograph.
+- Option to upload or capture a full-body photograph for body shape analysis.
+- Instructions for taking suitable photographs, including lighting, positioning, and visibility.
+- Image preview before analysis.
+- Option to replace or retake an image.
+- Image-quality validation and feedback.
+
+Images will be processed on the user's device. Original photographs and temporary image-analysis data will not be intentionally saved as persistent application data.
+
+### 6.1.4 Analysis Progress Screen
+
+This screen will appear while the application processes the user's submitted information and photographs.
+
+**Primary elements:**
+- Processing status or progress indicator.
+- Explanation that image analysis is performed on the device.
+- Notification when analysis is completed.
+- Appropriate error messages and options to retry when analysis cannot be completed.
+
+### 6.1.5 My Style and Results Screen
+
+This screen will display the user's finalized styling analysis. It will act as the central location for reviewing the results of the MVP analysis features.
+
+**Primary elements:**
+- Personal color analysis results.
+- Assigned seasonal color classification.
+- Recommended color palette.
+- Recommended jewelry metals.
+- Body shape analysis results.
+- Summary of the user's finalized style attributes.
+
+For account users, the finalized styling attributes and analysis results will be saved so they can revisit them in future sessions.
+
+For anonymous users, results will only be available during the active session. They will not be saved persistently and will be discarded when the session ends.
+
+### 6.1.6 Recommendations Screen
+
+This screen will present styling recommendations generated using the user's finalized style attributes.
+
+**Primary elements:**
+- Color-based styling recommendations.
+- Suggestions based on the user's seasonal color palette.
+- Recommendations involving compatible colors and metals.
+- Explanations of how the recommendations relate to the user's analysis.
+
+Recommendations will be available to both anonymous and account users during their sessions. Account users may revisit saved results and associated recommendations in future sessions. Anonymous users will lose access to their recommendations when their session ends.
+
+Additional recommendation categories, such as detailed makeup, hairstyle, and clothing recommendations, may be added as later development tiers are implemented.
+
+### 6.1.7 Profile, Settings, and Privacy Screen
+
+This screen will allow account users to manage their profile and saved styling information. It will also provide privacy information to all users.
+
+**Primary elements:**
+- View and update account profile information.
+- Review saved styling attributes and analysis results.
+- Option to update or repeat an analysis.
+- Option to delete saved profile and styling data.
+- Access to privacy information describing how photographs, temporary analysis data, and finalized styling attributes are handled.
+- Option to sign out for account users.
+
+Anonymous users will have access to relevant privacy information but will not have saved analysis data or a persistent profile to manage.
+
+### 6.1.8 Primary Navigation and User Flow
+
+The MVP will use a straightforward navigation structure to make the application's core features accessible without overwhelming the user.
+
+The primary navigation will include:
+
+- **Home:** Start an analysis or return to the main dashboard.
+- **My Style:** View completed analysis results and styling recommendations.
+- **Profile:** Manage account information and privacy settings, when applicable.
+
+The primary user flow will be:
+
+1. The user opens the application.
+2. The user chooses to continue anonymously, create an account, or sign in.
+3. The user enters the required profile information and preferences.
+4. The user uploads the photographs needed for the selected analysis features.
+5. The application validates the photographs and provides feedback when necessary.
+6. The application performs image analysis locally on the device.
+7. The application displays the finalized styling attributes and analysis results.
+8. The user views personalized recommendations based on the completed analysis.
+9. If the user is signed in, the application saves the finalized styling attributes and analysis results. If the user is anonymous, the results remain available only during the active session and are not saved persistently.
+
+[Insert MVP wireframes or mockups here.]
+
+These screens represent the proposed MVP interface. Additional screens and navigation options may be introduced as enhanced personalization and advanced styling features are developed.
 
 ## 6.2 Backend API Design
 
@@ -830,4 +938,5 @@ Examples:
 | 0.1 | 2026-10-29 | Initial SDD template |
 | 0.2 | 2026-11-23 | Updated Sections 2 and 5 |
 | 0.5 | 2026-12-02 | Updated Section 1.4 with security and privacy references. Revised Section 8 to document on-device image analysis, temporary image-data disposal, storage of finalized styling attributes, data protection, external service security, and user data deletion. |
-| 0.6 | 2026-12-03 | Updated Section 3
+| 0.6 | 2026-12-03 | Updated Section 3 |
+| 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations |
