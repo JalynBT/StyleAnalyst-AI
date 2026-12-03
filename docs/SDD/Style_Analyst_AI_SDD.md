@@ -178,39 +178,37 @@ These constraints will be considered when selecting the technology stack and det
 
 ## 3.2 Backend
 
-**Proposed technology.** Use Python with FastAPI for one backend application. Organize the code into modules for recommendations, account access, backup, and later external services. The mobile analysis code runs separately on the phone as required by §8.3.
+**Proposed stack.** Use Python with FastAPI to receive uploads, verify account and job access, report progress, and return results. Use Redis Queue (RQ) with Redis to queue job IDs for a Python worker. Start with one worker that shares the backend codebase. Additional workers can process independent jobs if testing shows a need.
 
-For the first prototype, a JSON recommendation request runs a small trained model or a reviewed rule set and returns the result directly. This gives the team a simple path to time and test. If simultaneous advice requests later exceed the response-time target, evaluate Redis Queue (RQ) with Redis for recommendation jobs containing only the approved request fields. Photo uploads have no server queue in this design.
+The server worker runs the vision and styling modules. The phone submits requests and displays results. Queue entries contain job IDs, while image bytes are kept in an access-controlled temporary workspace with an expiration.
 
 ## 3.3 Database
 
-**Proposed technologies.** Use SQLite on the phone for the style profile, finalized analysis attributes, preferences, and locally saved advice. Evaluate SQLCipher for encryption at rest and store the database key using the device's protected key storage. Keep each guest or signed-in profile separate on a shared phone.
+**Proposed database.** Use PostgreSQL as the project backend's database for accounts or account references, profile settings, and saved advice. The backend is responsible for all saved-recommendation writes. It derives the owner from the authenticated session and checks the per-request Save choice. Signing in alone does not save a result.
 
-Use PostgreSQL for account backup settings and backed-up advice. Supabase is a candidate for hosting PostgreSQL and providing authentication. The app can run local analysis without an account. Account creation alone does not enable backup. The backup setting starts off.
+Guest requests and signed-in requests with Save off use the temporary job workflow. The phone needs no styling database for this design. PostgreSQL deployment and the authentication provider are implementation choices for the team.
 
 ## 3.4 AI and Computer Vision
 
-| Module | System under consideration | Where it runs and what it produces |
+| Backend module | Prototype system | What it does |
 |---|---|---|
-| Image preparation | Native Android/iOS image decoding and OpenCV | On the phone, correct orientation and check exposure, blur, and framing. Return a usable image buffer or a reason to retake the photo. |
-| Facial mapping | Google MediaPipe Face Landmarker, chosen for the first prototype | On the phone, locate facial regions such as the cheeks. Temporary coordinates guide sampling and supported facial analysis. |
-| Personal color | OpenCV and a season classifier trained in scikit-learn | OpenCV samples usable pixels. Train the classifier offline, export a supported model to ONNX, and test it with ONNX Runtime Mobile. The phone produces the final season and palette. |
-| Body analysis | MediaPipe Pose Landmarker and optional silhouette mask, or measurement calculations | On the phone, estimate relative proportions from a usable full-body photo or user-entered measurements. Save a final styling category when supported. |
-| Styling advice | scikit-learn logistic regression with one classifier per advice tag | On the backend, score possible color and metal suggestions from finalized attributes and preferences. Team-written rules provide the fallback for categories with insufficient data or weak evaluation results. |
+| Image preparation | Pillow with pillow-heif and OpenCV, proposed | Decode JPG/JPEG, PNG, and HEIC/HEIF phone images. Correct orientation and check size, lighting, framing, and blur. |
+| Facial mapping | Google MediaPipe Face Landmarker, selected for the prototype | Find facial points in the worker so the analysis module can locate regions such as the cheeks and eyes. |
+| Personal color | OpenCV and a scikit-learn classifier, proposed | Sample usable pixels and estimate a seasonal palette from color features. |
+| Body analysis | MediaPipe Pose Landmarker or measurement calculations, proposed | Estimate styling-related proportions from a full-body photo or user-entered measurements. |
+| Styling advice | scikit-learn logistic regression with one classifier per advice tag, proposed | Learn suggested swatches and metals from reviewer-labeled examples. Use reviewed styling rules for a category if the model lacks sufficient labels or fails evaluation. |
 
-The team will test model export and compare phone predictions with the training implementation before choosing a mobile runtime. Face Landmarker supplies facial points. The team must build and evaluate the logic that turns those points and their surrounding pixels into styling attributes.
+Train the classifiers offline on a separate authorized dataset. Load the reviewed model version into the backend worker for live analysis. The mobile client does not run inference.
 
 ## 3.5 External Services
 
-## 3.5 External Services
-
-| Candidate | Planned use | Data and failure behavior |
+| System | Proposed use | Information involved |
 |---|---|---|
-| Supabase Auth and managed PostgreSQL | Optional sign-in and advice backup | Send authentication information to the auth service and approved advice fields to the account database. If the service is unavailable, keep the local result and let the user retry backup. |
-| Google MediaPipe Tasks SDK | Run face mapping on the user's phone and prototype body mapping | The SDK processes model inputs on the device. Review its performance and usage metrics and include the appropriate disclosure in the consent screen under §8.4. |
-| Open-Meteo Forecast API | Tier 3 weather-aware advice | When requested, send the chosen location and forecast time from the backend. Use temperature and precipitation probability. If the service fails, generate advice with the available occasion and preferences. |
+| Supabase Auth | Optional account registration and sign-in | The backend verifies the user before saving or retrieving advice. |
+| MediaPipe Tasks | Installed dependency in the project worker | Run facial mapping on the backend host. Review SDK network behavior and metrics for that deployment. Uploading a photo to the project API does not authorize sending it to another AI provider. |
+| Open-Meteo | Tier 3 weather-aware recommendations | When the user requests weather-aware advice, send the selected location and forecast time. The core analysis can proceed when the weather service is unavailable. |
 
-The core recommendation model can run on the project backend. A third-party recommendation provider would require a separate review under §8.4 before integration.
+The core trained recommendation model runs on the project backend. Keep external service credentials on the backend.
 
 ## 3.6 Version Control and Collaboration
 
