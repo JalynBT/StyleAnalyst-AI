@@ -263,7 +263,25 @@ The system shall not use facial landmarks for facial recognition, identity verif
 ### 3.3 Facial and Hair Recommendations
 
 #### FR-07 — Facial Feature Analysis
-The system shall estimate relevant facial characteristics, such as face shape, and distinguish estimated characteristics from styling recommendations.
+
+The system shall estimate relevant facial characteristics, such as face shape, eye shape, eyelid type, canthal tilt, and eyebrow characteristics.
+
+For supported facial geometry analysis, the system shall calculate facial proportions locally using detected facial landmarks.
+
+The system shall convert supported facial measurements into generalized styling attributes that can be used by the recommendation system.
+
+Examples of derived styling attributes include:
+
+- `face_shape: heart`
+- `canthal_tilt: upturned`
+- `eyelid_type: hooded`
+- `brow_arch: low`
+
+These attributes shall be treated as styling estimates rather than definitive physical measurements.
+
+The original facial image and raw landmark coordinates shall not be transmitted to the recommendation backend as part of the facial geometry workflow.
+
+The system shall distinguish estimated characteristics from styling recommendations and communicate uncertainty when results may be unreliable.
 
 #### FR-08 — Hair Recommendations
 The system shall recommend hair colors and haircuts/styles based on available analysis results, the user's color palette, and stated preferences.
@@ -281,6 +299,12 @@ The system should recommend glasses or frame shapes based on estimated facial ch
 
 #### FR-12 — Personal Color Analysis
 The system shall analyze a suitable facial photograph to estimate the user's personal color characteristics and generate a palette. The analysis should consider undertone/hue, value (lightness or depth), and chroma (mutedness or clarity).
+
+For personal color analysis, the system shall evaluate the image-processing approach separately from the facial geometry workflow.
+
+If image pixels or other image-derived information must be transmitted off the user's device to perform personal color analysis, the system shall clearly disclose what information is transmitted, the purpose of transmission, the receiving service, and applicable retention practices.
+
+The system shall not assume that personal color analysis uses the same processing and storage workflow as facial geometry analysis. The final implementation approach shall be documented during system design.
 
 #### FR-13 — Seasonal Palette Classification
 The system shall support seasonal color analysis using the following seasons and subsets, subject to the selected analysis method:
