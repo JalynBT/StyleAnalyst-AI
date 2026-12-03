@@ -198,23 +198,67 @@ The system shall not require optional profile information that is not necessary 
 ### 3.2 Image Input and Processing
 
 #### FR-03 — Image Upload
+
 The system shall allow users to submit facial/portrait images and full-body images for supported analyses.
 
 The system shall allow users to upload images of the following file types:
+
 - JPG/JPEG
 - PNG
 - HEIC/HEIF
 
-These are commonly used mobile image files types and if the user attempts to upload a file of any other type, the system should alert the user that the file type they are attempting to upload is unsupported.
+These are commonly used mobile image file types. If the user attempts to upload a file of any other type, the system should alert the user that the file type is unsupported.
+
+For facial geometry analysis, the system shall provide an on-device camera workflow that allows users to position and align their face using an on-screen guide.
+
+The facial geometry workflow shall process the captured image locally on the user's device.
 
 #### FR-04 — Image Quality Validation
-The system shall check uploaded images for supported file type, size, and basic quality requirements. If an image is unsuitable for a requested analysis, the system shall explain the issue and ask the user to provide another image or use an alternative input method where available.
+
+The system shall check uploaded images for supported file type, size, and basic quality requirements.
+
+For facial geometry analysis, the system shall provide guidance to help users position their face appropriately.
+
+The system shall identify image-quality issues where supported, including:
+
+- Insufficient lighting.
+- Blurry images.
+- Extreme camera angles.
+- Obstructed facial features.
+- Incomplete facial framing.
+- Multiple faces appearing in an image when only one face is supported.
+
+If an image is unsuitable for a requested analysis, the system shall explain the issue and ask the user to provide another image or use an alternative input method where available.
 
 #### FR-05 — Image Preprocessing
+
 The system shall preprocess images as needed for analysis. Processing may include resizing, cropping, face detection, pose/body detection, and lighting or blur checks.
 
+For facial geometry analysis, image preprocessing and facial landmark detection shall occur locally on the user's device.
+
+Temporary facial images and intermediate processing data shall not be intentionally written to persistent device storage as part of the facial geometry workflow.
+
+Other image-analysis features may use different processing methods. Their image transmission, storage, and deletion practices shall be documented before implementation.
+
 #### FR-06 — Visual Feature Detection
+
 Where supported by the selected models or libraries, the system shall extract relevant visual features such as facial landmarks, hair regions, skin regions, body landmarks, and clothing regions.
+
+For facial geometry analysis, the proposed implementation shall use an on-device facial landmark detection method, such as MediaPipe Face Landmarker, to estimate facial landmark coordinates.
+
+The proposed MediaPipe implementation produces 478 estimated 3D facial landmarks per face. These coordinates represent estimated facial locations and proportions rather than exact physical measurements.
+
+The application shall use the locally generated landmarks to calculate relevant styling characteristics, including:
+
+- Overall face shape.
+- Eye shape and eyelid characteristics.
+- Canthal tilt.
+- Eyebrow shape and arch.
+- Other facial proportions relevant to styling recommendations.
+
+Raw facial landmark coordinates shall remain on the user's device and shall not be transmitted to the recommendation backend as part of this workflow.
+
+The system shall not use facial landmarks for facial recognition, identity verification, or authentication.
 
 ### 3.3 Facial and Hair Recommendations
 
