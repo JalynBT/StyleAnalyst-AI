@@ -5,7 +5,7 @@
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
-**Last Updated:** 2026-11-23
+**Last Updated:** 2026-12-02
 
 ---
 
@@ -879,3 +879,4 @@ https://support.google.com/googleplay/android-developer/answer/13327111
 |---|---|---|
 | 1.0 | 2026-10-29 | Initial SRS draft with makeup requirements |
 | 1.1 | 2026-11-23 | Updated functional requirements and added explanations for definitions |
+| 1.2 | 2026-12-02 | Added on-device facial analysis workflow, facial landmark processing, derived styling attributes, temporary data disposal, biometric privacy requirements, federal privacy and consumer protection applicability, COPPA considerations, Apple and Google platform privacy requirements, verification criteria, open questions, and official references. |
