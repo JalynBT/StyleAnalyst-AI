@@ -496,7 +496,9 @@ The Welcome Screen will introduce the application and allow users to select how 
 
 The user will be able to access the application's core analysis features through either anonymous or account access.
 
-![Welcome Screen](../UI_Wireframes/6.1.1%20-%20Welcome.png)
+![Welcome Screen](../../UI_Wireframes/6.1.1%20-%20Welcome.png)
+
+<img src="../../UI_Wireframes/6.1.1 - Welcome.png" alt="Welcome Screen" width="300" />
 
 ### 6.1.2 Profile and Preferences Screen
 
