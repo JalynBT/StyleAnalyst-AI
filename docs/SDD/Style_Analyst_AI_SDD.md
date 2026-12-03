@@ -576,29 +576,38 @@ This screen will allow account users to manage their profile and saved styling i
 
 Anonymous users will have access to relevant privacy information but will not have saved analysis data or a persistent profile to manage.
 
-### 6.1.8 Primary Navigation and User Flow
+### 6.1.8 Home Page
 
-The MVP will use a straightforward navigation structure to make the application's core features accessible without overwhelming the user.
+The Home Page will serve as the main navigation hub for the application. It will allow users to access the primary features of the MVP and return to their analysis results.
+
+**Primary elements:**
+- Option to begin a new style analysis.
+- Option to access previously completed analysis results, when available.
+- Navigation to the user's profile and preferences.
+- Navigation to saved styling recommendations for account users.
+- Access to application settings and privacy information.
 
 The primary navigation will include:
 
-- **Home:** Start an analysis or return to the main dashboard.
+- **Home:** Start a new analysis or return to the main dashboard.
 - **My Style:** View completed analysis results and styling recommendations.
-- **Profile:** Manage account information and privacy settings, when applicable.
+- **Profile:** Manage account information and preferences, when applicable.
 
-The primary user flow will be:
+The available features will depend on the user's access type. Account users can revisit saved analysis results, while anonymous users can only access results during their active session.
 
-1. The user opens the application.
-2. The user chooses to continue anonymously, create an account, or sign in.
-3. The user enters the required profile information and preferences.
-4. The user uploads the photographs needed for the selected analysis features.
-5. The application validates the photographs and provides feedback when necessary.
-6. The application performs image analysis locally on the device.
-7. The application displays the finalized styling attributes and analysis results.
-8. The user views personalized recommendations based on the completed analysis.
-9. If the user is signed in, the application saves the finalized styling attributes and analysis results. If the user is anonymous, the results remain available only during the active session and are not saved persistently.
+### 6.1.9 Analysis Retry State Page
 
-[Insert MVP wireframes or mockups here.]
+The Analysis Retry State Page will be displayed when the application cannot successfully complete an image analysis. It will inform users that an issue occurred and allow them to correct the problem or attempt the analysis again.
+
+**Primary elements:**
+- Clear notification that the analysis was unsuccessful.
+- Explanation of the issue, when the application can identify the cause.
+- Instructions for correcting common problems, such as poor lighting, incorrect positioning, or insufficient image quality.
+- Option to return to the image upload screen and replace or retake the photograph.
+- Option to retry the analysis using the existing photograph, when appropriate.
+- Option to return to the Home Page.
+
+The application will not display incomplete or unsuccessful analysis results as finalized recommendations. Temporary image-analysis data will be discarded when no longer needed, including when the user abandons or restarts the analysis.
 
 These screens represent the proposed MVP interface. Additional screens and navigation options may be introduced as enhanced personalization and advanced styling features are developed.
 
