@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Personalized Style AI
 
-**Document Version:** 1.0  
+**Document Version:** 1.2  
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
@@ -22,6 +22,7 @@ This Software Requirements Specification (SRS) defines the intended functional a
 5. [Stretch Goals](#5-stretch-goals)
 6. [Acceptance and Verification Notes](#6-acceptance-and-verification-notes)
 7. [Open Questions](#7-open-questions)
+8. [References](#8-references)
 
 ---
 
@@ -56,6 +57,21 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 | Seasonal color analysis | A styling framework that groups color characteristics into seasonal palettes and subsets |
 | Style profile | A collection of user-provided preferences and analysis results used to personalize recommendations |
 | MVP | Minimum Viable Product |
+| Biometric Identifier | A physical or behavioral characteristic that can be used to identify an individual. Under Illinois BIPA, examples include scans of face geometry. |
+| Biometric Information | Information based on an individual's biometric identifier, subject to the definition and conditions established by applicable law. |
+| BIPA | Illinois Biometric Information Privacy Act (740 ILCS 14), a state law regulating the collection, use, storage, and disclosure of covered biometric identifiers and information. |
+| COPPA | Children's Online Privacy Protection Act, a federal law governing the collection of personal information from children under 13 by covered online services. |
+| Facial Landmark | A computer-generated coordinate representing a specific location on a face, such as an eye corner, nose tip, or chin. |
+| Facial Geometry | The spatial arrangement and proportions of facial features, which may be estimated using facial landmarks. |
+| On-Device Processing | Processing information locally on the user's device instead of transmitting the raw information to a remote server. |
+| Derived Styling Attributes | Generalized characteristics calculated from facial landmarks, such as face shape, eyelid type, canthal tilt, and eyebrow arch. |
+| Data Minimization | Limiting the collection, processing, transmission, and storage of information to what is necessary for the application's functionality. |
+| MediaPipe | A Google AI Edge framework that provides machine-learning solutions, including facial landmark detection. |
+| HIPAA | Health Insurance Portability and Accountability Act, a federal law whose privacy and security requirements apply to covered entities and business associates. |
+| HBNR | Federal Trade Commission Health Breach Notification Rule (16 CFR Part 318), which establishes breach notification requirements for covered personal health record vendors and related entities. |
+| FTC Act | Federal Trade Commission Act, particularly Section 5, which prohibits unfair or deceptive acts or practices in or affecting commerce. |
+| App Privacy Details | Apple's required privacy disclosures in App Store Connect describing an application's data collection and usage practices. |
+| Data Safety | Google Play's required disclosure describing an application's data collection, use, sharing, and security practices. |
 
 ### 1.5 Requirement Language
 
