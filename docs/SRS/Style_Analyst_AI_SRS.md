@@ -438,16 +438,29 @@ The system shall allow users to update their profile, measurements, and preferen
 ### 4.1 Privacy and Security
 
 #### NFR-01 — Data Privacy
-The system shall explain how uploaded images and personal information are used before or when users submit them.
+
+The system shall explain how user-provided images, facial analysis information, measurements, and personal preferences are accessed, processed, transmitted, stored, and used.
+
+The system shall clearly distinguish between information processed locally on the device and information transmitted to the backend or external services.
+
+The system shall disclose applicable third-party data sharing, including sharing with external AI services.
 
 #### NFR-02 — Secure Credential Storage
 If account authentication is implemented, the system shall not store passwords in plaintext and shall use an established authentication and password-storage approach.
 
 #### NFR-03 — Access Control
-The system shall restrict private profile information, saved recommendations, and stored images to the authorized user and authorized system processes.
+
+The system shall restrict private profile information, saved recommendations, stored images, and other persistent personal information to the authorized user or authorized application session and authorized system processes.
+
+If information is stored in a cloud database, the system shall implement appropriate access controls to prevent unauthorized users from accessing another user's information.
 
 #### NFR-04 — Data Deletion
-The system shall provide a way for users to request deletion of uploaded images and associated personal data. The system shall document any necessary exceptions, such as legally required retention or backups that expire according to a defined schedule.
+
+The system shall provide a way for users to request deletion of persistent personal data, including stored images, profile information, measurements, analysis results, derived styling attributes, and saved recommendations.
+
+The system shall document its data-retention and deletion practices, including any legally permitted retention exceptions and backup-retention periods.
+
+If account creation is implemented in a future version, the system shall provide account deletion in accordance with applicable platform requirements.
 
 ### 4.2 Accuracy and Limitations
 
@@ -496,6 +509,174 @@ The system shall identify the main user inputs or contextual factors that influe
 #### NFR-17 — User Choice
 The system shall present styling suggestions as optional recommendations and shall allow users to specify preferences that differ from conventional styling guidance.
 
+#### NFR-18 — On-Device Facial Processing
+
+The system shall perform facial landmark detection and facial proportion calculations locally on the user's device for the supported facial geometry workflow.
+
+The original facial image and raw facial landmark coordinates shall not be transmitted to the backend or external AI services as part of this workflow.
+
+The system shall perform this processing without intentionally storing the original facial image or raw landmark coordinates in persistent device storage.
+
+The proposed implementation may use MediaPipe Face Landmarker or another suitable on-device facial landmark detection solution.
+
+#### NFR-19 — Facial Data Minimization
+
+The system shall minimize the facial information transmitted outside the user's device.
+
+Only approved, generalized styling attributes and relevant user-provided preferences shall be transmitted to the backend when required to generate recommendations.
+
+Examples of permitted derived styling attributes may include:
+
+- Face shape.
+- Eye shape.
+- Eyelid type.
+- Canthal tilt.
+- Eyebrow characteristics.
+
+The system shall treat derived styling attributes as potentially sensitive personal information when they can be associated with a user, profile, or session.
+
+Raw facial images and landmark coordinates shall not be included in AI prompts, backend requests, analytics events, or application logs for the facial geometry workflow.
+
+#### NFR-20 — Facial Analysis Notice and Affirmative Consent
+
+The system shall display a clear facial-analysis notice before enabling the facial analysis camera workflow.
+
+The notice shall explain:
+
+- That the user's face will be analyzed for styling purposes.
+- That facial landmark detection and proportion calculations occur on the user's device.
+- That the original facial image and raw facial landmark coordinates are not intended to be transmitted to the recommendation backend.
+- Which derived styling attributes may be transmitted to the backend or external AI services.
+- Why those attributes are transmitted.
+- Whether the receiving service retains or reuses the information.
+- How the user may decline or withdraw consent.
+
+The system shall require an affirmative user action before beginning facial analysis.
+
+The user shall be able to decline facial analysis and continue using unrelated application features where available.
+
+The application's facial-analysis consent shall be separate from the operating system's camera permission request.
+
+A general camera permission request shall not automatically be treated as consent to facial analysis or transmission of derived styling attributes.
+
+#### NFR-21 — Temporary Facial Data Disposal
+
+The system shall discard temporary facial image data and raw landmark coordinates after the facial geometry analysis is complete.
+
+The system shall not intentionally write temporary facial images or raw landmark coordinates to:
+
+- Persistent application storage.
+- The user's photo gallery.
+- Cloud storage.
+- Application logs.
+- Analytics or tracking systems.
+- Unnecessary cached files.
+
+The system shall release temporary image and landmark data from active application processing as soon as practical after analysis.
+
+The implementation shall use appropriate memory and resource-management practices. The system shall not claim that every copy of data is physically overwritten immediately unless that behavior can be technically verified on the target platform.
+
+#### NFR-22 — Platform Privacy Disclosures and Permissions
+
+The system shall comply with applicable platform privacy, data collection, permission, and disclosure requirements when distributed through the Apple App Store or Google Play Store.
+
+**Apple App Store Requirements**
+
+- The iOS application shall include the `NSCameraUsageDescription` purpose string in its `Info.plist` file when camera access is used.
+- The application shall provide a publicly accessible privacy policy within the application and through App Store Connect metadata.
+- The team shall complete and maintain accurate App Privacy Details, also known as Privacy Nutrition Labels, in App Store Connect.
+- Privacy disclosures shall account for the application's data practices and those of integrated third-party SDKs and services.
+- The application shall clearly disclose applicable personal-data sharing with third-party services, including third-party AI providers, and obtain explicit permission before sharing where required by Apple's policies.
+- The privacy policy shall explain data use, sharing, retention, deletion, and how users may withdraw consent.
+- Facial information processed entirely on-device shall be distinguished from derived information transmitted off-device when determining privacy disclosures.
+
+Apple defines data collection for App Privacy Details in terms of data transmitted off-device that the developer or third-party partners can access beyond what is necessary to service the request in real time. The team shall evaluate actual data practices using Apple's current definitions rather than assuming that every data transmission is automatically classified the same way.
+
+**Google Play Requirements**
+
+- The application shall provide a comprehensive privacy policy accessible within the application and linked in Google Play Console.
+- The team shall complete and maintain an accurate Google Play Data Safety section describing data collection, use, and sharing.
+- Data handling by third-party libraries, SDKs, and AI services shall be included when determining the application's disclosures.
+- The Android application shall request the appropriate camera runtime permission before accessing the camera.
+- The application shall display a prominent in-app disclosure before accessing or collecting personal and sensitive data where required by Google's policy.
+- The disclosure shall explain what information is accessed, how it is used, and whether it is shared.
+- The application shall obtain affirmative user consent where required by Google's User Data policy.
+- If the application supports account creation in a future version, it shall provide an in-app account-deletion process and an external web resource through which users can request account and associated data deletion.
+
+The team shall verify that store disclosures, permission descriptions, privacy policies, and actual application behavior remain consistent.
+
+#### NFR-23 — Biometric Privacy and Legal Review
+
+Before public release, the team shall obtain qualified legal review of the facial geometry processing workflow under applicable biometric privacy and data protection laws.
+
+The review shall include the Illinois Biometric Information Privacy Act (BIPA), 740 ILCS 14, where applicable, and other relevant state or national biometric privacy laws.
+
+Under BIPA Section 10, a scan of face geometry is included in the definition of a biometric identifier. The definition of biometric information also addresses information based on an individual's biometric identifier that is used to identify the individual.
+
+The legal classification of facial landmark coordinates and locally calculated facial geometry shall be reviewed rather than assuming that on-device processing or immediate data disposal removes applicable legal obligations.
+
+If BIPA applies, the application and its privacy documentation shall address:
+
+- **Written Notice and Consent:** Inform the individual in writing that covered biometric identifiers or information are being collected or stored, describe the specific purpose and length of time for collection, storage, and use, and obtain the required written release before collection.
+- **Retention and Destruction:** Establish and make available a written retention schedule and destruction guidelines for covered biometric identifiers and information.
+- **Restrictions on Sale:** Do not sell, lease, trade, or otherwise profit from covered biometric identifiers or information.
+- **Disclosure Restrictions:** Do not disclose or disseminate covered biometric identifiers or information unless the individual consents or another statutory exception applies.
+- **Data Protection:** Store, transmit, and protect covered biometric information using the reasonable standard of care within the relevant industry and at least the level of protection used for other confidential and sensitive information.
+
+Where applicable, the consent process shall satisfy any required written or electronic release requirements. A general camera permission or ordinary camera-use notice shall not automatically be treated as a sufficient biometric consent release.
+
+The application shall not assume that processing facial landmarks locally, deleting temporary data, or avoiding facial recognition automatically removes legal obligations.
+
+#### NFR-24 — Federal Consumer Protection Requirements
+
+The system shall be designed and operated in a manner consistent with applicable federal consumer protection requirements, including Section 5 of the Federal Trade Commission Act (15 U.S.C. § 45).
+
+The system shall not make false, misleading, or deceptive statements about:
+
+- Whether facial analysis occurs on the device.
+- Whether facial images or landmark coordinates are transmitted.
+- Whether derived styling attributes are transmitted to external services.
+- Whether information is stored, retained, or deleted.
+- The accuracy or reliability of facial analysis and styling recommendations.
+- Whether the application uses facial information for identification or authentication.
+
+The team shall evaluate foreseeable privacy, security, and consumer harms associated with facial analysis and third-party AI processing.
+
+The team shall document the application's actual data collection, processing, use, sharing, and retention practices so that privacy disclosures accurately reflect the implemented system.
+
+The FTC's 2023 Policy Statement on Biometric Information and Section 5 of the FTC Act may be considered as nonbinding enforcement guidance. It is not a separate federal biometric privacy statute or an independent regulation.
+
+#### NFR-25 — Children's Privacy and COPPA Compliance
+
+Before public release, the team shall determine whether the application is directed to children under 13 or has actual knowledge that it collects personal information from children under 13.
+
+If the application falls within the scope of the Children's Online Privacy Protection Act (COPPA) and its implementing rule, the system shall comply with applicable requirements concerning:
+
+- Notice to parents regarding collection and use of children's personal information.
+- Verifiable parental consent before covered collection, use, or disclosure.
+- Parental rights to review information, refuse further collection, and request deletion.
+- Limits on collection, use, disclosure, and retention of children's personal information.
+- Reasonable procedures to protect the confidentiality, security, and integrity of children's personal information.
+
+The team shall evaluate whether facial information generated by the application qualifies as a biometric identifier under the COPPA Rule. The amended COPPA Rule includes biometric identifiers that can be used for automated or semi-automated recognition of an individual, with examples such as facial templates and faceprints.
+
+Photographs, videos, or audio files containing a child's image or voice are also addressed in the COPPA Rule's definition of personal information.
+
+The application shall not assume that local processing or immediate deletion automatically removes COPPA obligations when the rule otherwise applies.
+
+#### NFR-26 — Health Information and Federal Agency Privacy Applicability
+
+The current project is intended to provide styling, fashion, beauty, and personal appearance recommendations rather than healthcare services.
+
+The team shall assess whether future features, integrations, or data sources could bring the application within the scope of federal health information privacy or breach notification requirements.
+
+The assessment shall include:
+
+- **HIPAA:** The team shall determine whether the application or its operators become a HIPAA covered entity or business associate through healthcare partnerships, services, or handling of protected health information on behalf of a covered entity.
+- **Health Breach Notification Rule (HBNR):** The team shall determine whether the application becomes a vendor of personal health records, a personal health record related entity, or a service provider subject to 16 CFR Part 318.
+- **Privacy Act of 1974:** The team shall recognize that the Privacy Act generally governs records systems maintained by federal agencies and does not ordinarily apply to an independently operated private mobile application.
+
+If future functionality or partnerships bring the application within the scope of these laws, the team shall update the SRS, privacy policy, data-retention practices, and technical safeguards as required.
 ---
 
 ## 5. Stretch Goals
