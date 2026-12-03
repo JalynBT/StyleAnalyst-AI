@@ -214,7 +214,7 @@ The core recommendation model can run on the project backend. A third-party reco
 
 ## 3.6 Version Control and Collaboration
 
-Use the team's [StyleAnalyst-AI GitHub repository](https://github.com/JalynBT/StyleAnalyst-AI). Make small commits by topic so the architecture, data design, API, and AI changes can each be reviewed independently. For review, the team can use a short-lived feature branch, link the work to a GitHub issue, and request a teammate's review before merging.
+Use the team's StyleAnalyst-AI GitHub repository. Make small commits by topic so the architecture, data design, API, and AI changes can each be reviewed independently. For review, the team can use a short-lived feature branch, link the work to a GitHub issue, and request a teammate's review before merging.
 
 Version the model's feature definitions, label guide, rule set, and evaluation results alongside the code. Keep credentials, user photos, personal measurements, and restricted training examples outside the repository. Update the SDD version, date, and Appendix E when integrating a document revision.
 
