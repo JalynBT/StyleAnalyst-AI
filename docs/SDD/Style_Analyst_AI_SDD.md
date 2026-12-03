@@ -4,7 +4,7 @@
 
 | Document Information | Details |
 |---|---|
-| Document Version | 0.5 |
+| Document Version | 0.6 |
 | Status | Draft |
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
@@ -178,36 +178,45 @@ These constraints will be considered when selecting the technology stack and det
 
 ## 3.2 Backend
 
-**Selected technology:** [TBD]
+**Proposed technology.** Use Python with FastAPI for one backend application. Organize the code into modules for recommendations, account access, backup, and later external services. The mobile analysis code runs separately on the phone as required by §8.3.
 
-**Purpose:** Handle application logic, coordinate AI modules, communicate with the database, and integrate external services.
+For the first prototype, a JSON recommendation request runs a small trained model or a reviewed rule set and returns the result directly. This gives the team a simple path to time and test. If simultaneous advice requests later exceed the response-time target, evaluate Redis Queue (RQ) with Redis for recommendation jobs containing only the approved request fields. Photo uploads have no server queue in this design.
 
 ## 3.3 Database
 
-**Selected technology:** [TBD]
+**Proposed technologies.** Use SQLite on the phone for the style profile, finalized analysis attributes, preferences, and locally saved advice. Evaluate SQLCipher for encryption at rest and store the database key using the device's protected key storage. Keep each guest or signed-in profile separate on a shared phone.
 
-**Purpose:** Store user accounts, preferences, analysis results, and saved recommendations as required.
+Use PostgreSQL for account backup settings and backed-up advice. Supabase is a candidate for hosting PostgreSQL and providing authentication. The app can run local analysis without an account. Account creation alone does not enable backup. The backup setting starts off.
 
 ## 3.4 AI and Computer Vision
 
-**Selected models/libraries:** [TBD]
+| Module | System under consideration | Where it runs and what it produces |
+|---|---|---|
+| Image preparation | Native Android/iOS image decoding and OpenCV | On the phone, correct orientation and check exposure, blur, and framing. Return a usable image buffer or a reason to retake the photo. |
+| Facial mapping | Google MediaPipe Face Landmarker, chosen for the first prototype | On the phone, locate facial regions such as the cheeks. Temporary coordinates guide sampling and supported facial analysis. |
+| Personal color | OpenCV and a season classifier trained in scikit-learn | OpenCV samples usable pixels. Train the classifier offline, export a supported model to ONNX, and test it with ONNX Runtime Mobile. The phone produces the final season and palette. |
+| Body analysis | MediaPipe Pose Landmarker and optional silhouette mask, or measurement calculations | On the phone, estimate relative proportions from a usable full-body photo or user-entered measurements. Save a final styling category when supported. |
+| Styling advice | scikit-learn logistic regression with one classifier per advice tag | On the backend, score possible color and metal suggestions from finalized attributes and preferences. Team-written rules provide the fallback for categories with insufficient data or weak evaluation results. |
 
-**Purpose:** Process images, estimate relevant features, analyze colors, and support personalized recommendations.
+The team will test model export and compare phone predictions with the training implementation before choosing a mobile runtime. Face Landmarker supplies facial points. The team must build and evaluate the logic that turns those points and their surrounding pixels into styling attributes.
 
 ## 3.5 External Services
 
-| Service | Purpose | Selection |
+## 3.5 External Services
+
+| Candidate | Planned use | Data and failure behavior |
 |---|---|---|
-| Weather API | Retrieve weather information | [TBD] |
-| AI model/API | Support recommendations | [TBD] |
-| Image analysis library/model | Extract visual features | [TBD] |
+| Supabase Auth and managed PostgreSQL | Optional sign-in and advice backup | Send authentication information to the auth service and approved advice fields to the account database. If the service is unavailable, keep the local result and let the user retry backup. |
+| Google MediaPipe Tasks SDK | Run face mapping on the user's phone and prototype body mapping | The SDK processes model inputs on the device. Review its performance and usage metrics and include the appropriate disclosure in the consent screen under §8.4. |
+| Open-Meteo Forecast API | Tier 3 weather-aware advice | When requested, send the chosen location and forecast time from the backend. Use temperature and precipitation probability. If the service fails, generate advice with the available occasion and preferences. |
+
+The core recommendation model can run on the project backend. A third-party recommendation provider would require a separate review under §8.4 before integration.
 
 ## 3.6 Version Control and Collaboration
 
-- Repository: [GitHub repository URL]
-- Branching strategy: [Specify]
-- Issue tracking: [GitHub Issues or other]
-- Code review process: [Specify]
+Use the team's [StyleAnalyst-AI GitHub repository](https://github.com/JalynBT/StyleAnalyst-AI). Make small commits by topic so the architecture, data design, API, and AI changes can each be reviewed independently. For review, the team can use a short-lived feature branch, link the work to a GitHub issue, and request a teammate's review before merging.
+
+Version the model's feature definitions, label guide, rule set, and evaluation results alongside the code. Keep credentials, user photos, personal measurements, and restricted training examples outside the repository. Update the SDD version, date, and Appendix E when integrating a document revision.
 
 ---
 
@@ -821,3 +830,4 @@ Examples:
 | 0.1 | 2026-10-29 | Initial SDD template |
 | 0.2 | 2026-11-23 | Updated Sections 2 and 5 |
 | 0.5 | 2026-12-02 | Updated Section 1.4 with security and privacy references. Revised Section 8 to document on-device image analysis, temporary image-data disposal, storage of finalized styling attributes, data protection, external service security, and user data deletion. |
+| 0.6 | 2026-12-03 | Updated Section 3
