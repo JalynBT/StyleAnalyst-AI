@@ -120,7 +120,17 @@ Clothing Terminology
 
 ### 2.1 Product Perspective
 
-The application is expected to include a user interface, backend application logic, a data store, image-analysis functionality, a recommendation engine, and integrations such as a weather service. The final architecture and technology stack will be selected during design.
+The application is expected to include a mobile user interface, backend application logic, a data store, image-analysis functionality, a recommendation engine, and integrations such as a weather service.
+
+The proposed architecture will separate on-device facial geometry analysis from cloud-based recommendation processing.
+
+For facial geometry analysis, the mobile application will use an on-device facial landmark detection solution to process the user's face image and calculate relevant facial proportions. The application will convert these calculations into generalized styling attributes, such as face shape, eyelid type, canthal tilt, and eyebrow arch.
+
+The original facial image and raw facial landmark coordinates are intended to remain on the user's device and be discarded after processing. Only approved derived styling attributes and relevant user preferences will be transmitted to the backend when needed to generate recommendations.
+
+Personal color analysis and full-body image analysis may require separate processing methods. Their image transmission, storage, and retention practices will be determined independently during system design.
+
+The final architecture, database, image-processing approach for other features, and technology stack will be selected during design.
 
 ### 2.2 Product Functions
 
@@ -145,6 +155,16 @@ Users may have different levels of familiarity with color analysis, clothing ter
 - External AI models and APIs may have usage limits, cost, latency, or availability constraints.
 - Development time and available computing resources may require prioritizing core features over stretch goals.
 - The system should support a broad range of appearances, styles, and user preferences without assuming a single ideal appearance.
+- Facial geometry analysis is intended to occur locally on the user's device.
+- The proposed facial landmark detection implementation may use MediaPipe Face Landmarker, which produces 478 estimated 3D facial landmarks per detected face.
+- Raw facial images and landmark coordinates from the facial geometry workflow shall not be transmitted to the recommendation backend.
+- Derived styling attributes may be transmitted to the backend when needed to generate personalized recommendations. These attributes must still be evaluated for privacy implications, particularly when associated with a user profile or session.
+- Facial analysis shall require affirmative user consent before the camera is used for the analysis.
+- Camera access and image processing depend on device compatibility, operating system permissions, and available processing resources.
+- Personal color analysis and full-body image analysis may use different processing methods from facial geometry analysis. Their image-storage and transmission approaches must be determined during design.
+- Third-party AI services and software development kits (SDKs) may have additional data-handling requirements that must be considered before integration.
+- The intended minimum age of application users must be determined before public release to assess whether children's privacy requirements apply.
+- The project team shall evaluate applicable federal and state privacy requirements based on the locations where the application will be offered.
 
 ### 2.5 Minimum Viable Product
 
