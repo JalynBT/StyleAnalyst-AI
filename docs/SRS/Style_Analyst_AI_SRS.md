@@ -745,9 +745,134 @@ The project team should resolve and document these decisions during requirements
 8. What response-time and usability targets are achievable within the capstone schedule?
 9. Will users be able to correct or override an estimated color season, face shape, or body-shape classification?
 10. Which accessibility and privacy criteria will be used during testing?
+11. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will other on-device solutions be evaluated?
+12. Which facial characteristics and proportions will be calculated from the 478 estimated facial landmarks?
+13. Which derived facial styling attributes will be transmitted to the backend, and will those attributes be associated with a user profile or temporary session?
+14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service?
+15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis?
+16. What data-retention and deletion practices will apply to external AI services and other third-party providers?
+17. What is the intended minimum age of application users, and will the application be directed to children under 13?
+18. Which biometric privacy laws apply based on the locations where the application will be offered, and does the proposed facial geometry processing workflow fall within those laws?
+19. How will the application record, manage, and withdraw facial-analysis consent?
+20. Which AI provider or model will be used for generating makeup, eyelash, eyebrow, and eyewear recommendations?
+21. Which third-party libraries and SDKs will be included, and how will their data collection and sharing practices be reviewed?
+22. Will the application remain a styling and beauty recommendation service, or will any future features involve health-related information that could affect federal privacy requirements?
+---
+## 8. References
+
+### Facial Analysis and Image Processing
+
+[1] Google AI Edge. *MediaPipe Face Landmarker.*
+
+Documentation describing facial landmark detection, including 478 estimated 3D facial landmarks per face.
+
+https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker
+
+### State Biometric Privacy Laws
+
+[2] Illinois General Assembly. *740 ILCS 14/10 — Biometric Information Privacy Act: Definitions.*
+
+Defines biometric identifiers, including scans of hand or face geometry, and defines biometric information.
+
+https://www.ilga.gov/documents/legislation/ilcs/documents/074000140K10.htm
+
+[3] Illinois General Assembly. *740 ILCS 14/15 — Retention; Collection; Disclosure; Destruction.*
+
+Establishes requirements concerning written policies, notice, written release, retention, destruction, disclosure, and protection of biometric identifiers and information.
+
+https://www.ilga.gov/legislation/ilcs/fulltext?DocName=074000140K15
+
+### Federal Consumer Protection and Biometric Information
+
+[4] United States Congress. *Federal Trade Commission Act, Section 5 — 15 U.S.C. § 45.*
+
+Prohibits unfair or deceptive acts or practices in or affecting commerce.
+
+https://uscode.house.gov/us/usc/119-118/t15/s45/
+
+[5] Federal Trade Commission. *Policy Statement of the Federal Trade Commission on Biometric Information and Section 5 of the Federal Trade Commission Act* (May 18, 2023).
+
+A nonbinding policy statement discussing consumer privacy, data security, accuracy, and potential unfair or deceptive practices involving biometric information.
+
+https://www.ftc.gov/system/files/ftc_gov/pdf/p225402biometricpolicystatement.pdf
+
+### Children's Online Privacy Protection
+
+[6] United States Congress. *Children's Online Privacy Protection Act — 15 U.S.C. §§ 6501–6506.*
+
+Establishes federal requirements concerning the collection and use of personal information from children under 13 by covered online services.
+
+https://uscode.house.gov/us/usc/t15/chapter91.html
+
+[7] Federal Trade Commission. *Children's Online Privacy Protection Rule; Final Rule — 90 Federal Register 16918* (April 22, 2025).
+
+Amends the COPPA Rule, including the definition of personal information to include biometric identifiers that can be used for automated or semi-automated recognition. The amended rule became effective June 23, 2025, with the general compliance date of April 22, 2026.
+
+https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm
+
+### Health Information and Breach Notification
+
+[8] United States Department of Health and Human Services. *Covered Entities and Business Associates.*
+
+Explains which organizations are subject to HIPAA, including health plans, healthcare clearinghouses, certain healthcare providers, and business associates.
+
+https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html
+
+[9] Federal Trade Commission. *Health Breach Notification Rule — 16 CFR Part 318.*
+
+Establishes breach notification requirements for vendors of personal health records, personal health record related entities, and applicable third-party service providers.
+
+https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/xhtml/CFR-2026-title16-vol1-part318.html
+
+### Federal Agency Privacy
+
+[10] United States Department of Justice. *Privacy Act of 1974 — 5 U.S.C. § 552a.*
+
+Explains federal agency requirements for the collection, maintenance, use, and disclosure of personal information in agency systems of records.
+
+https://www.justice.gov/opcl/privacy-act-1974
+
+### Apple App Store Requirements
+
+[11] Apple Developer. *App Review Guidelines — Section 5.1: Privacy.*
+
+Covers privacy policies, data collection, user consent, third-party data sharing, and sharing personal data with third-party AI services.
+
+https://developer.apple.com/app-store/review/guidelines/
+
+[12] Apple Developer. *App Privacy Details on the App Store.*
+
+Explains App Store privacy disclosures, third-party SDK collection, on-device processing, and the definition of data collection.
+
+https://developer.apple.com/app-store/app-privacy-details/
+
+[13] Apple Developer. *NSCameraUsageDescription.*
+
+Documents the required camera purpose-description key in the iOS Info.plist file when the application accesses the device camera.
+
+https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSCameraUsageDescription
+
+### Google Play Store Requirements
+
+[14] Google Play Console Help. *User Data Policy.*
+
+Covers personal and sensitive user data, prominent in-app disclosures, affirmative consent, privacy policies, permissions, and third-party SDK requirements.
+
+https://support.google.com/googleplay/android-developer/answer/10144311
+
+[15] Google Play Console Help. *Provide Information for Google Play's Data Safety Section.*
+
+Explains Data Safety declarations, data collection, sharing, third-party SDK disclosures, encryption, and data deletion.
+
+https://support.google.com/googleplay/android-developer/answer/10787469
+
+[16] Google Play Console Help. *Understanding Google Play's App Account Deletion Requirements.*
+
+Explains in-app and external account-deletion requirements when an application allows users to create accounts.
+
+https://support.google.com/googleplay/android-developer/answer/13327111
 
 ---
-
 ## Revision History
 
 | Version | Date | Description |
