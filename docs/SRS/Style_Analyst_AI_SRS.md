@@ -1,11 +1,11 @@
 # Software Requirements Specification (SRS)
 ## Personalized Style AI
 
-**Document Version:** 1.2  
+**Document Version:** 1.3  
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
-**Last Updated:** 2026-12-02
+**Last Updated:** 2026-12-03
 
 ---
 
@@ -122,16 +122,9 @@ Clothing Terminology
 
 The application is expected to include a mobile user interface, backend application logic, a data store, image-analysis functionality, a recommendation engine, and integrations such as a weather service.
 
-The proposed architecture will separate on-device facial geometry analysis from cloud-based recommendation processing.
+The mobile application shall allow the user to capture or select a photo, give consent, and upload the photo to the project backend. The backend shall queue the request, process the image, and generate styling advice. Facial analysis, personal color analysis, and supported body-shape analysis shall run on the backend server.
 
-For facial geometry analysis, the mobile application will use an on-device facial landmark detection solution to process the user's face image and calculate relevant facial proportions. The application will convert these calculations into generalized styling attributes, such as face shape, eyelid type, canthal tilt, and eyebrow arch.
-
-The original facial image and raw facial landmark coordinates are intended to remain on the user's device and be discarded after processing. Only approved derived styling attributes and relevant user preferences will be transmitted to the backend when needed to generate recommendations.
-
-Personal color analysis and full-body image analysis may require separate processing methods. Their image transmission, storage, and retention practices will be determined independently during system design.
-
-The final architecture, database, image-processing approach for other features, and technology stack will be selected during design.
-
+If the user is signed in and selects Save, the backend shall save the generated advice to the project database before returning it to the mobile application. Guests and signed-in users who leave Save off shall still receive their advice. The uploaded photo and temporary analysis data shall be discarded after processing.
 ### 2.2 Product Functions
 
 At a high level, the system is expected to:
@@ -509,17 +502,8 @@ The system shall identify the main user inputs or contextual factors that influe
 #### NFR-17 — User Choice
 The system shall present styling suggestions as optional recommendations and shall allow users to specify preferences that differ from conventional styling guidance.
 
-#### NFR-18 — On-Device Facial Processing
 
-The system shall perform facial landmark detection and facial proportion calculations locally on the user's device for the supported facial geometry workflow.
-
-The original facial image and raw facial landmark coordinates shall not be transmitted to the backend or external AI services as part of this workflow.
-
-The system shall perform this processing without intentionally storing the original facial image or raw landmark coordinates in persistent device storage.
-
-The proposed implementation may use MediaPipe Face Landmarker or another suitable on-device facial landmark detection solution.
-
-#### NFR-19 — Facial Data Minimization
+#### NFR-18 — Facial Data Minimization
 
 The system shall minimize the facial information transmitted outside the user's device.
 
@@ -537,7 +521,7 @@ The system shall treat derived styling attributes as potentially sensitive perso
 
 Raw facial images and landmark coordinates shall not be included in AI prompts, backend requests, analytics events, or application logs for the facial geometry workflow.
 
-#### NFR-20 — Facial Analysis Notice and Affirmative Consent
+#### NFR-19 — Facial Analysis Notice and Affirmative Consent
 
 The system shall display a clear facial-analysis notice before enabling the facial analysis camera workflow.
 
@@ -559,7 +543,7 @@ The application's facial-analysis consent shall be separate from the operating s
 
 A general camera permission request shall not automatically be treated as consent to facial analysis or transmission of derived styling attributes.
 
-#### NFR-21 — Temporary Facial Data Disposal
+#### NFR-20 — Temporary Facial Data Disposal
 
 The system shall discard temporary facial image data and raw landmark coordinates after the facial geometry analysis is complete.
 
@@ -576,7 +560,7 @@ The system shall release temporary image and landmark data from active applicati
 
 The implementation shall use appropriate memory and resource-management practices. The system shall not claim that every copy of data is physically overwritten immediately unless that behavior can be technically verified on the target platform.
 
-#### NFR-22 — Platform Privacy Disclosures and Permissions
+#### NFR-21 — Platform Privacy Disclosures and Permissions
 
 The system shall comply with applicable platform privacy, data collection, permission, and disclosure requirements when distributed through the Apple App Store or Google Play Store.
 
@@ -605,7 +589,7 @@ Apple defines data collection for App Privacy Details in terms of data transmitt
 
 The team shall verify that store disclosures, permission descriptions, privacy policies, and actual application behavior remain consistent.
 
-#### NFR-23 — Biometric Privacy and Legal Review
+#### NFR-22 — Biometric Privacy and Legal Review
 
 Before public release, the team shall obtain qualified legal review of the facial geometry processing workflow under applicable biometric privacy and data protection laws.
 
@@ -627,7 +611,7 @@ Where applicable, the consent process shall satisfy any required written or elec
 
 The application shall not assume that processing facial landmarks locally, deleting temporary data, or avoiding facial recognition automatically removes legal obligations.
 
-#### NFR-24 — Federal Consumer Protection Requirements
+#### NFR-23 — Federal Consumer Protection Requirements
 
 The system shall be designed and operated in a manner consistent with applicable federal consumer protection requirements, including Section 5 of the Federal Trade Commission Act (15 U.S.C. § 45).
 
@@ -646,7 +630,7 @@ The team shall document the application's actual data collection, processing, us
 
 The FTC's 2023 Policy Statement on Biometric Information and Section 5 of the FTC Act may be considered as nonbinding enforcement guidance. It is not a separate federal biometric privacy statute or an independent regulation.
 
-#### NFR-25 — Children's Privacy and COPPA Compliance
+#### NFR-24 — Children's Privacy and COPPA Compliance
 
 Before public release, the team shall determine whether the application is directed to children under 13 or has actual knowledge that it collects personal information from children under 13.
 
@@ -664,7 +648,7 @@ Photographs, videos, or audio files containing a child's image or voice are also
 
 The application shall not assume that local processing or immediate deletion automatically removes COPPA obligations when the rule otherwise applies.
 
-#### NFR-26 — Health Information and Federal Agency Privacy Applicability
+#### NFR-25 — Health Information and Federal Agency Privacy Applicability
 
 The current project is intended to provide styling, fashion, beauty, and personal appearance recommendations rather than healthcare services.
 
@@ -734,10 +718,10 @@ Example requirement-to-test mapping:
 The project team should resolve and document these decisions during requirements review and design:
 
 1. Which requirements are part of the MVP, and which remain stretch goals?
-2. Which image-analysis and AI models or services will be used?
+2. Which image-analysis and AI models or services will be used? - MediaPipe Face Landmarker 
 3. Will photographs be stored, processed temporarily, or deleted after analysis?
-4. Which database and backend framework will be used?
-5. Which weather service will be used, and what are its limits?
+4. Which database and backend framework will be used? - Python with FastAPI and PostgreSQL
+5. Which weather service will be used, and what are its limits? - Open-Meteo for weather
 6. Will the system provide general makeup color families or attempt to recommend specific commercial product shades?
 7. How will color analysis and recommendation quality be evaluated?
 8. What response-time and usability targets are achievable within the capstone schedule?
@@ -746,8 +730,8 @@ The project team should resolve and document these decisions during requirements
 11. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will other on-device solutions be evaluated?
 12. Which facial characteristics and proportions will be calculated from the 478 estimated facial landmarks?
 13. Which derived facial styling attributes will be transmitted to the backend, and will those attributes be associated with a user profile or temporary session?
-14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service?
-15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis?
+14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service? Transmitted with an optional Save
+15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis? Images will be transmitted, but only Style advice optionally saved
 16. What data-retention and deletion practices will apply to external AI services and other third-party providers?
 17. What is the intended minimum age of application users, and will the application be directed to children under 13?
 18. Which biometric privacy laws apply based on the locations where the application will be offered, and does the proposed facial geometry processing workflow fall within those laws?
@@ -878,3 +862,4 @@ https://support.google.com/googleplay/android-developer/answer/13327111
 | 1.0 | 2026-10-29 | Initial SRS draft with makeup requirements |
 | 1.1 | 2026-11-23 | Updated functional requirements and added explanations for definitions |
 | 1.2 | 2026-12-02 | Added on-device facial analysis workflow, facial landmark processing, derived styling attributes, temporary data disposal, biometric privacy requirements, federal privacy and consumer protection applicability, COPPA considerations, Apple and Google platform privacy requirements, verification criteria, open questions, and official references. |
+| 1.3 | 2026-12-03 | Updating SRS to reflect SDD changes (SDD section 3)
