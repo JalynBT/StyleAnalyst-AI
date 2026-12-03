@@ -710,8 +710,6 @@ Example requirement-to-test mapping:
 
 | Requirement | Verification Example |
 |---|---|
-| Requirement | Verification Example |
-|---|---|
 | FR-03 | Capture or select a facial image using the on-device facial analysis workflow and verify that supported image input is accepted. |
 | FR-04 | Submit images with poor lighting, blur, obstructed features, or extreme angles and verify that the system provides appropriate guidance. |
 | FR-05 | Inspect facial image preprocessing and verify that the facial geometry workflow operates locally on the device. |
