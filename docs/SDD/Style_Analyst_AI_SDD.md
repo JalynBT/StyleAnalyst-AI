@@ -79,7 +79,25 @@ The goal of Personalized Style AI is to bring multiple aspects of personal styli
 - Software Requirements Specification (SRS): `SRS.md`
 - Project README: `README.md`
 - Senior Software Engineering Capstone course guidelines and project requirements
-- [More to come]
+
+**Security and Privacy References**
+
+- [OWASP Mobile Application Security Verification Standard (MASVS)](https://mas.owasp.org/MASVS/) — Provides security controls and guidance for mobile application storage, cryptography, authentication, network communication, platform interaction, and privacy.
+- [OWASP Mobile Application Security Testing Guide (MASTG)](https://mas.owasp.org/MASTG/) — Provides testing procedures for evaluating mobile application security controls on Android and iOS.
+- [OWASP Application Security Verification Standard (ASVS)](https://asvs.owasp.org/) — Provides security requirements for web applications and web services, including backend security.
+- [OWASP API Security Top 10](https://owasp.org/www-project-api-security/) — Identifies common API security risks, including broken authentication and authorization vulnerabilities.
+
+**Mobile Platform Security References**
+
+- [Android Keystore System](https://developer.android.com/privacy-and-security/keystore) — Documentation for protecting cryptographic keys and restricting their use on Android devices.
+- [Android Network Security Configuration](https://developer.android.com/privacy-and-security/security-config) — Documentation for configuring secure network connections and preventing unencrypted traffic on Android.
+- [Apple Keychain Services](https://developer.apple.com/documentation/security/keychain-services) — Documentation for securely storing sensitive information, credentials, and cryptographic keys on Apple platforms.
+- [Apple App Transport Security](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) — Documentation for protecting network connections and requiring secure communication on Apple platforms.
+
+**On-Device Image Processing References**
+
+- [Google MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) — Technical documentation for detecting facial landmarks and related facial features using on-device image processing.
+- [Google MediaPipe Tasks Privacy Notice](https://developers.google.com/edge/mediapipe/solutions/privacy) — Describes MediaPipe's handling of input data and its collection of performance and usage metrics.
 
 ---
 
