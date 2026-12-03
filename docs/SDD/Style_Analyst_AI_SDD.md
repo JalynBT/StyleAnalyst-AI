@@ -510,6 +510,8 @@ This screen will collect the information needed to personalize the user's analys
 
 For anonymous users, profile information and preferences will only be retained temporarily during the active session. For account users, permitted profile information and preferences may be saved for future sessions.
 
+<img src="../../UI_Wireframes/6.1.2 - Profile and preferences.png" alt="Profile and preferences" width="300" />
+
 ### 6.1.3 Image Upload and Review Screen
 
 This screen will allow users to provide the images needed for their style analysis.
@@ -524,6 +526,8 @@ This screen will allow users to provide the images needed for their style analys
 
 Images will be processed on the user's device. Original photographs and temporary image-analysis data will not be intentionally saved as persistent application data.
 
+<img src="../../UI_Wireframes/6.1.3 - Photo upload and review.png" alt="Photo upload and review" width="300" />
+
 ### 6.1.4 Analysis Progress Screen
 
 This screen will appear while the application processes the user's submitted information and photographs.
@@ -533,6 +537,8 @@ This screen will appear while the application processes the user's submitted inf
 - Explanation that image analysis is performed on the device.
 - Notification when analysis is completed.
 - Appropriate error messages and options to retry when analysis cannot be completed.
+
+<img src="../../UI_Wireframes/6.1.4 - Analysis progress.png" alt="Analysis progress" width="300" />
 
 ### 6.1.5 My Style and Results Screen
 
@@ -550,6 +556,8 @@ For account users, the finalized styling attributes and analysis results will be
 
 For anonymous users, results will only be available during the active session. They will not be saved persistently and will be discarded when the session ends.
 
+<img src="../../UI_Wireframes/6.1.5 - My style and results.png" alt="My style and results" width="300" />
+
 ### 6.1.6 Recommendations Screen
 
 This screen will present styling recommendations generated using the user's finalized style attributes.
@@ -564,6 +572,8 @@ Recommendations will be available to both anonymous and account users during the
 
 Additional recommendation categories, such as detailed makeup, hairstyle, and clothing recommendations, may be added as later development tiers are implemented.
 
+<img src="../../UI_Wireframes/6.1.6 - Recommendations.png" alt="Recommendations" width="300" />
+
 ### 6.1.7 Profile, Settings, and Privacy Screen
 
 This screen will allow account users to manage their profile and saved styling information. It will also provide privacy information to all users.
@@ -577,6 +587,8 @@ This screen will allow account users to manage their profile and saved styling i
 - Option to sign out for account users.
 
 Anonymous users will have access to relevant privacy information but will not have saved analysis data or a persistent profile to manage.
+
+<img src="../../UI_Wireframes/6.1.7 - Profile, settings and privacy.png" alt="Profile, settings and privacy" width="300" />
 
 ### 6.1.8 Home Screen
 
@@ -597,6 +609,8 @@ The primary navigation will include:
 
 The available features will depend on the user's access type. Account users can revisit saved analysis results, while anonymous users can only access results during their active session.
 
+<img src="../../UI_Wireframes/6.1.8 - Home.png" alt="Home" width="300" />
+
 ### 6.1.9 Analysis Retry State Screen
 
 The Analysis Retry State Page will be displayed when the application cannot successfully complete an image analysis. It will inform users that an issue occurred and allow them to correct the problem or attempt the analysis again.
@@ -610,6 +624,8 @@ The Analysis Retry State Page will be displayed when the application cannot succ
 - Option to return to the Home Page.
 
 The application will not display incomplete or unsuccessful analysis results as finalized recommendations. Temporary image-analysis data will be discarded when no longer needed, including when the user abandons or restarts the analysis.
+
+<img src="../../UI_Wireframes/6.1.9 - Analysis retry state.png" alt="Analysis retry state" width="300" />
 
 These screens represent the proposed MVP interface. Additional screens and navigation options may be introduced as enhanced personalization and advanced styling features are developed.
 
