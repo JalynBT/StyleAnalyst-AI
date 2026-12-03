@@ -576,7 +576,7 @@ This screen will allow account users to manage their profile and saved styling i
 
 Anonymous users will have access to relevant privacy information but will not have saved analysis data or a persistent profile to manage.
 
-### 6.1.8 Home Page
+### 6.1.8 Home Screen
 
 The Home Page will serve as the main navigation hub for the application. It will allow users to access the primary features of the MVP and return to their analysis results.
 
@@ -595,7 +595,7 @@ The primary navigation will include:
 
 The available features will depend on the user's access type. Account users can revisit saved analysis results, while anonymous users can only access results during their active session.
 
-### 6.1.9 Analysis Retry State Page
+### 6.1.9 Analysis Retry State Screen
 
 The Analysis Retry State Page will be displayed when the application cannot successfully complete an image analysis. It will inform users that an issue occurred and allow them to correct the problem or attempt the analysis again.
 
