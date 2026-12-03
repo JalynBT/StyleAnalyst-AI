@@ -4,12 +4,12 @@
 
 | Document Information | Details |
 |---|---|
-| Document Version | 0.2 |
+| Document Version | 0.5 |
 | Status | Draft |
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
 | Authors | Jalyn Thompson, Will Miller, Cole Milam |
-| Last Updated | 2026-11-23 |
+| Last Updated | 2026-12-02 |
 
 ---
 
@@ -820,3 +820,4 @@ Examples:
 |---|---|---|
 | 0.1 | 2026-10-29 | Initial SDD template |
 | 0.2 | 2026-11-23 | Updated Sections 2 and 5 |
+| 0.5 | 2026-12-02 | Updated Section 1.4 with security and privacy references. Revised Section 8 to document on-device image analysis, temporary image-data disposal, storage of finalized styling attributes, data protection, external service security, and user data deletion. |
