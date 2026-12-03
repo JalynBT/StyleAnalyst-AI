@@ -730,8 +730,8 @@ The project team should resolve and document these decisions during requirements
 11. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will other on-device solutions be evaluated?
 12. Which facial characteristics and proportions will be calculated from the 478 estimated facial landmarks?
 13. Which derived facial styling attributes will be transmitted to the backend, and will those attributes be associated with a user profile or temporary session?
-14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service? Transmitted with an optional Save
-15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis? Images will be transmitted, but only Style advice optionally saved
+14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service? - Transmitted with an optional Save
+15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis? - Images will be transmitted, but only Style advice optionally saved
 16. What data-retention and deletion practices will apply to external AI services and other third-party providers?
 17. What is the intended minimum age of application users, and will the application be directed to children under 13?
 18. Which biometric privacy laws apply based on the locations where the application will be offered, and does the proposed facial geometry processing workflow fall within those laws?
