@@ -581,25 +581,103 @@ Potential evaluation methods:
 
 # 8. Security and Privacy Design
 
+# 8. Security and Privacy Design
+
 ## 8.1 Authentication and Authorization
 
-*Describe how users log in and how access to private data is restricted.*
+The application will restrict access to user-specific profile information, saved styling attributes, and recommendation data.
+
+**Authentication:**
+- Users must be authenticated before accessing account-associated profile information and saved analysis results.
+- The application will use an established authentication solution rather than implementing a custom authentication mechanism.
+- Authentication credentials shall not be stored in plaintext.
+- Session tokens and other sensitive authentication information shall be protected using secure storage mechanisms provided by the mobile platform.
+- The selected authentication provider and implementation details are still to be determined.
+
+**Authorization:**
+- The backend shall verify that a user is authorized to access or modify the requested data.
+- Users shall only be able to access their own profile information, finalized styling attributes, and saved recommendations.
+- Authorization checks shall be performed by the backend rather than relying only on restrictions in the mobile interface.
+- Requests attempting to access another user's information shall be denied.
 
 ## 8.2 Data Protection
 
-*Describe protection for credentials, profile data, and uploaded images.*
+The application will minimize the amount of sensitive information it stores and protect the information that must be retained.
 
-## 8.3 Image Privacy
+**Data that will be stored:**
+- User account and profile information, where applicable.
+- User preferences and other information voluntarily provided by the user.
+- All finalized styling attributes produced by the application's analysis features.
+- Recommendations and other information needed to support the application's functionality.
 
-*Document consent, processing, storage, retention, and deletion.*
+**Data protection measures:**
+- Communication between the mobile application and backend shall use HTTPS/TLS.
+- Stored user information and finalized styling attributes shall be protected through appropriate access controls.
+- The selected database and storage solution should support encryption at rest.
+- Sensitive credentials, API keys, and other application secrets shall not be hardcoded into the mobile application.
+- Sensitive user information shall not be included in application logs, debugging output, or unnecessary analytics.
+- Access to stored information shall be limited to authorized users and application processes.
+
+The specific database, authentication provider, and encryption implementation will be selected during development.
+
+## 8.3 Image Privacy and On-Device Analysis
+
+Personalized Style AI will perform image analysis directly on the user's device to reduce the exposure of personal photographs and extracted image information.
+
+The application will use on-device processing for supported photo-based analyses, including personal color analysis, facial characteristic analysis, and body-related styling analysis.
+
+**Image Processing Workflow:**
+
+1. **Image Submission:** The user selects or captures an image and requests a supported analysis. The application will explain how the image is used before processing.
+2. **On-Device Processing:** The image is processed locally on the user's device. The application will perform the required image validation, preprocessing, feature extraction, and analysis without uploading the original image to the backend or an external image-analysis service.
+3. **Attribute Extraction:** The application may temporarily extract information such as facial landmarks, body landmarks, color characteristics, proportions, and other visual features needed to complete the analysis.
+4. **Final Styling Analysis:** The application uses the extracted information to determine the final styling attributes for the user.
+5. **Result Storage:** All finalized styling attributes will be saved to the user's associated analysis record or style profile. These may include color season and palette information, facial characteristics, eye-related attributes, eyebrow and eyelash characteristics, body-shape classifications, and other finalized styling attributes supported by the application.
+6. **Temporary Data Disposal:** The original image and temporary analysis information, including extracted landmarks, intermediate measurements, and temporary image-processing data, will be discarded after the analysis is completed.
+
+**Image Storage Rules:**
+
+- Original facial and full-body images shall not be permanently stored by the application.
+- Raw facial or body landmark coordinates shall not be saved as persistent user data.
+- Intermediate calculations, temporary image crops, and extracted features used only to produce the final analysis shall not be retained.
+- The application shall not intentionally write temporary images or intermediate analysis information to persistent storage, logs, analytics systems, or backups.
+- Temporary application-managed files and data shall be released or discarded as soon as practical after processing is complete.
+- Only finalized styling attributes and other necessary user information shall be retained for future recommendations and personalization.
+
+The application cannot guarantee that every temporary value in device memory is physically overwritten immediately because memory management is controlled partly by the operating system. The design will therefore avoid intentionally persisting temporary image data and will release temporary application-managed data as soon as processing is complete.
 
 ## 8.4 External Service Security
 
-*Explain how API keys and secrets will be stored and how external requests will be secured.*
+External services may be used for features such as AI-assisted recommendations and weather integration. However, external services will not be responsible for processing the user's original photographs.
+
+**External Service Requirements:**
+- Original images, raw facial or body landmarks, and temporary image-analysis data shall not be sent to external AI services or other third parties.
+- When an external recommendation service is used, it may receive only the finalized styling attributes and the additional preferences or contextual information necessary to generate the requested recommendation.
+- External requests shall use HTTPS/TLS.
+- API keys, access tokens, and other service credentials shall be stored securely on the backend or in an appropriate secret-management solution rather than embedded in the mobile application.
+- The team shall review the privacy, data-retention, and security practices of external services before integrating them.
+- External service failures shall not cause the application to expose private user information.
+
+**Image-Processing Library Considerations:**
+
+Any on-device image-processing library or SDK must be reviewed for its data handling and network behavior.
+
+For example, Google's MediaPipe Tasks Privacy Notice states that input data is processed on the device and is not sent to Google's servers. However, MediaPipe also sends performance and usage metrics to Google. If MediaPipe Tasks is used, the team must review what metrics are transmitted and provide any required user disclosure or consent.
 
 ## 8.5 User Data Deletion
 
-*Describe how account deletion and associated data deletion will work, including any documented retention exceptions.*
+Users shall have a way to request deletion of their saved information.
+
+**Deletion Requirements:**
+- Users shall be able to request deletion of their saved finalized styling attributes.
+- Users shall be able to request deletion of their associated profile information and saved recommendations.
+- If account creation is implemented, users shall have a way to request deletion of their account and associated application data.
+- Deletion shall remove the applicable information from the active application database and associated user records.
+- Locally cached user information and authentication data shall also be removed when the applicable account or data is deleted.
+- Any retained backup copies shall expire according to the documented backup-retention policy.
+- The application shall not retain original images or temporary image-analysis data after the analysis process has completed.
+
+The application will retain finalized styling attributes so that users can receive future personalized recommendations. These attributes will remain associated with the user's profile until the user removes them or requests deletion of the associated data.
 
 ---
 
