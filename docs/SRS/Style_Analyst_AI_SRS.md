@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Personalized Style AI
 
-**Document Version:** 1.3  
+**Document Version:** 1.3.1
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
@@ -483,15 +483,40 @@ The system design should support multiple users without requiring a complete arc
 The interface shall support common desktop and mobile-sized viewports.
 
 #### NFR-12 — Readability and Color Accessibility
-The interface shall use readable text and shall not rely on color alone to convey important information.
 
-#### NFR-13 — Understandable Recommendations
-The system shall use respectful, understandable language and explain specialized styling terminology where practical.
+The system shall provide sufficient contrast between text, icons, controls, and their backgrounds to support users with visual impairments.
+
+The system shall:
+- Provide sufficient contrast for important interface components and graphical information.
+- Provide text labels for color palettes and color selections so users do not have to identify colors visually.
+- Support text resizing and device accessibility settings without hiding important information or making features unusable.
+- Support high-contrast or increased-contrast display settings where supported by the mobile platform.
+
+#### NFR-13 — Understandable and Respectful Language
+
+The system shall use clear, respectful, and understandable language throughout the application.
+
+The system shall:
+- Explain specialized styling and beauty terminology where practical.
+- Avoid language that shames, criticizes, or negatively characterizes a user's appearance.
+- Present styling recommendations as optional suggestions rather than requirements.
+- Avoid making assumptions about a user's gender, body size, age, or personal preferences.
+- Use neutral and inclusive descriptions when referring to users and their appearance.
 
 ### 4.5 Inclusion and Ethical Design
 
 #### NFR-14 — Inclusive Recommendations
-The system shall support varied appearances, body proportions, styles, and preferences to the extent supported by its data and models. The team shall test across a range of representative inputs where feasible.
+
+The system shall support users with varied appearances, body proportions, body sizes, gender identities, and personal styles to the extent supported by its data and models.
+
+The system shall:
+- Support users of all gender identities, including nonbinary users.
+- Avoid assuming a user's gender based on facial features, body shape, photographs, or other appearance-related information.
+- Avoid requiring users to identify as exclusively male or female to access styling recommendations.
+- Support a range of body shapes and sizes, including fat and plus-size users.
+- Avoid presenting particular body sizes or shapes as undesirable or in need of correction.
+- Provide clothing recommendations based on user preferences, fit, comfort, and style rather than assuming clothing choices must correspond to gender.
+- Test recommendations using representative examples of different appearances, body sizes, proportions, and gender presentations where feasible.
 
 #### NFR-15 — No Attractiveness Scoring
 The system shall not assign users numerical attractiveness scores or rank their worth based on appearance.
@@ -501,7 +526,6 @@ The system shall identify the main user inputs or contextual factors that influe
 
 #### NFR-17 — User Choice
 The system shall present styling suggestions as optional recommendations and shall allow users to specify preferences that differ from conventional styling guidance.
-
 
 #### NFR-18 — Facial Data Minimization
 
@@ -661,6 +685,40 @@ The assessment shall include:
 - **Privacy Act of 1974:** The team shall recognize that the Privacy Act generally governs records systems maintained by federal agencies and does not ordinarily apply to an independently operated private mobile application.
 
 If future functionality or partnerships bring the application within the scope of these laws, the team shall update the SRS, privacy policy, data-retention practices, and technical safeguards as required.
+
+#### NFR-26 — Screen Reader and Assistive Technology Support
+
+The system shall support commonly available assistive technologies to make application content and functionality accessible to users with disabilities.
+
+The system shall:
+- Provide accessible labels and descriptions for buttons, icons, images, and interactive elements.
+- Support screen readers, including Apple VoiceOver and Android TalkBack.
+- Maintain a logical reading and navigation order.
+- Communicate selected options, errors, and status changes through accessible descriptions.
+- Provide text descriptions of visual information when necessary, including seasonal color results and body shape recommendations.
+
+#### NFR-27 — Motor Accessibility
+
+The system shall support users with limited dexterity, mobility, coordination, or motor control.
+
+The system shall:
+- Provide sufficiently large buttons and interactive controls to reduce the need for precise tapping.
+- Maintain adequate spacing between interactive elements to reduce accidental selections.
+- Avoid requiring complex gestures, prolonged screen contact, or precise movements when an alternative interaction is practical.
+- Provide alternatives to camera capture, such as selecting an existing photograph from the user's device.
+- Support applicable device-level accessibility features, including voice control and switch-based navigation.
+- Avoid unnecessary time limits for completing forms, uploading photographs, or viewing recommendations.
+
+#### NFR-28 — Body-Size Representation and Clothing Availability
+
+The system shall provide clothing recommendations that consider users across a range of body sizes and proportions.
+
+The system shall:
+- Avoid assuming that users want to hide, minimize, or change any particular body feature.
+- Present clothing suggestions without implying that certain body shapes or sizes are undesirable.
+- Consider extended and plus-size clothing options when supported by the available clothing data.
+- Clearly communicate available clothing sizes when product or clothing inventory information is provided.
+- Allow users to select preferred fits, clothing styles, and comfort preferences.
 ---
 
 ## 5. Stretch Goals
@@ -854,6 +912,20 @@ Explains in-app and external account-deletion requirements when an application a
 
 https://support.google.com/googleplay/android-developer/answer/13327111
 
+### Accessibility References
+
+- **World Wide Web Consortium (W3C).** *Web Content Accessibility Guidelines (WCAG) 2.2.*  
+  https://www.w3.org/TR/WCAG22/  
+  Reference for text contrast, visual accessibility, keyboard accessibility, and other accessibility requirements.
+
+- **Apple Developer.** *Accessibility — Human Interface Guidelines.*  
+  https://developer.apple.com/design/human-interface-guidelines/accessibility  
+  Reference for designing accessible iOS interfaces, supporting assistive technologies, and accommodating users with different abilities.
+
+- **Google Android Developers.** *Make Apps More Accessible.*  
+  https://developer.android.com/guide/topics/ui/accessibility/apps  
+  Reference for Android accessibility implementation, including screen-reader support, accessible controls, and touch-target considerations.
+
 ---
 ## Revision History
 
@@ -862,4 +934,6 @@ https://support.google.com/googleplay/android-developer/answer/13327111
 | 1.0 | 2026-10-29 | Initial SRS draft with makeup requirements |
 | 1.1 | 2026-11-23 | Updated functional requirements and added explanations for definitions |
 | 1.2 | 2026-12-02 | Added on-device facial analysis workflow, facial landmark processing, derived styling attributes, temporary data disposal, biometric privacy requirements, federal privacy and consumer protection applicability, COPPA considerations, Apple and Google platform privacy requirements, verification criteria, open questions, and official references. |
-| 1.3 | 2026-12-03 | Updating SRS to reflect SDD changes (SDD section 3)
+| 1.3 | 2026-12-03 | Updating SRS to reflect SDD changes (SDD section 3) |
+| 1.3.1 | 2026-12-03 | Expanded nonfunctional requirements to address visual accessibility, screen-reader and assistive technology support, motor accessibility, inclusive language, gender identity, body-size representation, and inclusive clothing recommendations. |
+
