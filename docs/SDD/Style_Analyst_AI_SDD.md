@@ -116,21 +116,7 @@ This architecture will allow team members to develop and test individual compone
 
 ## 2.2 High-Level Architecture Diagram
 
-*Insert a diagram showing the major components and their connections.*
-
-Suggested components:
-- User Interface
-- Backend/API
-- Authentication and User Profile
-- Image Processing
-- Facial and Body Analysis
-- Personal Color Analysis
-- Hair and Makeup Recommendations
-- Clothing and Outfit Recommendations
-- Weather Service Integration
-- Database
-
-[Insert architecture diagram here.]
+[Architecture Diagram](StyleAnalyst-AI/Images/Diagrams/High level architecture diagram.pdf)
 
 ## 2.3 Component Communication
 
