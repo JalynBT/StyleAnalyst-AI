@@ -116,7 +116,7 @@ This architecture will allow team members to develop and test individual compone
 
 ## 2.2 High-Level Architecture Diagram
 
-[Architecture Diagram](StyleAnalyst-AI/Images/Diagrams/High level architecture diagram.pdf)
+[Architecture Diagram](Images/Diagrams/High-level-architecture-diagram.pdf)
 
 ## 2.3 Component Communication
 
