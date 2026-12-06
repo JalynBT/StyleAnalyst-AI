@@ -631,51 +631,72 @@ The system shall identify the main user inputs or contextual factors that influe
 #### NFR-17 — User Choice
 The system shall present styling suggestions as optional recommendations and shall allow users to specify preferences that differ from conventional styling guidance.
 
-#### NFR-18 — Facial Data Minimization
+#### NFR-18 — Image and Facial Data Minimization
 
-The system shall minimize the facial information transmitted outside the user's device.
+The system shall minimize the collection, processing, transmission, and retention of personal image and facial information.
 
-Only approved, generalized styling attributes and relevant user-provided preferences shall be transmitted to the backend when required to generate recommendations.
+Under the current processing requirements, image analysis, facial landmark detection, and facial proportion calculations shall occur directly on the user's device.
 
-Examples of permitted derived styling attributes may include:
+Original photographs, raw facial landmark coordinates, and unnecessary intermediate image-analysis data shall not be transmitted to:
+
+- The project backend.
+- External AI and recommendation services.
+- Analytics services.
+- Tracking systems.
+- Remote logging services.
+
+Only approved generalized styling attributes and relevant user-provided information shall be transmitted when necessary to provide authorized functionality.
+
+Examples of approved derived styling attributes may include:
 
 - Face shape.
 - Eye shape.
 - Eyelid type.
 - Canthal tilt.
 - Eyebrow characteristics.
+- Seasonal color classification.
+- Recommended color palette.
+- Styling-related body-shape classification.
 
-The system shall treat derived styling attributes as potentially sensitive personal information when they can be associated with a user, profile, or session.
+Derived styling attributes shall be treated as potentially sensitive personal information when associated with a user, account, or application session.
 
-Raw facial images and landmark coordinates shall not be included in AI prompts, backend requests, analytics events, or application logs for the facial geometry workflow.
+The system shall not use facial information for facial recognition, identification, or biometric authentication.
 
-#### NFR-19 — Facial Analysis Notice and Affirmative Consent
+Any proposed changes to image transmission or processing locations shall require a documented security, privacy, and regulatory assessment before approval.
 
-The system shall display a clear facial-analysis notice before enabling the facial analysis camera workflow.
+#### NFR-19 — Image Analysis Notice and Affirmative Consent
+
+The system shall display a clear analysis notice before beginning applicable image analysis.
 
 The notice shall explain:
 
-- That the user's face will be analyzed for styling purposes.
-- That facial landmark detection and proportion calculations occur on the user's device.
-- That the original facial image and raw facial landmark coordinates are not intended to be transmitted to the recommendation backend.
-- Which derived styling attributes may be transmitted to the backend or external AI services.
-- Why those attributes are transmitted.
-- Whether the receiving service retains or reuses the information.
-- How the user may decline or withdraw consent.
+- What personal information and photographs will be accessed.
+- The purpose of the requested analysis.
+- That image analysis is performed on the user's device under the current processing architecture.
+- That original photographs and raw facial landmark coordinates are not transmitted to the recommendation backend.
+- Which derived styling attributes may be transmitted.
+- The purpose of transmitting those attributes.
+- Applicable external service data-handling practices.
+- Applicable storage, retention, and deletion practices.
+- How users may decline or withdraw consent.
 
-The system shall require an affirmative user action before beginning facial analysis.
+The system shall require an affirmative user action before beginning applicable image analysis.
 
-The user shall be able to decline facial analysis and continue using unrelated application features where available.
+The user shall be able to decline analysis and continue using unrelated application functionality where available.
 
-The application's facial-analysis consent shall be separate from the operating system's camera permission request.
+Analysis consent shall be separate from operating system camera permissions.
 
-A general camera permission request shall not automatically be treated as consent to facial analysis or transmission of derived styling attributes.
+Camera permission shall not automatically be treated as consent to image analysis, external data sharing, or persistent result storage.
 
-#### NFR-20 — Temporary Facial Data Disposal
+Privacy notices and consent procedures shall be updated before implementing any approved change to the processing architecture.
 
-The system shall discard temporary facial image data and raw landmark coordinates after the facial geometry analysis is complete.
+#### NFR-20 — Temporary Image and Analysis Data Disposal
 
-The system shall not intentionally write temporary facial images or raw landmark coordinates to:
+The system shall discard temporary photographs, raw landmark coordinates, and unnecessary intermediate image-analysis data when they are no longer required for authorized processing.
+
+Under the current processing architecture, temporary image-analysis data shall remain on the user's device.
+
+The system shall not intentionally retain temporary image-analysis data in:
 
 - Persistent application storage.
 - The user's photo gallery.
@@ -684,9 +705,22 @@ The system shall not intentionally write temporary facial images or raw landmark
 - Analytics or tracking systems.
 - Unnecessary cached files.
 
-The system shall release temporary image and landmark data from active application processing as soon as practical after analysis.
+The system shall provide appropriate cleanup procedures for:
 
-The implementation shall use appropriate memory and resource-management practices. The system shall not claim that every copy of data is physically overwritten immediately unless that behavior can be technically verified on the target platform.
+- Successfully completed analyses.
+- Failed analyses.
+- Cancelled analyses.
+- Abandoned or expired analyses.
+
+The system shall release temporary processing resources as soon as practical after their authorized use.
+
+The system shall use appropriate memory and resource-management practices.
+
+The system shall not claim that every physical copy of temporary information is immediately overwritten unless that behavior can be technically verified.
+
+Only authorized finalized styling attributes, analysis results, recommendations, and relevant profile information may be persistently retained according to the user's access type, Save selection, and documented retention requirements.
+
+The application shall not delete original photographs from the user's personal photo library solely because they were selected for analysis.
 
 #### NFR-21 — Platform Privacy Disclosures and Permissions
 
