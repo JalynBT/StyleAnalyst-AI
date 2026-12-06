@@ -166,22 +166,50 @@ Users may have different levels of familiarity with color analysis, clothing ter
 
 ### 2.4 Assumptions and Constraints
 
-- Users will provide images or measurements voluntarily.
-- Image-based results depend on input quality and may not always be reliable.
-- Weather-aware recommendations depend on access to a suitable weather data source.
-- External AI models and APIs may have usage limits, cost, latency, or availability constraints.
-- Development time and available computing resources may require prioritizing core features over stretch goals.
-- The system should support a broad range of appearances, styles, and user preferences without assuming a single ideal appearance.
-- Facial geometry analysis is intended to occur locally on the user's device.
-- The proposed facial landmark detection implementation may use MediaPipe Face Landmarker, which produces 478 estimated 3D facial landmarks per detected face.
-- Raw facial images and landmark coordinates from the facial geometry workflow shall not be transmitted to the recommendation backend.
-- Derived styling attributes may be transmitted to the backend when needed to generate personalized recommendations. These attributes must still be evaluated for privacy implications, particularly when associated with a user profile or session.
-- Facial analysis shall require affirmative user consent before the camera is used for the analysis.
-- Camera access and image processing depend on device compatibility, operating system permissions, and available processing resources.
-- Personal color analysis and full-body image analysis may use different processing methods from facial geometry analysis. Their image-storage and transmission approaches must be determined during design.
-- Third-party AI services and software development kits (SDKs) may have additional data-handling requirements that must be considered before integration.
-- The intended minimum age of application users must be determined before public release to assess whether children's privacy requirements apply.
-- The project team shall evaluate applicable federal and state privacy requirements based on the locations where the application will be offered.
+#### Assumptions
+
+- Users will voluntarily provide photographs, measurements, and personal preferences.
+- Users may choose to access the application anonymously or through an account.
+- Image-based analysis requires suitable input quality to produce reliable estimates.
+- Users may have different accessibility requirements, personal styles, and privacy preferences.
+- Users will have access to a supported mobile device.
+- Network connectivity may be required for account management, recommendation generation, data synchronization, and external service integrations.
+
+#### Dependencies
+
+- Image-analysis functionality depends on the availability and compatibility of selected computer vision models and libraries.
+- On-device processing depends on mobile device capabilities, operating system compatibility, available memory, and processing resources.
+- Recommendation quality depends on available styling information, model performance, and authorized training or reference data.
+- Account functionality depends on the selected authentication and data-storage services.
+- Weather-aware recommendations depend on an available weather information service.
+- External services and software dependencies may have usage restrictions, costs, licensing requirements, or availability limitations.
+
+#### Design and Implementation Constraints
+
+- The application shall be designed as a mobile application.
+- Development shall account for the capstone schedule, available computing resources, and limited project funding.
+- The application shall prioritize the core MVP requirements before implementing additional development tiers.
+- Under the current requirements baseline, image analysis shall occur on the user's device.
+- Original photographs and raw landmark coordinates shall not be transmitted to the project backend or external recommendation services.
+- Original photographs and temporary image-analysis data shall not be retained as permanent styling records.
+- Persistent storage of finalized analysis results shall require authenticated access and an affirmative Save choice.
+- Facial information shall not be used for facial recognition, identity verification, or biometric authentication.
+- The system shall comply with applicable privacy, security, accessibility, and platform requirements.
+- The intended minimum user age and applicable regulatory obligations shall be evaluated before public release.
+
+The team may reconsider the selected image-processing architecture if technical limitations prevent the current approach from satisfying project requirements.
+
+Any proposed architectural change shall be evaluated for its technical, security, privacy, regulatory, performance, and accessibility implications. Associated requirements, design documentation, privacy disclosures, and verification procedures shall be updated before the change is implemented.
+
+#### Product Limitations
+
+- Image-based classifications may be affected by lighting, camera settings, image resolution, positioning, clothing, makeup, hair dye, and other environmental factors.
+- Seasonal color and body-shape classifications represent styling estimates rather than definitive scientific or medical classifications.
+- Photographs may not reliably provide exact physical measurements or cosmetic product shade matches.
+- On-device processing performance may vary depending on mobile device capabilities.
+- Recommendations may be limited by the availability and quality of reference data, clothing information, and supported models.
+- The application shall communicate relevant uncertainty and limitations rather than presenting unreliable results as established facts.
+- The application is not intended to provide medical advice, health assessments, or attractiveness scoring.
 
 ### 2.5 Minimum Viable Product
 
