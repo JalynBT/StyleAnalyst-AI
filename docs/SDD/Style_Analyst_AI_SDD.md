@@ -116,6 +116,8 @@ This architecture will allow team members to develop and test individual compone
 
 ## 2.2 High-Level Architecture Diagram
 
+The high-level architecture diagram is based on the client-server/modular monolithic architecture that the team chose. The diagram divides the system into four components: the frontend, modular monolith backend, databases, and external services.
+
 [High-Level Architecture Diagram](../../Images/Diagrams/High-level-architecture-diagram.pdf)
 
 ## 2.3 Component Communication
