@@ -122,7 +122,7 @@ The high-level architecture diagram is based on the client-server/modular monoli
 
 ## 2.3 Component Communication
 
-This section explains how the modules communicate and share information to create personalized styling recommendations. The frontend will serve as the primary interface for users to upload images, enter preferences, request recommendations, and view results.
+This section explains in further detail how the frontend, backend, databases, and external services communicate and share information in order to create personalized styling recommendations. The frontend will serve as the primary interface for users to upload images, enter preferences, request recommendations, and view results.
 The backend will process these requests and coordinate with the appropriate analysis and recommendation components.
 Depending on the user's request, the system may use one or more modules. This can depend on the user's color analysis, facial characteristics, body proportions, and weather information.
 
@@ -132,10 +132,12 @@ Depending on the user's request, the system may use one or more modules. This ca
 3. The backend validates the input and determines which components are needed.
 4. If image analysis is required, the image processing module prepares the image before sending it to the appropriate analysis component.
 5. The analysis components return their results to the backend.
-6. The backend combines the analysis results with the user's saved profile, preferences, and any relevant context, such as occasion, budget, wardrobe items, or weather.
-7. The recommendation system generates personalized suggestions based on the available information.
-8. The backend returns the recommendations to the frontend, where they are displayed to the user.
-9. If implemented, the recommendation and user feedback may be saved to the database for future reference and personalization.
+6. The backend pulls information from the external weather service to be used by the recommendation system.
+7. The backend combines the analysis results with the user's saved profile, preferences, and any relevant context, such as occasion, budget, wardrobe items, or weather.
+8. The recommendation system generates personalized suggestions based on the analysis results, user provided information such as occasion, and weather information.
+9. The backend returns the recommendations to the frontend, where they are displayed to the user.
+10. Users can view and interact with their results as they are displayed.
+11. If implemented, the recommendation and user feedback may be saved to the database for future reference and personalization.
 
 ## 2.4 Architectural Constraints
 
