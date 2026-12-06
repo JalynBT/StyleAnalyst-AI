@@ -242,21 +242,25 @@ The system shall not require optional profile information that is not necessary 
 
 ### 3.2 Image Input and Processing
 
-#### FR-03 — Image Upload
+#### FR-03 — Image Input and Submission
 
-The system shall allow users to submit facial/portrait images and full-body images for supported analyses.
+The system shall allow users to capture or select facial photographs and full-body photographs for supported analyses.
 
-The system shall allow users to upload images of the following file types:
+The system shall support the following image formats:
 
 - JPG/JPEG
 - PNG
 - HEIC/HEIF
 
-These are commonly used mobile image file types. If the user attempts to upload a file of any other type, the system should alert the user that the file type is unsupported.
+The system shall notify users when an unsupported image format is submitted.
 
-For facial geometry analysis, the system shall provide an on-device camera workflow that allows users to position and align their face using an on-screen guide.
+The system shall provide instructions for suitable image positioning, lighting, framing, and visibility.
 
-The facial geometry workflow shall process the captured image locally on the user's device.
+The system shall allow users to preview, replace, or retake selected photographs before beginning analysis.
+
+The system shall obtain affirmative consent before beginning applicable image analysis.
+
+Under the current processing requirements, submitted photographs shall be analyzed directly on the user's device and shall not be transmitted to the project backend or external recommendation services.
 
 #### FR-04 — Image Quality Validation
 
@@ -277,56 +281,71 @@ If an image is unsuitable for a requested analysis, the system shall explain the
 
 #### FR-05 — Image Preprocessing
 
-The system shall preprocess images as needed for analysis. Processing may include resizing, cropping, face detection, pose/body detection, and lighting or blur checks.
+The system shall preprocess accepted images as necessary for the requested analysis.
 
-For facial geometry analysis, image preprocessing and facial landmark detection shall occur locally on the user's device.
+Supported preprocessing operations may include:
 
-Temporary facial images and intermediate processing data shall not be intentionally written to persistent device storage as part of the facial geometry workflow.
+- Image orientation correction.
+- Resizing and cropping.
+- Lighting and blur assessment.
+- Facial region detection.
+- Body or pose detection.
+- Preparation of relevant image regions for analysis.
 
-Other image-analysis features may use different processing methods. Their image transmission, storage, and deletion practices shall be documented before implementation.
+Image preprocessing shall occur directly on the user's device under the current processing requirements.
+
+Temporary images and intermediate preprocessing data shall not be intentionally retained as persistent application data.
+
+Temporary preprocessing data shall be discarded when it is no longer required for authorized analysis.
 
 #### FR-06 — Visual Feature Detection
 
-Where supported by the selected models or libraries, the system shall extract relevant visual features such as facial landmarks, hair regions, skin regions, body landmarks, and clothing regions.
+The system shall extract relevant visual features required for supported styling-related analyses.
 
-For facial geometry analysis, the proposed implementation shall use an on-device facial landmark detection method, such as MediaPipe Face Landmarker, to estimate facial landmark coordinates.
+Supported visual features may include:
 
-The proposed MediaPipe implementation produces 478 estimated 3D facial landmarks per face. These coordinates represent estimated facial locations and proportions rather than exact physical measurements.
+- Facial landmarks and proportions.
+- Hair regions.
+- Skin color characteristics.
+- Eye and eyebrow characteristics.
+- Body landmarks and proportions.
 
-The application shall use the locally generated landmarks to calculate relevant styling characteristics, including:
+Visual feature detection shall occur directly on the user's device under the current processing requirements.
 
-- Overall face shape.
-- Eye shape and eyelid characteristics.
-- Canthal tilt.
-- Eyebrow shape and arch.
-- Other facial proportions relevant to styling recommendations.
+The system shall convert relevant extracted features into generalized styling attributes where supported.
 
-Raw facial landmark coordinates shall remain on the user's device and shall not be transmitted to the recommendation backend as part of this workflow.
+Raw landmark coordinates shall not be transmitted to the project backend or external recommendation services.
 
-The system shall not use facial landmarks for facial recognition, identity verification, or authentication.
+The system shall not use facial landmarks for facial recognition, identity verification, or biometric authentication.
+
+The selected models, libraries, feature definitions, and calculation methods shall be documented in the SDD.
 
 ### 3.3 Facial and Hair Recommendations
 
 #### FR-07 — Facial Feature Analysis
 
-The system shall estimate relevant facial characteristics, such as face shape, eye shape, eyelid type, canthal tilt, and eyebrow characteristics.
+The system shall estimate relevant facial characteristics for supported styling recommendations.
 
-For supported facial geometry analysis, the system shall calculate facial proportions locally using detected facial landmarks.
+Supported characteristics may include:
 
-The system shall convert supported facial measurements into generalized styling attributes that can be used by the recommendation system.
+- Overall face shape.
+- Eye shape.
+- Eyelid characteristics.
+- Canthal tilt.
+- Eyebrow shape and arch.
+- Other styling-related facial proportions.
 
-Examples of derived styling attributes include:
+Facial proportion calculations shall occur directly on the user's device under the current processing requirements.
 
-- `face_shape: heart`
-- `canthal_tilt: upturned`
-- `eyelid_type: hooded`
-- `brow_arch: low`
+The system shall convert supported facial measurements into generalized styling attributes.
 
-These attributes shall be treated as styling estimates rather than definitive physical measurements.
+Only approved derived styling attributes may be transmitted to the recommendation backend when necessary and authorized.
 
-The original facial image and raw landmark coordinates shall not be transmitted to the recommendation backend as part of the facial geometry workflow.
+The system shall distinguish estimated facial characteristics from styling recommendations.
 
-The system shall distinguish estimated characteristics from styling recommendations and communicate uncertainty when results may be unreliable.
+The system shall communicate uncertainty when facial characteristics cannot be estimated reliably.
+
+Original photographs and raw landmark coordinates shall be handled according to applicable privacy and temporary-data disposal requirements.
 
 #### FR-08 — Hair Recommendations
 The system shall recommend hair colors and haircuts/styles based on available analysis results, the user's color palette, and stated preferences.
@@ -343,13 +362,27 @@ The system should recommend glasses or frame shapes based on estimated facial ch
 ### 3.4 Personal Color Analysis
 
 #### FR-12 — Personal Color Analysis
-The system shall analyze a suitable facial photograph to estimate the user's personal color characteristics and generate a palette. The analysis should consider undertone/hue, value (lightness or depth), and chroma (mutedness or clarity).
 
-For personal color analysis, the system shall evaluate the image-processing approach separately from the facial geometry workflow.
+The system shall analyze suitable facial photographs to estimate personal color characteristics.
 
-If image pixels or other image-derived information must be transmitted off the user's device to perform personal color analysis, the system shall clearly disclose what information is transmitted, the purpose of transmission, the receiving service, and applicable retention practices.
+The analysis shall consider supported characteristics, including:
 
-The system shall not assume that personal color analysis uses the same processing and storage workflow as facial geometry analysis. The final implementation approach shall be documented during system design.
+- Undertone or hue.
+- Value or relative lightness and depth.
+- Chroma or relative intensity and mutedness.
+- Contrast between relevant visible features.
+
+Personal color image analysis shall occur directly on the user's device under the current processing requirements.
+
+The system shall generate an estimated personal color classification using the available analysis information.
+
+Approved finalized color attributes and seasonal classifications may be transmitted to the recommendation backend when necessary and authorized.
+
+The system shall communicate when image quality or other limitations may affect the reliability of the result.
+
+The system shall present personal color analysis as a styling estimate rather than a definitive scientific or medical classification.
+
+The classification method, feature extraction approach, and evaluation criteria shall be documented in the SDD.
 
 #### FR-13 — Seasonal Palette Classification
 The system shall support seasonal color analysis using the following seasons and subsets, subject to the selected analysis method:
@@ -402,9 +435,28 @@ The system shall explain the main factors behind a makeup recommendation and, wh
 ### 3.6 Body Analysis and Clothing Recommendations
 
 #### FR-26 — Body Shape Analysis
-The system shall allow users to provide a full-body photograph or body measurements to estimate a styling-related body-shape classification. Potential categories include rectangle, triangle/pear, inverted triangle, hourglass, and oval/apple.
 
-The system shall describe these categories as styling classifications, not objective judgments about a user's body.
+The system shall allow users to provide a full-body photograph or supported body measurements for styling-related body-shape analysis.
+
+The system shall estimate a body-shape classification based on available and relevant body proportions.
+
+Supported classification categories may include:
+
+- Rectangle.
+- Triangle or Pear.
+- Inverted Triangle.
+- Hourglass.
+- Oval or Apple.
+
+Image-based body analysis shall occur directly on the user's device under the current processing requirements.
+
+Approved finalized body-shape classifications and relevant styling attributes may be transmitted to the recommendation backend when necessary and authorized.
+
+The system shall communicate uncertainty when available photographs or measurements are insufficient for a reliable classification.
+
+Body-shape classifications shall be described as styling-related estimates rather than objective judgments about appearance, health, fitness, or personal worth.
+
+The system shall not infer a user's gender identity from body-shape classifications.
 
 #### FR-27 — Clothing Recommendations
 The system shall recommend clothing characteristics based on available body-shape information and preferences, including cuts, silhouettes, necklines, pant styles, skirt/dress styles, jacket styles, patterns, layering, and proportions.
