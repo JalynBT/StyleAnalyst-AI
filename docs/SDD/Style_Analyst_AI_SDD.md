@@ -833,13 +833,22 @@ Document expected errors and the system’s response.
 
 ## 10.1 Unit Testing
 
-*Describe how individual functions and modules will be tested.*
+Unit testing will be conducted across all components of the application to ensure that every feature works as it is intended to, producing expected results and outcomes.
+Unit testing will occur with the following features:
 
-Examples:
-- Input validation.
-- Color classification logic.
-- Recommendation filtering.
-- Profile update logic.
+Input validation will be tested by uploading different image types. Accepted file types such as JPG/JPEG, PNG, and HEIC/HEIF should be accepted and unaccepted file types should be rejected and prompt for a retry. Incorrectly entering user measurements should result in rejection or retry and the same is to be expected with incorrect or inappropriate occasion input.
+
+Image processing will be tested using many uploaded images of varying quality, lighting, user face positioning, and number of people present in the photo. This will ensure that images can be properly processed if quality, lighting, and all other requirements are sufficient and that images that can't be process are rejected.
+
+Personal color analysis will be tested to ensure that color values can correctly be extracted from an image and that analysis results and color classification logic is valid.
+
+Facial and body analysis will both be tested using photos but the body analysis specifically must also be tested by manually entering measurements as well. Proportions and measurements need to be accurately extracted from images and proportions need to be accurately transferred to styling recommendations. Incomplete or illegitimate measurements should be flagged and the user needs to be prompted to retry.
+
+The recommendation module will be tested to ensure that recommendation filters respect analysis results and user preferences. Style recommendations for all features clothing, hair, makeup, and glasses will be tested. Recommendation explanations need to be valid and accurate to ensure to AI does not generate unsupported advice.
+
+Account and profile module will be tested to ensure that profile creation and updates can occur successfully. It will need to be verified that the app can function the same for users that choose not to have an account and users that do want to have an account.
+
+Weather integration will need to be tested to ensure that recommendations can cater to the current weather conditions if properly implemented. Temperature, precipitation, wind, humidity, and sun exposure should all be considered when making style recommendations but also the app should still be able to function if weather information is unavailable. 
 
 ## 10.2 Integration Testing
 
