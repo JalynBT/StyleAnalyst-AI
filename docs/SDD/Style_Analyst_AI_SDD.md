@@ -863,7 +863,28 @@ Examples:
 
 ## 10.3 System Testing
 
-*Test complete user workflows from input to displayed recommendation.*
+User workflows from opening the app to displaying recommendations.
+
+User workflow without an account:
+1. User opens the app and selects option to get started without an account.
+2. User selects style preferences and optional personal information.
+3. User has to accept the facial analysis/biometric laws agreements.
+4. User uploads a face image and optional full-body image.
+5. User selects analyze my style option.
+6. Analysis results are displayed to the user.
+7. User selects explore my recommendations
+8. Recommendations are displayed to the user.
+
+User workflow with an account:
+1. User opens the app and selects option to sign in.
+2. User enters account credentials and signs in.
+3. User's style preferences and optional personal information is saved from last session but can be updated if necessary.
+4. User only has to accept the facial analysis/biometric laws agreements if they hadn't before.
+5. User can upload a new face image and optional full-body image or use a previous one.
+6. User selects analyze my style option.
+7. Analysis results are displayed to the user.
+8. User selects explore my recommendations.
+9. Recommendations are displayed to the user and saved.
 
 ## 10.4 Security and Privacy Testing
 
