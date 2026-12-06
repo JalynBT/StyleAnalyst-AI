@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Personalized Style AI
 
-**Document Version:** 1.3.1
+**Document Version:** 1.4
 **Status:** Draft for Capstone Review  
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam  
 **Course:** Senior Software Engineering Capstone (SWEG)  
@@ -21,9 +21,8 @@ This Software Requirements Specification (SRS) defines the intended functional a
 4. [Nonfunctional Requirements](#4-nonfunctional-requirements)
 5. [Stretch Goals](#5-stretch-goals)
 6. [Acceptance and Verification Notes](#6-acceptance-and-verification-notes)
-7. [Open Questions](#7-open-questions)
+7. [Open Questions and Design Decisions](#7-open-questions-and-design-decisions)
 8. [References](#8-references)
-
 ---
 
 ## 1. Introduction
@@ -528,6 +527,91 @@ The system should allow users to save and remove selected outfits, hairstyles, m
 #### FR-46 — Profile Updates
 The system shall allow users to update their profile, measurements, and preferences. New recommendations shall use the latest available profile information.
 
+### 3.12 Account and Analysis Management
+
+#### FR-47 — Account Creation
+
+The system shall allow users to create an optional user account.
+
+Account creation shall not be required to access supported anonymous analysis and recommendation functionality.
+
+The system shall notify users when account creation is unsuccessful and provide appropriate corrective instructions.
+
+#### FR-48 — User Authentication
+
+The system shall allow registered users to securely sign in to and sign out of their accounts.
+
+The system shall require authentication before granting access to protected account information, saved styling attributes, analysis results, or recommendations.
+
+The system shall prevent unauthorized access to authenticated user sessions.
+
+#### FR-49 — Optional Analysis Storage
+
+The system shall allow authenticated users to choose whether their approved finalized styling attributes, analysis results, and recommendations are persistently saved.
+
+The system shall require an affirmative Save selection before persistently storing analysis results.
+
+Authentication alone shall not constitute authorization to save analysis results.
+
+Anonymous users shall not have their analysis results or recommendations persistently saved.
+
+Authenticated users who decline persistent storage shall still be able to access their analysis results during the active session.
+
+Original photographs, raw landmark coordinates, and unnecessary intermediate image-analysis data shall not be included in saved styling records.
+
+#### FR-50 — Account and Data Deletion
+
+The system shall allow authenticated users to request deletion of their account and associated personal information.
+
+The system shall allow authorized users to request deletion of saved styling attributes, analysis results, and recommendations.
+
+The system shall communicate applicable deletion procedures, retention periods, and legally permitted retention exceptions.
+
+The system shall notify the user of the status or outcome of a deletion request.
+
+#### FR-51 — Analysis Consent
+
+The system shall obtain affirmative user consent before beginning applicable image analysis.
+
+The system shall provide users with information regarding the purpose of analysis, processing location, information transmission, storage, and deletion practices before requesting consent.
+
+The system shall allow users to decline analysis consent without preventing access to unrelated application functionality where available.
+
+Analysis consent shall be handled separately from operating system camera permissions and authorization to persistently save analysis results.
+
+#### FR-52 — Analysis Status
+
+The system shall communicate the current status of supported image-analysis and recommendation requests.
+
+Supported status information shall include:
+
+- Analysis preparation.
+- Image validation.
+- On-device analysis in progress.
+- Recommendation generation, where applicable.
+- Successful completion.
+- Analysis failure.
+- Analysis cancellation.
+
+Status information shall be presented in an understandable and accessible manner.
+
+The system shall not present incomplete or unsuccessful analysis results as finalized results.
+
+#### FR-53 — Analysis Retry and Cancellation
+
+The system shall allow users to retry or cancel supported analysis requests.
+
+When an analysis fails, the system shall provide an understandable error message and corrective instructions where the cause can be identified.
+
+The system shall allow users to:
+
+- Retry analysis using the existing photograph when appropriate.
+- Replace or retake a photograph.
+- Return to the image input and review screen.
+- Cancel the analysis.
+- Return to the Home Screen without completing the analysis.
+
+Temporary image-analysis data that is no longer required shall be discarded according to applicable privacy and data-retention requirements.
 ---
 
 ## 4. Nonfunctional Requirements
@@ -857,6 +941,188 @@ The system shall:
 - Consider extended and plus-size clothing options when supported by the available clothing data.
 - Clearly communicate available clothing sizes when product or clothing inventory information is provided.
 - Allow users to select preferred fits, clothing styles, and comfort preferences.
+
+### 4.6 Additional Security and Data Protection Requirements
+
+#### NFR-29 — Secure Data Transmission
+
+The system shall protect sensitive information during network transmission using approved encrypted communication protocols.
+
+Information requiring secure transmission shall include, where applicable:
+
+- Authentication credentials and access tokens.
+- Personal profile information.
+- Approved derived styling attributes.
+- Finalized analysis results.
+- Styling recommendations.
+- Account and data-management requests.
+
+The system shall reject insecure network connections when transmitting sensitive information.
+
+Under the current image-processing requirements, original photographs, raw landmark coordinates, and prohibited intermediate image-analysis data shall not be transmitted off the user's device.
+
+Any approved future changes to image transmission requirements shall be subject to the requirements change-management procedures established in Section 6.7.
+
+#### NFR-30 — Temporary Data Retention and Cleanup
+
+The system shall retain temporary information only for the duration necessary to complete authorized processing and provide the requested functionality.
+
+Temporary information may include:
+
+- Photographs used for on-device analysis.
+- Raw facial and body landmark coordinates.
+- Intermediate image-processing data.
+- Temporary analysis results.
+- Anonymous session information.
+- Authenticated analysis results that have not been approved for persistent storage.
+- Temporary recommendation request information.
+
+The system shall implement appropriate cleanup procedures for:
+
+- Successfully completed analyses.
+- Failed analyses.
+- Cancelled analyses.
+- Abandoned analyses.
+- Expired application sessions.
+
+The system shall establish documented maximum retention periods for applicable temporary information before the associated functionality is approved for release.
+
+Temporary-data retention and cleanup procedures shall be verified through appropriate testing and inspection.
+
+Original photographs and raw image-analysis data shall remain on the user's device under the current processing requirements.
+
+#### NFR-31 — Secure Logging
+
+The system shall restrict application logging to information necessary for authorized debugging, monitoring, maintenance, and security purposes.
+
+Application logs shall not contain:
+
+- Plaintext passwords.
+- Authentication tokens or secrets.
+- API keys or private cryptographic keys.
+- Original user photographs.
+- Raw facial or body landmark coordinates.
+- Unnecessary personal measurements.
+- Unnecessary personal or potentially biometric information.
+
+The system shall restrict access to application logs to authorized personnel and processes.
+
+Error messages presented to users shall not disclose sensitive implementation details, authentication information, or private information belonging to another user.
+
+Log retention and disposal procedures shall be documented in the SDD.
+
+#### NFR-32 — Resource Management
+
+The system shall manage mobile device and backend resources to reduce the risk of application instability, resource exhaustion, and service abuse.
+
+Resource management shall consider:
+
+- Maximum supported image file sizes.
+- Supported image resolutions.
+- Mobile device memory usage.
+- On-device processing requirements.
+- Battery consumption.
+- Analysis processing timeouts.
+- Backend request limits.
+- Concurrent request handling.
+- External service usage limits.
+
+The system shall communicate relevant resource or processing limitations to users when those limitations prevent successful analysis.
+
+Applicable resource limits and performance thresholds shall be established through prototype development and testing.
+
+The system shall release resources associated with completed, failed, cancelled, or abandoned operations when those resources are no longer required.
+
+### 4.7 Maintainability and Compatibility
+
+#### NFR-33 — Maintainability
+
+The system shall maintain documented responsibilities and interfaces between application components.
+
+The system shall support the independent development, testing, and maintenance of individual components where practical.
+
+The project team shall maintain version-controlled documentation for:
+
+- Source code.
+- Application configuration.
+- Software requirements.
+- System design.
+- Component interfaces.
+- Model versions.
+- Testing and verification procedures.
+- Approved architectural decisions.
+
+Changes to software components shall be evaluated for their effects on related functionality, security, privacy, accessibility, and verification requirements.
+
+The project team shall maintain sufficient technical documentation to support future development, troubleshooting, testing, and maintenance.
+
+#### NFR-34 — Mobile Compatibility
+
+The system shall operate on mobile operating systems and device configurations identified within the approved project scope.
+
+Compatibility requirements shall consider:
+
+- Supported mobile operating system versions.
+- Available processing capabilities.
+- Available device memory and storage.
+- Camera capabilities.
+- Supported image formats.
+- Network communication capabilities.
+- Display sizes and screen orientations.
+- Device-level accessibility features.
+- Compatibility with selected on-device image-analysis models and libraries.
+
+The system shall communicate when a device does not meet the requirements necessary to perform a requested analysis.
+
+Where practical, the system shall provide alternative input methods or supported functionality when a particular device capability is unavailable.
+
+Supported operating systems, minimum device specifications, and compatibility requirements shall be documented following prototype development and verified through compatibility testing.
+
+### 4.8 Artificial Intelligence and Model Quality
+
+#### NFR-35 — Model Evaluation and Responsible Data Use
+
+The project team shall evaluate artificial intelligence, computer vision, and recommendation models before approving them for release.
+
+Evaluation shall consider, where applicable:
+
+- Personal color classification accuracy.
+- Facial characteristic estimation accuracy.
+- Body-shape classification accuracy or agreement with reviewed reference classifications.
+- Consistency across suitable images of the same individual.
+- Recommendation relevance and usefulness.
+- Handling of unsuitable, incomplete, or uncertain inputs.
+- Performance across representative skin tones and appearances.
+- Performance across representative body sizes and proportions.
+- Performance across varied gender presentations and styling preferences.
+- On-device model compatibility.
+- Processing time and resource consumption.
+
+Training and evaluation datasets shall be obtained and used with appropriate authorization.
+
+Consent to image analysis or styling recommendations shall not automatically authorize the use of submitted photographs or personal information for model training.
+
+The project team shall document:
+
+- Training and evaluation data sources.
+- Applicable data usage permissions.
+- Model versions.
+- Evaluation methods.
+- Reference classification criteria.
+- Evaluation metrics.
+- Acceptance thresholds.
+- Evaluation results.
+- Known model limitations.
+- Unsupported input conditions.
+- Identified limitations in dataset representation.
+
+Models shall not be considered fully verified until their applicable evaluation criteria and acceptance thresholds have been established and satisfied.
+
+The system shall communicate relevant uncertainty and limitations rather than presenting unreliable model outputs as established facts.
+
+Model updates shall undergo appropriate evaluation before replacing an approved model.
+
+Changes to model processing locations or data-handling practices shall follow the requirements change-management procedures established in Section 6.7.
 ---
 
 ## 5. Stretch Goals
@@ -878,86 +1144,603 @@ The following items are potential enhancements and are not required for the init
 
 ## 6. Acceptance and Verification Notes
 
-Each committed requirement should be linked to at least one test or verification method before the project is considered complete.
+### 6.1 Verification and Validation Approach
 
-| Requirement | Method | Acceptance Criteria |
+Each committed functional and nonfunctional requirement shall be associated with an appropriate verification method.
+
+Verification shall establish whether the implemented software satisfies the requirements documented in this SRS.
+
+Validation shall establish whether the software and its requirements address the intended needs of its users and the project objectives.
+
+The project shall use the following verification methods:
+
+- **Test:** Execute defined test cases to evaluate expected system behavior.
+- **Inspection:** Review source code, documentation, configurations, interfaces, or stored information.
+- **Demonstration:** Observe the system performing a required operation in a representative workflow.
+- **Analysis:** Evaluate recorded results against defined metrics, reference information, or acceptance thresholds.
+
+Verification activities shall document:
+
+- Requirement identifier.
+- Verification method.
+- Test or evaluation conditions.
+- Expected results.
+- Actual results.
+- Pass or fail status.
+- Supporting evidence, where applicable.
+
+Verification and validation activities shall consider the current approved requirements baseline. If a requirement or architectural decision changes, the associated acceptance criteria and verification procedures shall be reviewed and updated.
+
+Requirements containing unresolved acceptance thresholds shall not be considered fully verified until those thresholds have been established and evaluated.
+
+### 6.2 Requirements Traceability
+
+The project team shall maintain traceability between the SRS, SDD, implementation, and verification documentation.
+
+Each committed requirement shall have a unique identifier that remains consistent throughout the project.
+
+Requirements traceability information shall identify:
+
+- Requirement identifier and description.
+- Requirement source or rationale.
+- Development priority.
+- Associated design component.
+- Verification method.
+- Associated test case or evaluation procedure.
+- Current implementation status.
+- Current verification status.
+
+Each committed requirement shall be traceable to its associated project objective, stakeholder need, applicable constraint, or originating requirement, as well as its corresponding design and verification activities.
+
+Requirements traceability shall be maintained throughout development to support impact analysis when requirements, design decisions, or implementation approaches change.
+
+The Requirements Traceability Matrix (RTM) may be maintained as a separate version-controlled project document to reduce duplication within the SRS.
+
+Changes to requirements shall be reflected in affected design components, implementation tasks, and verification procedures.
+
+### 6.3 Functional Requirement Verification
+
+The following verification criteria establish an initial foundation for evaluating the application's planned functionality.
+
+| Requirement | Verification Method | Acceptance Criteria |
 |---|---|---|
-| FR-03 | Test | Supported images can be captured or selected and submitted for local analysis. Unsupported formats produce an appropriate message. |
-| FR-05 | Inspection/Test | Image preprocessing occurs directly on the user's device. |
-| FR-06 | Inspection/Test | Required visual features are extracted locally without transmitting raw landmarks to the backend. |
-| FR-07 | Analysis/Test | Supported facial characteristics are estimated locally and converted into generalized styling attributes. |
-| FR-12 | Analysis/Test | Personal color image analysis occurs locally and generates estimated color classifications. |
-| FR-26 | Analysis/Test | Supported photographs or measurements produce styling-related body-shape estimates without transmitting original body photographs. |
-| NFR-18 | Inspection/Test | Network traffic inspection verifies that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted. |
-| NFR-19 | Test | Analysis cannot begin without affirmative consent, and camera permissions are handled separately. |
-| NFR-20 | Inspection/Test | Temporary image and landmark data are discarded according to documented retention requirements following completion, failure, cancellation, or abandonment. |
+| FR-01 | Test | Users can access supported core analysis functionality without creating an account. |
+| FR-02 | Test | Users can provide and update supported profile information without being required to enter unrelated optional information. |
+| FR-03 | Test | Users can capture or select supported photographs for on-device analysis. Unsupported image formats produce an appropriate error message. |
+| FR-04 | Test | Supported image-quality problems are identified, and users receive appropriate corrective instructions. |
+| FR-05 | Inspection/Test | Image preprocessing occurs directly on the user's device without transmitting original photographs to the backend. |
+| FR-06 | Inspection/Test | Required visual features and landmarks are extracted locally without transmitting raw landmark coordinates. |
+| FR-07 | Analysis/Test | Supported facial characteristics are estimated locally, converted into generalized styling attributes, and presented with appropriate uncertainty information. |
+| FR-08 | Test/Analysis | Hair recommendations consider available analysis results, personal color information, and user preferences. |
+| FR-09 | Test/Analysis | Eyebrow recommendations consider supported facial characteristics and user preferences. |
+| FR-10 | Test/Analysis | Eyelash recommendations consider available eye characteristics and user preferences. |
+| FR-11 | Test/Analysis | Supported eyewear recommendations consider available facial characteristics and user preferences. |
+| FR-12 | Analysis/Test | Personal color analysis occurs on the user's device and produces estimated color characteristics evaluated against reviewed reference cases. |
+| FR-13 | Analysis/Test | Supported seasonal classifications are generated and presented as styling estimates. |
+| FR-14 | Test | Recommended colors and supported jewelry metal suggestions are displayed. |
+| FR-15 | Test | Relevant personal color analysis results influence styling recommendations. |
+| FR-16 | Test | Users can receive or decline personalized makeup recommendations. |
+| FR-17 | Test/Analysis | Supported foundation and concealer guidance communicates the limitations of determining exact cosmetic shades from photographs. |
+| FR-18 | Test | Blush and bronzer recommendations consider the user's estimated color palette and preferences. |
+| FR-19 | Test | Eyeshadow recommendations consider relevant color analysis results and available preferences. |
+| FR-20 | Test | Supported eyeliner recommendations consider the user's color palette, preferences, and intended look. |
+| FR-21 | Test | Lip color recommendations consider relevant color analysis results and preferences. |
+| FR-22 | Test | Supported makeup finish and intensity recommendations consider user preferences and occasion information where available. |
+| FR-23 | Test/Inspection | Supported makeup placement guidance is presented as optional styling guidance rather than mandatory rules. |
+| FR-24 | Test | Makeup recommendations change appropriately when different occasion information is provided. |
+| FR-25 | Test | Makeup recommendations include explanations and supported alternatives. |
+| FR-26 | Analysis/Test | Supported full-body photographs or measurements produce styling-related body-shape estimates without transmitting original photographs off-device. |
+| FR-27 | Test | Clothing recommendations consider available body-shape information and user preferences. |
+| FR-28 | Test/Inspection | Supported clothing alternatives are provided using respectful and preference-oriented language. |
+| FR-29 | Test | Available analysis results and user preferences are combined into a unified style profile. |
+| FR-30 | Test | Integrated recommendations consider multiple relevant styling attributes when available. |
+| FR-31 | Test | Users can specify an occasion or context for supported recommendations. |
+| FR-32 | Test | Outfit recommendations consider the requested occasion and relevant available styling information. |
+| FR-33 | Test | Users can enter or select a location for supported weather-aware recommendations. |
+| FR-34 | Integration Test | Relevant weather information is retrieved from the selected weather service when available. |
+| FR-35 | Test | Weather information influences supported outfit recommendations, and unavailable weather information is communicated appropriately. |
+| FR-36 | Test | Users can submit supported natural-language styling requests. |
+| FR-37 | Test | Relevant follow-up questions are provided when required information is missing or ambiguous. |
+| FR-38 | Test | Recommendations identify the main factors that influenced their generation. |
+| FR-39 | Inspection/Test | If implemented, the clothing catalog stores and retrieves the required clothing item attributes. |
+| FR-40 | Test | If implemented, outfit generation combines supported clothing items into coordinated outfit suggestions. |
+| FR-41 | Test | If implemented, users can manage supported wardrobe items and use them in outfit recommendations. |
+| FR-42 | Test | Users can provide supported feedback on recommendations. |
+| FR-43 | Analysis/Test | If implemented, preference adaptation appropriately incorporates previously provided user feedback. |
+| FR-44 | Test | Authorized users can retrieve previously saved recommendations according to applicable retention rules. |
+| FR-45 | Test | Authorized users can save and remove supported styling recommendations. |
+| FR-46 | Test | Updated user preferences and profile information are reflected in subsequent recommendations. |
+| FR-47 | Test | Users can create an optional account without account creation being required for anonymous access. |
+| FR-48 | Test | Registered users can sign in and sign out securely, and protected information requires authentication. |
+| FR-49 | Test | Anonymous users cannot persistently save analysis results. Authenticated users can save approved finalized results only after affirmatively selecting Save. |
+| FR-50 | Test | Authorized users can request deletion of their account and associated personal information. |
+| FR-51 | Test | Applicable image analysis cannot begin without affirmative user consent. Declining consent does not prevent access to unrelated functionality where available. |
+| FR-52 | Test | The application communicates local analysis progress, completion, failure, and applicable recommendation request status. |
+| FR-53 | Test | Users can retry or cancel supported analyses and return to the main interface without completing an analysis. |
 
+Verification shall be performed according to each requirement's assigned development tier.
+
+Requirements assigned to later development tiers or stretch goals shall not be considered mandatory MVP acceptance criteria unless formally approved for inclusion in the MVP.
+
+Detailed test cases, input conditions, expected results, and measurable acceptance thresholds shall be established before the associated functionality is considered verified.
+
+### 6.4 Nonfunctional Requirement Verification
+
+The following verification criteria establish an initial foundation for evaluating system quality, security, privacy, accessibility, reliability, and other nonfunctional requirements.
+
+| Requirement | Verification Method | Acceptance Criteria |
+|---|---|---|
+| NFR-01 | Inspection | Privacy disclosures accurately describe on-device processing, derived information transmission, optional storage, retention, and deletion practices. |
+| NFR-02 | Inspection/Test | Passwords are not stored in plaintext, and account credentials are handled using the approved authentication approach. |
+| NFR-03 | Test | Unauthorized users cannot access another user's private profile, saved analysis results, recommendations, or temporary session information. |
+| NFR-04 | Test | Authorized deletion requests remove applicable persistent information according to the documented retention policy. |
+| NFR-05 | Test/Analysis | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
+| NFR-06 | Test | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
+| NFR-07 | Analysis | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
+| NFR-08 | Analysis | Response times are measured against approved performance targets under documented test conditions. |
+| NFR-09 | Test | External service failures produce appropriate messages or supported fallback behavior without unnecessarily preventing unrelated functionality. |
+| NFR-10 | Analysis/Test | The system supports the approved concurrent-user workload and associated resource requirements. |
+| NFR-11 | Test | Supported mobile screen sizes and orientations provide usable interfaces. |
+| NFR-12 | Inspection/Test | Text contrast, non-text contrast, color labeling, text resizing, and visual accessibility satisfy the approved accessibility criteria. |
+| NFR-13 | Inspection | Interface text and recommendations use clear, respectful, understandable, and inclusive language. |
+| NFR-14 | Analysis/Inspection | Representative evaluation cases assess recommendation inclusion across varied appearances, body sizes, proportions, gender presentations, and personal preferences. |
+| NFR-15 | Inspection/Test | The application does not produce numerical attractiveness scores or rank personal worth based on appearance. |
+| NFR-16 | Test | Supported recommendations identify the main available factors that influenced their generation. |
+| NFR-17 | Test | Users can express preferences that differ from conventional styling guidance. |
+| NFR-18 | Inspection/Test | Network traffic and application behavior are inspected to verify that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted off-device. |
+| NFR-19 | Test | Analysis notices are displayed before applicable image analysis, affirmative consent is required, and operating system camera permissions are handled separately. |
+| NFR-20 | Inspection/Test | Device storage, caches, logs, and application behavior are evaluated to verify that temporary image-analysis data is discarded following successful, failed, cancelled, and abandoned analyses. |
+| NFR-21 | Inspection | Applicable mobile platform privacy disclosures and permissions accurately represent the implemented processing and data-handling practices. |
+| NFR-22 | Inspection | Applicable biometric privacy requirements are evaluated against the current on-device processing workflow, with qualified legal review obtained before public release. |
+| NFR-23 | Inspection | Statements about local processing, information transmission, accuracy, storage, and deletion accurately reflect application behavior. |
+| NFR-24 | Inspection | Children's privacy applicability is evaluated and applicable obligations are addressed before public release. |
+| NFR-25 | Inspection | Health information privacy, breach notification, and other identified regulatory applicability are evaluated and documented. |
+| NFR-26 | Test | Supported screen readers and assistive technologies can identify and navigate essential application content and controls. |
+| NFR-27 | Test | Touch targets, alternative interactions, and applicable motor-accessibility controls meet approved criteria. |
+| NFR-28 | Inspection/Analysis | Clothing recommendations consider varied body sizes, respect user preferences, and avoid body-shaming language. |
+| NFR-29 | Inspection/Test | Approved derived styling attributes, authentication information, recommendations, and other sensitive information are transmitted through approved encrypted connections. |
+| NFR-30 | Inspection/Test | Temporary device-side analysis data and applicable backend session data are removed according to approved retention and cleanup requirements. |
+| NFR-31 | Inspection | Application logs do not contain prohibited personal information, original photographs, raw landmarks, passwords, or authentication secrets. |
+| NFR-32 | Test/Analysis | Approved mobile processing, memory, image-size, backend request, and resource limits are evaluated and enforced. |
+| NFR-33 | Inspection | Component responsibilities, interfaces, and version-controlled project changes are documented. |
+| NFR-34 | Test | The application operates on supported mobile devices and operating system versions. |
+| NFR-35 | Analysis/Inspection | Selected analysis and recommendation models are evaluated against approved quality criteria, with documented limitations, authorized datasets, and evaluation results. |
+
+Applicable security, privacy, accessibility, and regulatory requirements shall be verified alongside the functionality they govern.
+
+Nonfunctional requirements containing proposed or unresolved quantitative thresholds shall be finalized before the associated functionality is considered fully verified.
+
+### 6.5 Artificial Intelligence and Recommendation Evaluation
+
+The project team shall establish evaluation procedures for the artificial intelligence, computer vision, and recommendation components used by the application.
+
+Evaluation shall consider the following areas:
+
+| Evaluation Area | Proposed Evaluation Method |
+|---|---|
+| Personal Color Analysis | Compare estimated seasonal classifications against reviewed reference classifications. |
+| Facial Feature Analysis | Evaluate supported facial characteristic estimates against reviewed reference examples. |
+| Body Shape Analysis | Compare estimated styling-related classifications against reference measurements or reviewed classifications. |
+| Recommendation Relevance | Review whether recommendations appropriately consider the user's analysis results and preferences. |
+| Recommendation Consistency | Compare results obtained from multiple suitable inputs representing the same individual or styling preferences. |
+| Uncertainty Handling | Evaluate how the system responds to unsuitable, ambiguous, incomplete, or unreliable inputs. |
+| Inclusivity | Evaluate supported functionality using representative examples of varied skin tones, appearances, body sizes, proportions, and gender presentations. |
+| Processing Performance | Measure analysis and recommendation processing times on supported devices and backend environments. |
+| Training Data Authorization | Verify that training and evaluation datasets are obtained and used with appropriate authorization. |
+
+Evaluation procedures shall account for the limitations of subjective styling classifications and recommendations.
+
+Reference classifications shall be established using documented criteria rather than assuming that all styling categories have universally accepted objective classifications.
+
+The team shall establish appropriate evaluation metrics, test conditions, reference datasets, and acceptance thresholds before approving the associated models for release.
+
+Model limitations, evaluation results, and known unsupported input conditions shall be documented.
+
+### 6.6 Requirements Review and Validation
+
+The project team shall review requirements before establishing or modifying the committed requirements baseline.
+
+In alignment with ISO/IEC/IEEE 29148:2018, individual requirements shall be reviewed to determine whether they are:
+
+- **Necessary:** The requirement addresses an established stakeholder need, project objective, or applicable constraint.
+- **Appropriate:** The requirement contains an appropriate level of detail without unnecessarily restricting implementation.
+- **Unambiguous:** The requirement has a clear and consistent interpretation.
+- **Complete:** The requirement provides sufficient information to understand its intended behavior or constraint.
+- **Singular:** The requirement describes an individually identifiable capability, characteristic, or constraint.
+- **Feasible:** The requirement can reasonably be satisfied within the project's technical and resource constraints.
+- **Verifiable:** The requirement can be evaluated using an appropriate verification method.
+- **Correct:** The requirement accurately represents the intended need or constraint.
+- **Conforming:** The requirement follows the established requirement-writing conventions.
+
+Requirements shall also be reviewed collectively for:
+
+- Completeness.
+- Consistency.
+- Feasibility.
+- Understandability.
+- Alignment with stakeholder needs and project objectives.
+- Ability to be validated.
+
+Requirements containing multiple independently verifiable obligations may be separated into subordinate requirements while preserving their original identifiers for traceability.
+
+Unresolved requirements, design decisions, and acceptance thresholds shall be identified and documented rather than treated as finalized decisions.
+
+### 6.7 Requirements Change Management
+
+Proposed requirement changes shall be reviewed by the project team before being incorporated into the committed project scope.
+
+The review shall consider:
+
+- Impact on the MVP and development priorities.
+- Impact on existing functional and nonfunctional requirements.
+- Technical feasibility.
+- Security and privacy implications.
+- Accessibility and inclusion implications.
+- Applicable regulatory and platform requirements.
+- Development resources and schedule.
+- Impact on system architecture and component design.
+- Impact on implementation and verification documentation.
+
+Approved changes shall be documented in the revision history.
+
+Affected requirements, design documentation, implementation tasks, and verification procedures shall be updated to maintain consistency and traceability.
+
+Existing requirement identifiers shall be preserved wherever practical.
+
+#### 6.7.1 Image Processing Architecture Changes
+
+On-device image analysis represents the project's current requirements baseline.
+
+Alternative processing architectures may be considered if the current approach cannot satisfy functional, performance, compatibility, or resource requirements.
+
+Before approving a change involving partial or complete off-device image processing, the project team shall:
+
+- Document the technical justification for the proposed change.
+- Identify affected functional and nonfunctional requirements.
+- Evaluate security and privacy risks.
+- Evaluate applicable biometric privacy and data protection obligations.
+- Review third-party data collection, processing, storage, sharing, and retention practices.
+- Evaluate the effect on development resources and application performance.
+- Update applicable consent procedures and privacy disclosures.
+- Update the SRS and SDD.
+- Update affected verification procedures and acceptance criteria.
+- Document the team's approval and associated revision history.
+
+The existing processing requirements shall remain applicable until a replacement approach has been formally reviewed and approved.
+
+### 6.8 MVP Acceptance Criteria
+
+The MVP shall be considered ready for project acceptance when:
+
+- All committed Tier 1 functional requirements have been implemented and verified.
+- Applicable nonfunctional requirements have been implemented and verified.
+- Supported image-analysis features follow the approved processing architecture.
+- Anonymous and authenticated access workflows function according to the approved requirements.
+- Optional result storage operates according to the user's access type and Save selection.
+- Original photographs, raw landmarks, and temporary analysis information are handled according to approved privacy and retention requirements.
+- Supported accessibility and usability requirements have been evaluated.
+- Analysis and recommendation components have been evaluated against approved acceptance criteria.
+- Critical defects affecting core functionality, security, privacy, or data integrity have been resolved.
+- Known limitations and unresolved noncritical issues have been documented.
+- Requirements, design documentation, implementation, and verification evidence are consistent.
+- The project team has reviewed and approved the completed MVP.
+
+Features assigned to later development tiers or stretch goals shall not prevent MVP acceptance unless formally added to the committed MVP scope.
+
+Capstone MVP acceptance shall be distinguished from approval for public distribution. Public release shall additionally require satisfaction of applicable legal, regulatory, security, privacy, and mobile platform requirements.
 ---
 
-## 7. Open Questions
+## 7. Open Questions and Design Decisions
 
-The project team should resolve and document these decisions during requirements review and design:
+This section documents established project decisions, proposed implementation approaches, and unresolved questions that may affect software requirements, system design, implementation, or verification.
 
-1. Which requirements are part of the MVP, and which remain stretch goals?
-2. Which image-analysis and AI models or services will be used? - MediaPipe Face Landmarker 
-3. Will photographs be stored, processed temporarily, or deleted after analysis?
-4. Which database and backend framework will be used? - Python with FastAPI and PostgreSQL
-5. Which weather service will be used, and what are its limits? - Open-Meteo for weather
-6. Will the system provide general makeup color families or attempt to recommend specific commercial product shades?
-7. How will color analysis and recommendation quality be evaluated?
-8. What response-time and usability targets are achievable within the capstone schedule?
-9. Will users be able to correct or override an estimated color season, face shape, or body-shape classification?
-10. Which accessibility and privacy criteria will be used during testing?
-11. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will other on-device solutions be evaluated?
-12. Which facial characteristics and proportions will be calculated from the 478 estimated facial landmarks?
-13. Which derived facial styling attributes will be transmitted to the backend, and will those attributes be associated with a user profile or temporary session?
-14. Will personal color analysis process photographs entirely on-device, or will image information or derived color data be transmitted to an external AI service? - Transmitted with an optional Save
-15. Will full-body images be processed on-device or through a backend service, and what information will be retained after analysis? - Images will be transmitted, but only Style advice optionally saved
-16. What data-retention and deletion practices will apply to external AI services and other third-party providers?
-17. What is the intended minimum age of application users, and will the application be directed to children under 13?
-18. Which biometric privacy laws apply based on the locations where the application will be offered, and does the proposed facial geometry processing workflow fall within those laws?
-19. How will the application record, manage, and withdraw facial-analysis consent?
-20. Which AI provider or model will be used for generating makeup, eyelash, eyebrow, and eyewear recommendations?
-21. Which third-party libraries and SDKs will be included, and how will their data collection and sharing practices be reviewed?
-22. Will the application remain a styling and beauty recommendation service, or will any future features involve health-related information that could affect federal privacy requirements?
+Unresolved decisions shall be reviewed throughout development and resolved before the associated functionality is approved for implementation or release.
 
-### 7.1 Current Image Processing Decision
+Proposed technologies and implementation approaches shall not be treated as finalized requirements unless formally approved by the project team.
 
-**Current Design Direction:** On-device image analysis
+### 7.1 Current Project Decisions
+
+| Design Area | Current Decision | Status |
+|---|---|---|
+| Application Type | Mobile application | Selected |
+| System Architecture | Client-server architecture with a modular monolithic backend | Selected; subject to architectural review |
+| User Access | Anonymous access and optional account creation | Selected |
+| Image Processing | On-device image analysis | Selected for initial development; subject to feasibility evaluation |
+| Raw Image Transmission | Original photographs and raw landmark coordinates remain on the user's device | Current privacy constraint |
+| Temporary Image Data | Temporary photographs and unnecessary intermediate analysis data are discarded when no longer required | Current requirement |
+| Result Storage | Optional persistent storage of approved finalized results for authenticated users | Current requirement |
+| Anonymous Data Storage | Anonymous analysis results are not persistently saved | Current requirement |
+| Facial Recognition | Facial information shall not be used for identification or biometric authentication | Prohibited functionality |
+| Recommendation Approach | Personalized recommendations based on available analysis results and user preferences | Selected |
+| Development Priorities | Four functional requirement development tiers | Selected |
+| Requirements Engineering | ISO/IEC/IEEE 29148:2018 | Reference standard |
+| Accessibility | Inclusive and accessible mobile application design | Current requirement |
+| Version Control | GitHub | Established |
+
+### 7.2 Proposed Technologies
+
+The following technologies have been identified for consideration or prototype development.
+
+Technology selections may change based on feasibility, compatibility, performance, security, privacy, licensing, and available project resources.
+
+| Technology Area | Proposed Technology | Status |
+|---|---|---|
+| Mobile Frontend | TBD | Under evaluation |
+| Backend Programming Language | Python | Proposed |
+| Backend Framework | FastAPI | Proposed |
+| Database | PostgreSQL | Proposed |
+| Authentication | Supabase Auth | Proposed |
+| Facial Landmark Detection | MediaPipe Face Landmarker | Prototype candidate |
+| Body Analysis | MediaPipe Pose Landmarker and measurement-based calculations | Proposed |
+| Image Preprocessing | Compatible mobile image-processing libraries | Under evaluation |
+| Personal Color Analysis | Computer vision and machine-learning classification | Under evaluation |
+| Recommendation Generation | Machine-learning models and reviewed styling rules | Under evaluation |
+| Weather Integration | Open-Meteo | Proposed |
+| Background Job Management | TBD based on the selected processing architecture | Under evaluation |
+| Deployment and Hosting | TBD | Under evaluation |
+
+Detailed technology evaluations, implementation decisions, and architectural justifications shall be documented in the SDD.
+
+Technologies previously considered for backend image processing shall be reevaluated for compatibility with the current on-device processing requirements.
+
+### 7.3 Image Processing Architecture
+
+**Current Design Direction:** On-device image analysis.
 
 **Decision Status:** Selected for initial development; subject to feasibility evaluation and formal change management.
 
 The project team currently intends to perform image analysis directly on the user's mobile device to minimize the collection, transmission, and retention of sensitive personal and potentially biometric information.
 
-The anticipated benefits include:
+The anticipated benefits of this approach include:
 
 - Reduced transmission of sensitive photographs.
 - Reduced backend storage of temporary image data.
 - Reduced exposure of raw facial landmark coordinates.
-- Greater user privacy and control.
+- Greater control over image-analysis data.
 - Reduced backend image-processing requirements.
 
 Potential limitations include:
 
 - Differences in mobile device processing capabilities.
+- Mobile operating system compatibility limitations.
 - Memory and storage constraints.
 - Model compatibility limitations.
 - Increased battery consumption.
 - Differences in processing performance across supported devices.
+- Potential restrictions on the size or complexity of supported models.
 
-The team may evaluate alternative processing approaches if on-device analysis cannot satisfy the project's functional, performance, or compatibility requirements.
+The project team may evaluate alternative processing approaches if on-device analysis cannot satisfy the project's functional, performance, compatibility, or resource requirements.
 
-Any proposed transition to backend or external image processing shall require:
+On-device processing shall remain the current requirements baseline until an alternative approach has been formally reviewed and approved.
 
-- Documented technical justification.
-- Security and privacy risk assessment.
-- Evaluation of applicable biometric privacy and data protection requirements.
-- Review of third-party data-handling practices.
-- Updated consent and privacy disclosures.
-- Updates to affected SRS and SDD sections.
-- Updated verification and acceptance criteria.
-- Approval through the project's requirements change-management process.
+Any proposed transition to partial or complete backend image processing shall follow the requirements change-management procedures established in Section 6.7.1.
 
+The project shall not assume that on-device processing, temporary data disposal, or the absence of facial recognition automatically eliminates applicable biometric privacy or data protection obligations.
+
+### 7.4 Functional and Scope Questions
+
+1. Which additional features will be implemented following completion of the MVP?
+
+2. Should facial hair and grooming recommendations receive a separate functional requirement?
+
+3. Can anonymous users create an account after completing an analysis and choose to save their existing results?
+
+4. Will users be able to manually correct or override estimated seasonal color classifications, facial characteristics, or body-shape classifications?
+
+5. Will makeup recommendations provide general color families, specific commercial product recommendations, or both?
+
+6. Which finalized analysis attributes and recommendations will be eligible for persistent storage?
+
+7. Will finalized styling attributes and generated recommendations be saved together or managed as separate records?
+
+8. Which clothing preferences, measurements, and other profile fields are necessary for each supported analysis?
+
+9. Which profile information should be optional, required, or conditionally required for specific features?
+
+10. Will users be able to repeat individual analyses without repeating the entire style profile creation process?
+
+11. How will updated analysis results affect previously saved styling recommendations?
+
+12. Which recommendation categories should be displayed when users have provided only partial analysis information?
+
+### 7.5 Technical and Architectural Questions
+
+1. Which mobile development framework will be selected?
+
+2. Which mobile operating systems, operating system versions, and device configurations will be supported?
+
+3. Can the selected image-analysis models operate effectively within the processing, memory, storage, and battery limitations of supported mobile devices?
+
+4. Which image preprocessing and feature extraction operations can be performed reliably on-device?
+
+5. Which image-processing libraries are compatible with the selected mobile development framework?
+
+6. What image-size limits, image-quality thresholds, and supported image resolutions will be established?
+
+7. Which analysis and recommendation operations will require backend communication?
+
+8. Which derived styling attributes will be transmitted to the backend?
+
+9. Will recommendation generation occur locally, through the project backend, or through a combination of both approaches?
+
+10. Which backend components are necessary when image analysis occurs on the user's device?
+
+11. Is background job management necessary for recommendation generation or other backend operations?
+
+12. What computing, hosting, and deployment resources will be available?
+
+13. How will the application handle temporary loss of network connectivity?
+
+14. Which application features will remain available without an active network connection?
+
+15. Under what technical conditions would an alternative image-processing architecture need to be considered?
+
+### 7.6 Artificial Intelligence and Analysis Questions
+
+1. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will additional compatible on-device solutions be evaluated?
+
+2. Which facial landmarks and proportions will be used to calculate styling-related facial characteristics?
+
+3. Which color spaces, image regions, color features, and classification methods will be used for personal color analysis?
+
+4. How will lighting conditions, camera settings, makeup, hair dye, and other environmental factors affect personal color classification?
+
+5. How will the system distinguish between the supported seasonal color palettes and their associated subtypes?
+
+6. Which body landmarks, measurements, ratios, and classification thresholds will be used for body-shape analysis?
+
+7. How will the application handle differences between image-based body analysis and user-provided measurements?
+
+8. Which authorized datasets will be used for model training and evaluation?
+
+9. How will reference classifications and styling recommendation labels be established?
+
+10. Which machine-learning models, computer vision methods, or rule-based methods will be used for each recommendation category?
+
+11. Will different recommendation categories require different models or analysis methods?
+
+12. How will the system communicate uncertain, conflicting, borderline, or incomplete analysis results?
+
+13. Which evaluation metrics and acceptance thresholds will be established for model accuracy, consistency, and recommendation quality?
+
+14. How will the team evaluate analysis and recommendation quality across varied skin tones, appearances, body sizes, proportions, and gender presentations?
+
+15. How will the application handle characteristics or preferences that are not adequately represented in the available training or reference data?
+
+16. How will model versions, training information, evaluation results, and known limitations be documented and maintained?
+
+### 7.7 Security, Privacy, and Regulatory Questions
+
+1. What maximum retention periods will apply to temporary image-analysis data, temporary session information, and unsaved results?
+
+2. How will temporary data be discarded following successful, failed, cancelled, abandoned, or expired analyses?
+
+3. How will anonymous sessions be identified, protected, and expired?
+
+4. How will analysis consent be documented, managed, and withdrawn?
+
+5. Which derived styling attributes may qualify as sensitive personal information or biometric information under applicable laws?
+
+6. Which biometric privacy and data protection requirements apply to the intended processing workflow and release locations?
+
+7. What is the intended minimum age of application users?
+
+8. Will the application be directed toward children under 13 or otherwise fall within the scope of applicable children's privacy requirements?
+
+9. Which third-party libraries and SDKs will be included, and what information do they collect, process, or transmit?
+
+10. How will the team verify that selected image-analysis libraries do not transmit original photographs, raw landmarks, or prohibited intermediate information?
+
+11. How will persistent account information, saved styling attributes, and recommendations be protected?
+
+12. How will authentication credentials, access tokens, API keys, and other sensitive configuration information be managed?
+
+13. How will account deletion and associated data deletion be implemented?
+
+14. What retention exceptions and backup-retention procedures will apply to persistent user information?
+
+15. How will the team verify that sensitive personal information is excluded from application logs, analytics, and unnecessary cached files?
+
+16. What measures will be used to prevent unauthorized access to another user's information or temporary session data?
+
+17. What additional safeguards would be necessary if image analysis is moved partially or entirely off-device?
+
+18. What privacy, security, and legal review activities must be completed before public distribution?
+
+### 7.8 Accessibility, Inclusion, and Usability Questions
+
+1. Which applicable accessibility criteria will be used during application verification?
+
+2. Which screen readers and device-level assistive technologies will be supported and tested?
+
+3. How will visually presented color palettes and styling results be communicated to users with visual impairments?
+
+4. Which alternative input methods will be available to users who cannot use a mobile camera or perform precise gestures?
+
+5. How will the application accommodate users who require larger text, increased contrast, or alternative navigation methods?
+
+6. How will the application provide understandable styling guidance to users unfamiliar with specialized terminology?
+
+7. How will clothing recommendations account for varied body sizes, body proportions, clothing availability, and comfort preferences?
+
+8. How will the application avoid unnecessary assumptions about gender identity, gender presentation, and preferred clothing styles?
+
+9. How will the team evaluate navigation, usability, inclusive language, and recommendation accessibility?
+
+10. What usability evaluation methods and representative test cases will be used before approving the MVP?
+
+### 7.9 Performance and Verification Questions
+
+1. What response-time targets are achievable for on-device image analysis?
+
+2. What response-time targets are achievable for backend recommendation generation?
+
+3. Should separate performance targets be established for different analysis and recommendation categories?
+
+4. What processing, memory, battery, and network resource limits are acceptable on supported mobile devices?
+
+5. What concurrent-user workload should the backend support?
+
+6. Which test devices and operating system versions will be used?
+
+7. What measurable acceptance thresholds will be required for each committed analysis feature?
+
+8. How will the team establish representative image-quality and performance test conditions?
+
+9. What testing frameworks and automated verification tools will be used?
+
+10. How will requirements traceability, verification evidence, and test results be maintained?
+
+11. How will the team evaluate the application following changes to models, analysis methods, or system architecture?
+
+12. What defect severity criteria and verification results must be satisfied before the MVP is considered complete?
+
+### 7.10 External Services and Deployment Questions
+
+1. Which external services are necessary for the MVP, and which are associated with later development tiers?
+
+2. What usage limits, licensing restrictions, costs, and availability limitations apply to proposed external services?
+
+3. What information will be shared with each external service?
+
+4. How will external service failures affect the application?
+
+5. Which backend and database hosting environments will be selected?
+
+6. What deployment environments will be used for development, testing, and potential public release?
+
+7. How will the application and its backend components be monitored and maintained?
+
+8. How will dependency updates, security patches, model updates, and application revisions be managed?
+
+9. What infrastructure and procedures will be used for backup, recovery, and service interruption?
+
+10. Will the completed capstone application remain a prototype, or will the team pursue public distribution?
+
+### 7.11 Resolution of Open Questions
+
+The project team shall periodically review unresolved questions and document associated decisions.
+
+Each resolved question should identify:
+
+- The original question or issue.
+- The decision reached.
+- The date of the decision.
+- The rationale for the decision.
+- Considered alternatives, where applicable.
+- Any affected functional and nonfunctional requirements.
+- Any affected design or implementation components.
+- Applicable verification changes.
+- Security, privacy, accessibility, and resource implications, where applicable.
+- The approval status of the decision.
+
+Questions affecting the committed MVP scope, system architecture, security, privacy, or core functionality shall be prioritized.
+
+Decisions that modify committed requirements shall follow the requirements change-management procedures established in Section 6.7.
+
+Resolved decisions shall be incorporated into the appropriate SRS and SDD sections to maintain consistent project documentation.
+
+The project team shall update this section as decisions are finalized throughout development.
 ---
 ## 8. References
 
@@ -1097,4 +1880,5 @@ https://support.google.com/googleplay/android-developer/answer/13327111
 | 1.2 | 2026-12-02 | Added on-device facial analysis workflow, facial landmark processing, derived styling attributes, temporary data disposal, biometric privacy requirements, federal privacy and consumer protection applicability, COPPA considerations, Apple and Google platform privacy requirements, verification criteria, open questions, and official references. |
 | 1.3 | 2026-12-03 | Updating SRS to reflect SDD changes (SDD section 3) |
 | 1.3.1 | 2026-12-03 | Expanded nonfunctional requirements to address visual accessibility, screen-reader and assistive technology support, motor accessibility, inclusive language, gender identity, body-size representation, and inclusive clothing recommendations. |
+| 1.4 | 2026-12-06 | Revised the SRS to improve alignment with ISO/IEC/IEEE 29148:2018. Updated requirement-writing conventions, product perspective, assumptions and constraints, MVP scope, and functional requirement prioritization. Added external interface requirements, logical database requirements, operating environment requirements, FR-47 through FR-53, and NFR-29 through NFR-35. Clarified on-device image analysis as the current design direction, subject to feasibility evaluation and formal change management. Expanded privacy, security, optional result storage, accessibility, and AI model evaluation requirements. Revised Section 6 to include comprehensive verification criteria, requirements traceability, validation, change management, and MVP acceptance criteria. Reorganized Section 7 to distinguish current decisions, proposed technologies, and unresolved questions. Updated supporting standards and security references. |
 
