@@ -120,11 +120,35 @@ Clothing Terminology
 
 ### 2.1 Product Perspective
 
-The application is expected to include a mobile user interface, backend application logic, a data store, image-analysis functionality, a recommendation engine, and integrations such as a weather service.
+Personalized Style AI is a mobile application that provides personalized styling recommendations through image analysis, user-provided information, and recommendation generation.
 
-The mobile application shall allow the user to capture or select a photo, give consent, and upload the photo to the project backend. The backend shall queue the request, process the image, and generate styling advice. Facial analysis, personal color analysis, and supported body-shape analysis shall run on the backend server.
+The system will consist of a mobile application, backend application services, data storage, image-analysis components, recommendation components, and applicable external service integrations.
 
-If the user is signed in and selects Save, the backend shall save the generated advice to the project database before returning it to the mobile application. Guests and signed-in users who leave Save off shall still receive their advice. The uploaded photo and temporary analysis data shall be discarded after processing.
+The current design approach prioritizes on-device image analysis to minimize the transmission, collection, and retention of sensitive personal and potentially biometric information.
+
+Under the current design:
+
+- Facial image analysis and facial landmark detection shall occur directly on the user's device.
+- Personal color analysis and supported body-shape analysis shall occur on the user's device.
+- Original photographs, raw landmark coordinates, and unnecessary intermediate image-analysis data shall not be transmitted to the project backend or external recommendation services.
+- Approved derived styling attributes and relevant user preferences may be transmitted securely when necessary to generate recommendations.
+- Temporary image-analysis data shall be discarded when it is no longer required for authorized processing.
+
+The system shall support both anonymous and authenticated access:
+
+- Anonymous users may receive analysis results and recommendations without creating an account.
+- Anonymous analysis results shall not be persistently saved.
+- Authenticated users may choose whether to save their finalized styling attributes and analysis results.
+- Authentication alone shall not authorize persistent storage of analysis results.
+
+The backend will support applicable authentication, profile management, recommendation generation, authorized data storage, and external service integrations.
+
+The on-device processing approach represents the team's current design direction. Alternative processing architectures may be evaluated based on technical feasibility, performance, device compatibility, and available computing resources.
+
+Any proposed change involving off-device image processing shall undergo a documented requirements review, security and privacy assessment, and applicable regulatory review before implementation.
+
+Detailed architecture, technologies, and implementation methods shall be documented in the Software Design Document (SDD).
+
 ### 2.2 Product Functions
 
 At a high level, the system is expected to:
