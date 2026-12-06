@@ -920,6 +920,44 @@ The project team should resolve and document these decisions during requirements
 20. Which AI provider or model will be used for generating makeup, eyelash, eyebrow, and eyewear recommendations?
 21. Which third-party libraries and SDKs will be included, and how will their data collection and sharing practices be reviewed?
 22. Will the application remain a styling and beauty recommendation service, or will any future features involve health-related information that could affect federal privacy requirements?
+
+### 7.1 Current Image Processing Decision
+
+**Current Design Direction:** On-device image analysis
+
+**Decision Status:** Selected for initial development; subject to feasibility evaluation and formal change management.
+
+The project team currently intends to perform image analysis directly on the user's mobile device to minimize the collection, transmission, and retention of sensitive personal and potentially biometric information.
+
+The anticipated benefits include:
+
+- Reduced transmission of sensitive photographs.
+- Reduced backend storage of temporary image data.
+- Reduced exposure of raw facial landmark coordinates.
+- Greater user privacy and control.
+- Reduced backend image-processing requirements.
+
+Potential limitations include:
+
+- Differences in mobile device processing capabilities.
+- Memory and storage constraints.
+- Model compatibility limitations.
+- Increased battery consumption.
+- Differences in processing performance across supported devices.
+
+The team may evaluate alternative processing approaches if on-device analysis cannot satisfy the project's functional, performance, or compatibility requirements.
+
+Any proposed transition to backend or external image processing shall require:
+
+- Documented technical justification.
+- Security and privacy risk assessment.
+- Evaluation of applicable biometric privacy and data protection requirements.
+- Review of third-party data-handling practices.
+- Updated consent and privacy disclosures.
+- Updates to affected SRS and SDD sections.
+- Updated verification and acceptance criteria.
+- Approval through the project's requirements change-management process.
+
 ---
 ## 8. References
 
