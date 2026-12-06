@@ -880,32 +880,17 @@ The following items are potential enhancements and are not required for the init
 
 Each committed requirement should be linked to at least one test or verification method before the project is considered complete.
 
-Suggested verification methods:
-- **Test:** Execute a defined test case and record the result.
-- **Inspection:** Review the UI, code, configuration, or stored data.
-- **Demonstration:** Show the feature working in a realistic workflow.
-- **Analysis:** Evaluate recorded results against a defined metric or acceptance threshold.
-
-Example requirement-to-test mapping:
-
-| Requirement | Verification Example |
-|---|---|
-| FR-03 | Capture or select a facial image using the on-device facial analysis workflow and verify that supported image input is accepted. |
-| FR-04 | Submit images with poor lighting, blur, obstructed features, or extreme angles and verify that the system provides appropriate guidance. |
-| FR-05 | Inspect facial image preprocessing and verify that the facial geometry workflow operates locally on the device. |
-| FR-06 | Run the selected facial landmark detection model and verify that supported facial landmarks are extracted locally. |
-| FR-07 | Test facial proportion calculations and verify that supported styling attributes, such as face shape and eyelid type, are produced. |
-| FR-12 | Verify that the personal color analysis image-processing approach follows its documented data transmission and retention practices. |
-| NFR-04 | Request deletion of persistent user data and verify that stored images, profile information, analysis results, and saved recommendations are deleted according to the retention policy. |
-| NFR-18 | Inspect application network traffic and verify that the facial image and raw landmark coordinates are not transmitted during facial geometry analysis. |
-| NFR-19 | Inspect backend requests and verify that only approved derived styling attributes and relevant user preferences are transmitted. |
-| NFR-20 | Attempt to begin facial analysis without affirmative consent and verify that the scan cannot begin. Verify that declining facial analysis does not prevent access to unrelated application features. |
-| NFR-21 | Inspect device storage, application logs, caches, and analytics events to verify that temporary facial images and raw landmark coordinates are not intentionally persisted. |
-| NFR-22 | Review iOS and Android camera permissions, privacy policies, App Privacy Details, Google Play Data Safety disclosures, and third-party SDK data practices. |
-| NFR-23 | Obtain documented legal review of applicable biometric privacy requirements and verify that required notices, releases, retention policies, destruction procedures, and data protections are addressed. |
-| NFR-24 | Review privacy notices, application behavior, AI provider disclosures, and data-handling documentation to verify that statements about data collection, processing, accuracy, and sharing are accurate. |
-| NFR-25 | Determine whether COPPA applies based on the intended audience and actual user base. If applicable, verify parental notice, consent, retention, deletion, and security requirements. |
-| NFR-26 | Review planned features, integrations, and data sources to determine whether HIPAA or the Health Breach Notification Rule applies. Document the applicability assessment. |
+| Requirement | Method | Acceptance Criteria |
+|---|---|---|
+| FR-03 | Test | Supported images can be captured or selected and submitted for local analysis. Unsupported formats produce an appropriate message. |
+| FR-05 | Inspection/Test | Image preprocessing occurs directly on the user's device. |
+| FR-06 | Inspection/Test | Required visual features are extracted locally without transmitting raw landmarks to the backend. |
+| FR-07 | Analysis/Test | Supported facial characteristics are estimated locally and converted into generalized styling attributes. |
+| FR-12 | Analysis/Test | Personal color image analysis occurs locally and generates estimated color classifications. |
+| FR-26 | Analysis/Test | Supported photographs or measurements produce styling-related body-shape estimates without transmitting original body photographs. |
+| NFR-18 | Inspection/Test | Network traffic inspection verifies that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted. |
+| NFR-19 | Test | Analysis cannot begin without affirmative consent, and camera permissions are handled separately. |
+| NFR-20 | Inspection/Test | Temporary image and landmark data are discarded according to documented retention requirements following completion, failure, cancellation, or abandonment. |
 
 ---
 
