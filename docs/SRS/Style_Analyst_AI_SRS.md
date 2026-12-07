@@ -1468,7 +1468,6 @@ The system shall communicate relevant uncertainty and limitations rather than pr
 
 Model updates shall undergo appropriate evaluation before replacing an approved model.
 
-Changes to model processing locations or data-handling practices shall follow the requirements change-management procedures established in Section 6.7.
 ---
 
 ## 5. Stretch Goals
