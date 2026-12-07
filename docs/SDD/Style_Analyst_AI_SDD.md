@@ -791,103 +791,362 @@ Potential evaluation methods:
 
 # 8. Security and Privacy Design
 
-# 8. Security and Privacy Design
+The security and privacy design of Personalized Style AI will prioritize data minimization, on-device image analysis, secure communication, restricted access, and authorized storage of personal information.
+
+The design will follow the applicable security, privacy, consent, data-retention, and regulatory requirements established in the SRS.
 
 ## 8.1 Authentication and Authorization
 
-The application will restrict access to user-specific profile information, saved styling attributes, and recommendation data.
+The application will support anonymous and authenticated access while restricting protected information and functionality to authorized users.
 
-**Authentication:**
-- Users must be authenticated before accessing account-associated profile information and saved analysis results.
-- The application will use an established authentication solution rather than implementing a custom authentication mechanism.
-- Authentication credentials shall not be stored in plaintext.
-- Session tokens and other sensitive authentication information shall be protected using secure storage mechanisms provided by the mobile platform.
-- The selected authentication provider and implementation details are still to be determined.
+### Authentication
 
-**Authorization:**
-- The backend shall verify that a user is authorized to access or modify the requested data.
-- Users shall only be able to access their own profile information, finalized styling attributes, and saved recommendations.
-- Authorization checks shall be performed by the backend rather than relying only on restrictions in the mobile interface.
-- Requests attempting to access another user's information shall be denied.
+- The application will use an established authentication solution rather than developing a custom authentication mechanism.
+- Supabase Auth is currently proposed for account registration and authentication.
+- Passwords will not be stored in plaintext.
+- Authentication tokens and other sensitive session information will be protected using appropriate mobile platform secure-storage mechanisms.
+- Authenticated sessions will be validated before protected operations are performed.
+- Users will be able to sign out and terminate their authenticated session.
+
+### Authorization
+
+The backend will enforce authorization independently of restrictions implemented within the mobile interface.
+
+Authorization checks will include:
+
+- Verification of authenticated sessions.
+- Verification of ownership before retrieving or modifying protected records.
+- Verification of permissions before saving or deleting information.
+- Denial of unauthorized requests.
+- Restriction of administrative and application-level permissions according to the principle of least privilege.
+
+The backend will determine the account owner from the validated authenticated session rather than trusting user identifiers supplied in client requests.
+
+### Anonymous Session Management
+
+Anonymous users will be able to access supported core analysis and recommendation functionality without creating an account.
+
+Temporary anonymous sessions may use an application-generated session identifier and an appropriate session credential when backend communication is required.
+
+Anonymous sessions will:
+
+- Be restricted to their authorized temporary information.
+- Not provide access to protected account records.
+- Not create persistent saved styling records.
+- Expire or terminate according to the approved session-management policy.
+
+Session expiration periods and associated cleanup procedures will be established during implementation and testing.
+
+### Related SRS Requirements
+
+FR-01, FR-47, FR-48, FR-49, NFR-02, NFR-03.
 
 ## 8.2 Data Protection
 
-The application will minimize the amount of sensitive information it stores and protect the information that must be retained.
+The application will minimize the collection, transmission, and retention of personal information.
 
-**Data that will be stored:**
-- User account and profile information, where applicable.
-- User preferences and other information voluntarily provided by the user.
-- All finalized styling attributes produced by the application's analysis features.
-- Recommendations and other information needed to support the application's functionality.
+Information will be categorized according to its purpose, sensitivity, processing location, and retention requirements.
 
-**Data protection measures:**
-- Communication between the mobile application and backend shall use HTTPS/TLS.
-- Stored user information and finalized styling attributes shall be protected through appropriate access controls.
-- The selected database and storage solution should support encryption at rest.
-- Sensitive credentials, API keys, and other application secrets shall not be hardcoded into the mobile application.
-- Sensitive user information shall not be included in application logs, debugging output, or unnecessary analytics.
-- Access to stored information shall be limited to authorized users and application processes.
+### 8.2.1 Data Classification
 
-The specific database, authentication provider, and encryption implementation will be selected during development.
+| Data Category | Storage Approach |
+|---|---|
+| Original Photographs | Temporary on-device processing only. |
+| Raw Facial and Body Landmarks | Temporary on-device processing only. |
+| Intermediate Image Features | Temporary on-device processing only. |
+| Authentication Information | Managed through the approved authentication solution and appropriate secure storage. |
+| User Profile Information | Temporary for anonymous users or authorized persistent storage for account users. |
+| Derived Styling Attributes | Temporary unless approved for persistent storage by an authenticated user. |
+| Finalized Analysis Results | Temporary unless an authenticated user selects Save. |
+| Styling Recommendations | Temporary or intentionally saved according to applicable requirements. |
+| Consent Records | Limited to information necessary to document applicable consent obligations. |
+| Application Logs | Limited to authorized operational and security information. |
+
+### 8.2.2 Data Protection Measures
+
+The application will use the following proposed security controls:
+
+- HTTPS/TLS for sensitive network communication.
+- Backend authentication and authorization checks.
+- Approved database access controls.
+- Encryption at rest for sensitive persistent information where applicable.
+- Mobile platform secure storage for authentication secrets.
+- Restricted access to temporary application-managed information.
+- Input validation before processing or storing information.
+- Secure management of confidential API keys and service credentials.
+- Restrictions on the collection of unnecessary personal information.
+- Controlled retention and deletion procedures.
+
+Confidential backend credentials will not be hardcoded into the mobile application or committed to the project repository.
+
+### 8.2.3 Optional Result Storage
+
+Persistent storage of finalized analysis results will require both authenticated access and an affirmative Save selection.
+
+| Access Type | Save Selection | Persistent Storage |
+|---|---|---|
+| Anonymous | Not available | Not permitted |
+| Authenticated | Disabled | Not permitted for the analysis results |
+| Authenticated | Enabled | Permitted for approved finalized results |
+
+Account authentication alone will not authorize persistent storage of analysis results.
+
+The backend will validate the authenticated session, requested operation, and information eligible for storage before creating a saved record.
+
+The mobile application will distinguish successful saving from failed storage requests.
+
+### Related SRS Requirements
+
+FR-49, NFR-01, NFR-03, NFR-18, NFR-29, NFR-31.
 
 ## 8.3 Image Privacy and On-Device Analysis
 
-Personalized Style AI will perform image analysis directly on the user's device to reduce the exposure of personal photographs and extracted image information.
+Personalized Style AI will perform supported image analyses directly on the user's mobile device under the current processing architecture.
 
-The application will use on-device processing for supported photo-based analyses, including personal color analysis, facial characteristic analysis, and body-related styling analysis.
+This approach is intended to reduce unnecessary transmission and retention of sensitive personal and potentially biometric information.
 
-**Image Processing Workflow:**
+### 8.3.1 Image Processing Workflow
 
-1. **Image Submission:** The user selects or captures an image and requests a supported analysis. The application will explain how the image is used before processing.
-2. **On-Device Processing:** The image is processed locally on the user's device. The application will perform the required image validation, preprocessing, feature extraction, and analysis without uploading the original image to the backend or an external image-analysis service.
-3. **Attribute Extraction:** The application may temporarily extract information such as facial landmarks, body landmarks, color characteristics, proportions, and other visual features needed to complete the analysis.
-4. **Final Styling Analysis:** The application uses the extracted information to determine the final styling attributes for the user.
-5. **Result Storage:** All finalized styling attributes will be saved to the user's associated analysis record or style profile. These may include color season and palette information, facial characteristics, eye-related attributes, eyebrow and eyelash characteristics, body-shape classifications, and other finalized styling attributes supported by the application.
-6. **Temporary Data Disposal:** The original image and temporary analysis information, including extracted landmarks, intermediate measurements, and temporary image-processing data, will be discarded after the analysis is completed.
+1. The application presents the applicable image-analysis notice and obtains affirmative consent.
 
-**Image Storage Rules:**
+2. The user selects or captures a photograph for a supported analysis.
 
-- Original facial and full-body images shall not be permanently stored by the application.
-- Raw facial or body landmark coordinates shall not be saved as persistent user data.
-- Intermediate calculations, temporary image crops, and extracted features used only to produce the final analysis shall not be retained.
-- The application shall not intentionally write temporary images or intermediate analysis information to persistent storage, logs, analytics systems, or backups.
-- Temporary application-managed files and data shall be released or discarded as soon as practical after processing is complete.
-- Only finalized styling attributes and other necessary user information shall be retained for future recommendations and personalization.
+3. The application validates the photograph locally.
 
-The application cannot guarantee that every temporary value in device memory is physically overwritten immediately because memory management is controlled partly by the operating system. The design will therefore avoid intentionally persisting temporary image data and will release temporary application-managed data as soon as processing is complete.
+4. The image-processing component prepares the photograph for analysis.
+
+5. The appropriate analysis components extract relevant visual features, landmarks, or proportions.
+
+6. Extracted information is converted into generalized styling attributes.
+
+7. Temporary photographs, landmarks, and intermediate information are released when they are no longer required.
+
+8. Finalized styling attributes are used to generate or request styling recommendations.
+
+9. Approved derived attributes may be transmitted securely when required for authorized backend functionality.
+
+10. Finalized results remain temporary unless an authenticated user affirmatively selects Save.
+
+### 8.3.2 Image Transmission Restrictions
+
+Under the current processing architecture, the following information will not be transmitted off the user's device:
+
+- Original facial photographs.
+- Original full-body photographs.
+- Raw facial landmark coordinates.
+- Raw body landmark coordinates.
+- Temporary image crops.
+- Prohibited intermediate image features.
+- Unnecessary image-analysis data.
+
+These restrictions apply to project backend requests, external AI services, analytics services, remote logging systems, and third-party SDK communication.
+
+The application will use explicitly defined request-data structures to limit backend requests to approved fields.
+
+### 8.3.3 Temporary Data Management
+
+The mobile application will retain temporary image-analysis information only for the duration necessary to complete authorized processing.
+
+Where feasible, temporary image data will be maintained in memory.
+
+If temporary application-managed files are necessary, they will use appropriately protected temporary storage and will be excluded from persistent backups where supported.
+
+Cleanup procedures will address:
+
+- Successful analysis.
+- Failed analysis.
+- Analysis cancellation.
+- Analysis restart.
+- Abandoned requests.
+- Expired application sessions.
+
+Temporary image-analysis data will not be intentionally retained in persistent styling records, application logs, analytics records, or unnecessary caches.
+
+The application will not intentionally save temporary analysis photographs to the user's personal photo gallery.
+
+Original photographs selected from the user's personal photo library will not be deleted solely because they were used for analysis.
+
+The application cannot guarantee that every physical copy of a temporary value in device memory is immediately overwritten. Cleanup will instead focus on preventing unnecessary persistence and releasing application-managed resources.
+
+Maximum retention periods and cleanup procedures will be established through implementation and verification.
+
+### 8.3.4 Derived Styling Attributes
+
+Generalized styling attributes may include:
+
+- Estimated seasonal color classifications.
+- Recommended color palettes.
+- Face-shape classifications.
+- Eye and eyelid characteristics.
+- Eyebrow characteristics.
+- Styling-related body-shape classifications.
+
+These attributes will be treated as potentially sensitive personal information.
+
+The application will restrict their transmission and storage according to the user's consent, requested functionality, account access, and Save selection.
+
+Facial information will not be used for facial recognition, identity verification, or biometric authentication.
+
+### Related SRS Requirements
+
+FR-03, FR-05, FR-06, FR-07, FR-12, FR-26, FR-49, NFR-18, NFR-20, NFR-30.
 
 ## 8.4 External Service Security
 
-External services may be used for features such as AI-assisted recommendations and weather integration. However, external services will not be responsible for processing the user's original photographs.
+External services may support authentication, weather integration, and other approved application functionality.
 
-**External Service Requirements:**
-- Original images, raw facial or body landmarks, and temporary image-analysis data shall not be sent to external AI services or other third parties.
-- When an external recommendation service is used, it may receive only the finalized styling attributes and the additional preferences or contextual information necessary to generate the requested recommendation.
-- External requests shall use HTTPS/TLS.
-- API keys, access tokens, and other service credentials shall be stored securely on the backend or in an appropriate secret-management solution rather than embedded in the mobile application.
-- The team shall review the privacy, data-retention, and security practices of external services before integrating them.
-- External service failures shall not cause the application to expose private user information.
+### External Service Controls
 
-**Image-Processing Library Considerations:**
+The application will:
 
-Any on-device image-processing library or SDK must be reviewed for its data handling and network behavior.
+- Restrict external requests to authorized operations.
+- Transmit only information necessary for the requested functionality.
+- Use encrypted network communication.
+- Protect confidential service credentials.
+- Validate received service responses.
+- Handle service failures without exposing sensitive information.
+- Evaluate third-party data collection, usage, sharing, and retention practices before integration.
 
-For example, Google's MediaPipe Tasks Privacy Notice states that input data is processed on the device and is not sent to Google's servers. However, MediaPipe also sends performance and usage metrics to Google. If MediaPipe Tasks is used, the team must review what metrics are transmitted and provide any required user disclosure or consent.
+Original photographs, raw landmarks, and prohibited intermediate analysis information will not be transmitted to external services under the current processing architecture.
+
+### Recommendation Services
+
+If an external recommendation service is introduced, its data-handling practices will be reviewed before integration.
+
+Only approved derived styling attributes, user preferences, and necessary contextual information may be transmitted.
+
+External recommendation services will not be permitted to receive original photographs under the current requirements.
+
+### Library and SDK Evaluation
+
+Third-party libraries and SDKs will be evaluated for:
+
+- Information accessed during operation.
+- Network communication behavior.
+- Telemetry and analytics collection.
+- Temporary and persistent storage behavior.
+- Applicable data-sharing practices.
+- Security updates and known vulnerabilities.
+- Licensing and usage restrictions.
+
+MediaPipe and other proposed image-analysis dependencies will undergo this evaluation before their use is approved.
+
+The team will verify actual library behavior rather than assuming that on-device inference automatically eliminates all network communication or privacy obligations.
+
+### Related SRS Requirements
+
+NFR-01, NFR-18, NFR-21, NFR-22, NFR-29, NFR-31.
 
 ## 8.5 User Data Deletion
 
-Users shall have a way to request deletion of their saved information.
+The application will support authorized deletion of saved styling information, profile data, and associated account information.
 
-**Deletion Requirements:**
-- Users shall be able to request deletion of their saved finalized styling attributes.
-- Users shall be able to request deletion of their associated profile information and saved recommendations.
-- If account creation is implemented, users shall have a way to request deletion of their account and associated application data.
-- Deletion shall remove the applicable information from the active application database and associated user records.
-- Locally cached user information and authentication data shall also be removed when the applicable account or data is deleted.
-- Any retained backup copies shall expire according to the documented backup-retention policy.
-- The application shall not retain original images or temporary image-analysis data after the analysis process has completed.
+### Deletion Workflow
 
-The application will retain finalized styling attributes so that users can receive future personalized recommendations. These attributes will remain associated with the user's profile until the user removes them or requests deletion of the associated data.
+1. The authenticated user selects the applicable deletion option.
+
+2. The application explains the requested operation and its consequences.
+
+3. The backend validates authentication and authorization.
+
+4. The backend identifies records associated with the authorized account and requested deletion scope.
+
+5. Applicable records are removed from active application storage.
+
+6. Associated temporary or locally cached information is removed where applicable.
+
+7. The application communicates the status or outcome of the deletion request.
+
+### Account Deletion
+
+Account deletion will address:
+
+- Account information maintained by the application.
+- Associated authentication-provider records.
+- User profile information and preferences.
+- Saved styling attributes.
+- Saved analysis results.
+- Saved recommendations.
+- Applicable cached information and authentication tokens.
+
+Deletion operations will account for applicable legal retention exceptions and documented backup-retention procedures.
+
+Any required external account-deletion mechanism will be implemented before distribution through an applicable mobile application store.
+
+Backup and retention policies will establish how deleted information is prevented from being unintentionally restored into active user records.
+
+Detailed deletion operations and database relationships will be documented in Section 5.
+
+### Related SRS Requirements
+
+FR-50, NFR-04, NFR-20, NFR-21, NFR-30.
+
+## 8.6 Consent Management
+
+The application will separate analysis consent, operating system permissions, approved information transmission, and authorization to persistently save results.
+
+### Consent Workflow
+
+1. The application presents a clear description of the requested analysis.
+
+2. The notice identifies the information accessed, processing location, purpose, applicable transmission, and retention practices.
+
+3. The user provides an affirmative consent selection.
+
+4. The application verifies that applicable consent has been obtained before beginning analysis.
+
+5. The application permits the user to decline or withdraw applicable consent.
+
+6. The application prevents unauthorized future processing when consent is declined or withdrawn.
+
+Where applicable, withdrawal during active analysis will terminate further unauthorized processing and initiate appropriate temporary-data cleanup.
+
+Previously saved information will remain subject to the applicable consent, retention, and deletion requirements.
+
+### Consent Separation
+
+| User Action | Authorization Provided |
+|---|---|
+| Camera Permission | Allows the application to access the device camera. |
+| Analysis Consent | Allows the disclosed image-analysis operation. |
+| Authorized Information Transmission | Allows applicable disclosed information to be transmitted for the requested functionality. |
+| Save Selection | Authorizes persistent storage of eligible finalized results. |
+
+One authorization will not automatically substitute for another.
+
+The application will record only the information necessary to document applicable consent obligations.
+
+Consent-record requirements and retention procedures will be determined through privacy and regulatory review.
+
+If image-processing locations or data-handling practices change, the associated notices and consent procedures will be reviewed and updated before the changes are implemented.
+
+### Related SRS Requirements
+
+FR-51, FR-49, NFR-19, NFR-21, NFR-22, NFR-24.
+
+## 8.7 Threat Modeling
+
+The team will evaluate potential security and privacy threats associated with the mobile application, backend, database, authentication provider, and external services.
+
+The following table identifies preliminary threats and proposed mitigation measures.
+
+| Threat | Potential Impact | Proposed Mitigation |
+|---|---|---|
+| Unauthorized account access | Exposure of personal styling information. | Established authentication and secure session handling. |
+| Cross-user data access | Exposure, modification, or deletion of another user's records. | Backend ownership and authorization checks. |
+| Unauthorized persistent storage | Retention of information without user approval. | Explicit Save selection and backend storage validation. |
+| Unintended image transmission | Exposure of sensitive photographs or raw facial information. | Restricted request schemas, dependency review, and network verification. |
+| Malformed image input | Application instability or unexpected processing behavior. | Image format, size, and input validation. |
+| Resource exhaustion | Device instability or backend service interruption. | Processing timeouts, request limits, and resource management. |
+| Credential exposure | Unauthorized access to protected services or accounts. | Secure storage and controlled secret management. |
+| Sensitive application logs | Exposure of personal information. | Restricted logging and sensitive-data filtering. |
+| Incomplete temporary-data cleanup | Unnecessary retention of sensitive information. | Cleanup procedures, retention limits, and failure-path testing. |
+| Insecure communication | Unauthorized interception or modification of information. | HTTPS/TLS and appropriate certificate validation. |
+| Vulnerable dependencies | Security or privacy compromise. | Dependency review, updates, and vulnerability monitoring. |
+| Third-party service data collection | Unauthorized sharing or retention of personal information. | Service and SDK privacy review before integration. |
+| Unapproved model or architecture changes | Unexpected processing behavior or privacy violations. | Version control, evaluation, and formal change management. |
+
+Threats and mitigation strategies will be reviewed as the architecture and technology stack evolve.
 
 ---
 
