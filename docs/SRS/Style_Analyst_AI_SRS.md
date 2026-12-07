@@ -21,8 +21,7 @@ This Software Requirements Specification (SRS) defines the intended functional a
 4. [Nonfunctional Requirements](#4-nonfunctional-requirements)
 5. [Stretch Goals](#5-stretch-goals)
 6. [Acceptance and Verification Notes](#6-acceptance-and-verification-notes)
-7. [Open Questions and Design Decisions](#7-open-questions-and-design-decisions)
-8. [References](#8-references)
+7. [References](#7-references)
 ---
 
 ## 1. Introduction
@@ -74,7 +73,7 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 
 ### 1.5 Requirement Language
 
-The word **shall** indicates a required behavior. The word **should** indicates a recommended behavior that may be prioritized based on scope. Items in Section 5 are stretch goals and are not committed MVP requirements unless approved by the project team.
+The word **shall** indicates a required behavior. The word **should** indicates a recommended behavior that may be prioritized based on scope. Items in Section 5 are s and are not committed MVP requirements unless approved by the project team.
 
 ### 1.6 Style Language
 
@@ -508,7 +507,7 @@ If a clothing catalog is implemented, the system shall store relevant item attri
 If outfit generation from catalog items is implemented, the system shall combine compatible items into a complete outfit, such as a top, bottom, shoes, outerwear, and accessories.
 
 #### FR-41 — User Wardrobe
-As a stretch goal, the system may allow users to upload images of clothing they own and use recognized wardrobe items to generate outfit suggestions.
+As a , the system may allow users to upload images of clothing they own and use recognized wardrobe items to generate outfit suggestions.
 
 ### 3.11 Feedback, History, and Saved Styles
 
@@ -516,7 +515,7 @@ As a stretch goal, the system may allow users to upload images of clothing they 
 The system should allow users to provide feedback on recommendations, such as like, dislike, save, not my style, too expensive, too formal, or too casual.
 
 #### FR-43 — Preference Adaptation
-As a stretch goal, the system may use user feedback to adjust future recommendations.
+As a , the system may use user feedback to adjust future recommendations.
 
 #### FR-44 — Recommendation History
 The system should allow users to view previous recommendations, subject to user settings and data-retention rules.
@@ -1127,18 +1126,32 @@ Changes to model processing locations or data-handling practices shall follow th
 
 ## 5. Stretch Goals
 
-The following items are potential enhancements and are not required for the initial release unless the team approves them:
+## 5. Stretch Goals
 
-- **SG-01:** Hairstyle previews or image-based hairstyle visualization.
-- **SG-02:** Virtual makeup previews or makeup visualization.
-- **SG-03:** Eyewear/frame recommendations.
-- **SG-04:** Clothing image recognition and digital wardrobe.
-- **SG-05:** Outfit generation using clothing the user already owns.
-- **SG-06:** Adaptive recommendations based on likes, dislikes, and saved looks.
-- **SG-07:** Shopping catalog or product-link integration.
-- **SG-08:** Advanced makeup placement visualization.
-- **SG-09:** Outfit or style image generation.
-- **SG-10:** Expanded recommendations for accessories, nails, and other styling details.
+Stretch goals represent optional functionality that is not required for the initial MVP.
+
+These capabilities may be implemented following completion and verification of higher-priority requirements, subject to available development time, computing resources, project funding, and team approval.
+
+Stretch goals shall not take priority over committed functional requirements or applicable security, privacy, accessibility, and reliability requirements.
+
+| Identifier | Description | Related Requirements |
+|---|---|---|
+| SG-01 | Hairstyle previews or image-based hairstyle visualization. | FR-08 |
+| SG-02 | Virtual makeup previews or makeup visualization. | FR-16 through FR-25 |
+| SG-03 | Advanced virtual eyewear previews or image-based frame visualization. | FR-11 |
+| SG-04 | Clothing image recognition and digital wardrobe functionality. | FR-41 |
+| SG-05 | Outfit generation using clothing the user already owns. | FR-40, FR-41 |
+| SG-06 | Adaptive recommendations based on likes, dislikes, and saved looks. | FR-42, FR-43 |
+| SG-07 | Shopping catalog or product-link integration. | FR-39 |
+| SG-08 | Advanced makeup placement visualization. | FR-23 |
+| SG-09 | Outfit or style image generation. | FR-40 |
+| SG-10 | Expanded recommendations for accessories, nails, and other styling details. | TBD |
+
+Functional requirements assigned to Tier 4 are also considered stretch goals.
+
+Related requirement identifiers are provided for traceability and do not automatically change the development priority of the associated functional requirement.
+
+A stretch goal shall only become a committed requirement after review and approval through the requirements change-management procedures established in Section 6.7.
 
 ---
 
@@ -1430,319 +1443,7 @@ Features assigned to later development tiers or stretch goals shall not prevent 
 Capstone MVP acceptance shall be distinguished from approval for public distribution. Public release shall additionally require satisfaction of applicable legal, regulatory, security, privacy, and mobile platform requirements.
 ---
 
-## 7. Open Questions and Design Decisions
-
-This section documents established project decisions, proposed implementation approaches, and unresolved questions that may affect software requirements, system design, implementation, or verification.
-
-Unresolved decisions shall be reviewed throughout development and resolved before the associated functionality is approved for implementation or release.
-
-Proposed technologies and implementation approaches shall not be treated as finalized requirements unless formally approved by the project team.
-
-### 7.1 Current Project Decisions
-
-| Design Area | Current Decision | Status |
-|---|---|---|
-| Application Type | Mobile application | Selected |
-| System Architecture | Client-server architecture with a modular monolithic backend | Selected; subject to architectural review |
-| User Access | Anonymous access and optional account creation | Selected |
-| Image Processing | On-device image analysis | Selected for initial development; subject to feasibility evaluation |
-| Raw Image Transmission | Original photographs and raw landmark coordinates remain on the user's device | Current privacy constraint |
-| Temporary Image Data | Temporary photographs and unnecessary intermediate analysis data are discarded when no longer required | Current requirement |
-| Result Storage | Optional persistent storage of approved finalized results for authenticated users | Current requirement |
-| Anonymous Data Storage | Anonymous analysis results are not persistently saved | Current requirement |
-| Facial Recognition | Facial information shall not be used for identification or biometric authentication | Prohibited functionality |
-| Recommendation Approach | Personalized recommendations based on available analysis results and user preferences | Selected |
-| Development Priorities | Four functional requirement development tiers | Selected |
-| Requirements Engineering | ISO/IEC/IEEE 29148:2018 | Reference standard |
-| Accessibility | Inclusive and accessible mobile application design | Current requirement |
-| Version Control | GitHub | Established |
-
-### 7.2 Proposed Technologies
-
-The following technologies have been identified for consideration or prototype development.
-
-Technology selections may change based on feasibility, compatibility, performance, security, privacy, licensing, and available project resources.
-
-| Technology Area | Proposed Technology | Status |
-|---|---|---|
-| Mobile Frontend | TBD | Under evaluation |
-| Backend Programming Language | Python | Proposed |
-| Backend Framework | FastAPI | Proposed |
-| Database | PostgreSQL | Proposed |
-| Authentication | Supabase Auth | Proposed |
-| Facial Landmark Detection | MediaPipe Face Landmarker | Prototype candidate |
-| Body Analysis | MediaPipe Pose Landmarker and measurement-based calculations | Proposed |
-| Image Preprocessing | Compatible mobile image-processing libraries | Under evaluation |
-| Personal Color Analysis | Computer vision and machine-learning classification | Under evaluation |
-| Recommendation Generation | Machine-learning models and reviewed styling rules | Under evaluation |
-| Weather Integration | Open-Meteo | Proposed |
-| Background Job Management | TBD based on the selected processing architecture | Under evaluation |
-| Deployment and Hosting | TBD | Under evaluation |
-
-Detailed technology evaluations, implementation decisions, and architectural justifications shall be documented in the SDD.
-
-Technologies previously considered for backend image processing shall be reevaluated for compatibility with the current on-device processing requirements.
-
-### 7.3 Image Processing Architecture
-
-**Current Design Direction:** On-device image analysis.
-
-**Decision Status:** Selected for initial development; subject to feasibility evaluation and formal change management.
-
-The project team currently intends to perform image analysis directly on the user's mobile device to minimize the collection, transmission, and retention of sensitive personal and potentially biometric information.
-
-The anticipated benefits of this approach include:
-
-- Reduced transmission of sensitive photographs.
-- Reduced backend storage of temporary image data.
-- Reduced exposure of raw facial landmark coordinates.
-- Greater control over image-analysis data.
-- Reduced backend image-processing requirements.
-
-Potential limitations include:
-
-- Differences in mobile device processing capabilities.
-- Mobile operating system compatibility limitations.
-- Memory and storage constraints.
-- Model compatibility limitations.
-- Increased battery consumption.
-- Differences in processing performance across supported devices.
-- Potential restrictions on the size or complexity of supported models.
-
-The project team may evaluate alternative processing approaches if on-device analysis cannot satisfy the project's functional, performance, compatibility, or resource requirements.
-
-On-device processing shall remain the current requirements baseline until an alternative approach has been formally reviewed and approved.
-
-Any proposed transition to partial or complete backend image processing shall follow the requirements change-management procedures established in Section 6.7.1.
-
-The project shall not assume that on-device processing, temporary data disposal, or the absence of facial recognition automatically eliminates applicable biometric privacy or data protection obligations.
-
-### 7.4 Functional and Scope Questions
-
-1. Which additional features will be implemented following completion of the MVP?
-
-2. Should facial hair and grooming recommendations receive a separate functional requirement?
-
-3. Can anonymous users create an account after completing an analysis and choose to save their existing results?
-
-4. Will users be able to manually correct or override estimated seasonal color classifications, facial characteristics, or body-shape classifications?
-
-5. Will makeup recommendations provide general color families, specific commercial product recommendations, or both?
-
-6. Which finalized analysis attributes and recommendations will be eligible for persistent storage?
-
-7. Will finalized styling attributes and generated recommendations be saved together or managed as separate records?
-
-8. Which clothing preferences, measurements, and other profile fields are necessary for each supported analysis?
-
-9. Which profile information should be optional, required, or conditionally required for specific features?
-
-10. Will users be able to repeat individual analyses without repeating the entire style profile creation process?
-
-11. How will updated analysis results affect previously saved styling recommendations?
-
-12. Which recommendation categories should be displayed when users have provided only partial analysis information?
-
-### 7.5 Technical and Architectural Questions
-
-1. Which mobile development framework will be selected?
-
-2. Which mobile operating systems, operating system versions, and device configurations will be supported?
-
-3. Can the selected image-analysis models operate effectively within the processing, memory, storage, and battery limitations of supported mobile devices?
-
-4. Which image preprocessing and feature extraction operations can be performed reliably on-device?
-
-5. Which image-processing libraries are compatible with the selected mobile development framework?
-
-6. What image-size limits, image-quality thresholds, and supported image resolutions will be established?
-
-7. Which analysis and recommendation operations will require backend communication?
-
-8. Which derived styling attributes will be transmitted to the backend?
-
-9. Will recommendation generation occur locally, through the project backend, or through a combination of both approaches?
-
-10. Which backend components are necessary when image analysis occurs on the user's device?
-
-11. Is background job management necessary for recommendation generation or other backend operations?
-
-12. What computing, hosting, and deployment resources will be available?
-
-13. How will the application handle temporary loss of network connectivity?
-
-14. Which application features will remain available without an active network connection?
-
-15. Under what technical conditions would an alternative image-processing architecture need to be considered?
-
-### 7.6 Artificial Intelligence and Analysis Questions
-
-1. Will MediaPipe Face Landmarker be the final facial landmark detection solution, or will additional compatible on-device solutions be evaluated?
-
-2. Which facial landmarks and proportions will be used to calculate styling-related facial characteristics?
-
-3. Which color spaces, image regions, color features, and classification methods will be used for personal color analysis?
-
-4. How will lighting conditions, camera settings, makeup, hair dye, and other environmental factors affect personal color classification?
-
-5. How will the system distinguish between the supported seasonal color palettes and their associated subtypes?
-
-6. Which body landmarks, measurements, ratios, and classification thresholds will be used for body-shape analysis?
-
-7. How will the application handle differences between image-based body analysis and user-provided measurements?
-
-8. Which authorized datasets will be used for model training and evaluation?
-
-9. How will reference classifications and styling recommendation labels be established?
-
-10. Which machine-learning models, computer vision methods, or rule-based methods will be used for each recommendation category?
-
-11. Will different recommendation categories require different models or analysis methods?
-
-12. How will the system communicate uncertain, conflicting, borderline, or incomplete analysis results?
-
-13. Which evaluation metrics and acceptance thresholds will be established for model accuracy, consistency, and recommendation quality?
-
-14. How will the team evaluate analysis and recommendation quality across varied skin tones, appearances, body sizes, proportions, and gender presentations?
-
-15. How will the application handle characteristics or preferences that are not adequately represented in the available training or reference data?
-
-16. How will model versions, training information, evaluation results, and known limitations be documented and maintained?
-
-### 7.7 Security, Privacy, and Regulatory Questions
-
-1. What maximum retention periods will apply to temporary image-analysis data, temporary session information, and unsaved results?
-
-2. How will temporary data be discarded following successful, failed, cancelled, abandoned, or expired analyses?
-
-3. How will anonymous sessions be identified, protected, and expired?
-
-4. How will analysis consent be documented, managed, and withdrawn?
-
-5. Which derived styling attributes may qualify as sensitive personal information or biometric information under applicable laws?
-
-6. Which biometric privacy and data protection requirements apply to the intended processing workflow and release locations?
-
-7. What is the intended minimum age of application users?
-
-8. Will the application be directed toward children under 13 or otherwise fall within the scope of applicable children's privacy requirements?
-
-9. Which third-party libraries and SDKs will be included, and what information do they collect, process, or transmit?
-
-10. How will the team verify that selected image-analysis libraries do not transmit original photographs, raw landmarks, or prohibited intermediate information?
-
-11. How will persistent account information, saved styling attributes, and recommendations be protected?
-
-12. How will authentication credentials, access tokens, API keys, and other sensitive configuration information be managed?
-
-13. How will account deletion and associated data deletion be implemented?
-
-14. What retention exceptions and backup-retention procedures will apply to persistent user information?
-
-15. How will the team verify that sensitive personal information is excluded from application logs, analytics, and unnecessary cached files?
-
-16. What measures will be used to prevent unauthorized access to another user's information or temporary session data?
-
-17. What additional safeguards would be necessary if image analysis is moved partially or entirely off-device?
-
-18. What privacy, security, and legal review activities must be completed before public distribution?
-
-### 7.8 Accessibility, Inclusion, and Usability Questions
-
-1. Which applicable accessibility criteria will be used during application verification?
-
-2. Which screen readers and device-level assistive technologies will be supported and tested?
-
-3. How will visually presented color palettes and styling results be communicated to users with visual impairments?
-
-4. Which alternative input methods will be available to users who cannot use a mobile camera or perform precise gestures?
-
-5. How will the application accommodate users who require larger text, increased contrast, or alternative navigation methods?
-
-6. How will the application provide understandable styling guidance to users unfamiliar with specialized terminology?
-
-7. How will clothing recommendations account for varied body sizes, body proportions, clothing availability, and comfort preferences?
-
-8. How will the application avoid unnecessary assumptions about gender identity, gender presentation, and preferred clothing styles?
-
-9. How will the team evaluate navigation, usability, inclusive language, and recommendation accessibility?
-
-10. What usability evaluation methods and representative test cases will be used before approving the MVP?
-
-### 7.9 Performance and Verification Questions
-
-1. What response-time targets are achievable for on-device image analysis?
-
-2. What response-time targets are achievable for backend recommendation generation?
-
-3. Should separate performance targets be established for different analysis and recommendation categories?
-
-4. What processing, memory, battery, and network resource limits are acceptable on supported mobile devices?
-
-5. What concurrent-user workload should the backend support?
-
-6. Which test devices and operating system versions will be used?
-
-7. What measurable acceptance thresholds will be required for each committed analysis feature?
-
-8. How will the team establish representative image-quality and performance test conditions?
-
-9. What testing frameworks and automated verification tools will be used?
-
-10. How will requirements traceability, verification evidence, and test results be maintained?
-
-11. How will the team evaluate the application following changes to models, analysis methods, or system architecture?
-
-12. What defect severity criteria and verification results must be satisfied before the MVP is considered complete?
-
-### 7.10 External Services and Deployment Questions
-
-1. Which external services are necessary for the MVP, and which are associated with later development tiers?
-
-2. What usage limits, licensing restrictions, costs, and availability limitations apply to proposed external services?
-
-3. What information will be shared with each external service?
-
-4. How will external service failures affect the application?
-
-5. Which backend and database hosting environments will be selected?
-
-6. What deployment environments will be used for development, testing, and potential public release?
-
-7. How will the application and its backend components be monitored and maintained?
-
-8. How will dependency updates, security patches, model updates, and application revisions be managed?
-
-9. What infrastructure and procedures will be used for backup, recovery, and service interruption?
-
-10. Will the completed capstone application remain a prototype, or will the team pursue public distribution?
-
-### 7.11 Resolution of Open Questions
-
-The project team shall periodically review unresolved questions and document associated decisions.
-
-Each resolved question should identify:
-
-- The original question or issue.
-- The decision reached.
-- The date of the decision.
-- The rationale for the decision.
-- Considered alternatives, where applicable.
-- Any affected functional and nonfunctional requirements.
-- Any affected design or implementation components.
-- Applicable verification changes.
-- Security, privacy, accessibility, and resource implications, where applicable.
-- The approval status of the decision.
-
-Questions affecting the committed MVP scope, system architecture, security, privacy, or core functionality shall be prioritized.
-
-Decisions that modify committed requirements shall follow the requirements change-management procedures established in Section 6.7.
-
-Resolved decisions shall be incorporated into the appropriate SRS and SDD sections to maintain consistent project documentation.
-
-The project team shall update this section as decisions are finalized throughout development.
----
-## 8. References
+## 7. References
 
 ### Facial Analysis and Image Processing
 
