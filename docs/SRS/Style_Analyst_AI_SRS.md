@@ -2,11 +2,16 @@
 ## Personalized Style AI
 
 **Document Version:** 1.4
+
 **Status:** Draft for Capstone Review
+
 **Prepared By:** Jalyn Thompson, Will Miller, Cole Milam
+
 **Course:** Senior Software Engineering Capstone (SWEG)
+
 **Last Updated:** 2026-12-06
-**Reference Standard:** ISO/IEC/IEEE 29148:2018
+
+**Reference Standard:** ISO/IEC/IEEE 29148:2018\
 
 ---
 
