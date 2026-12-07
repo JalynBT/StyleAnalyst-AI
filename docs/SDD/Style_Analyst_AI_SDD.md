@@ -414,8 +414,6 @@ Approved architectural changes will be reflected in the SRS, SDD, associated dia
 
 ## 3.1 Frontend
 
-## 3.1 Frontend
-
 **Selected Technology:** Flutter
 
 **Programming Language:** Dart
