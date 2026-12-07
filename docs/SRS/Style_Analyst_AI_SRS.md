@@ -94,7 +94,26 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 
 ### 1.5 Requirement Language
 
-The word **shall** indicates a required behavior. The word **should** indicates a recommended behavior that may be prioritized based on scope. Items in Section 5 are s and are not committed MVP requirements unless approved by the project team.
+The following terminology shall be used throughout this Software Requirements Specification:
+
+- **Shall:** Indicates a mandatory requirement for its assigned release or approved development scope.
+- **Should:** Indicates a recommended behavior that is desirable but not mandatory.
+- **May:** Indicates an optional capability or permitted behavior.
+- **TBD:** Indicates an unresolved requirement, value, or decision that must be resolved before the affected functionality can be approved or verified.
+
+Each functional requirement (FR), nonfunctional requirement (NFR), and stretch goal (SG) shall have a unique identifier.
+
+Requirements shall be necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct, and conforming to the established requirement format.
+
+Requirements shall describe expected system behavior and constraints. Detailed implementation decisions shall be documented in the Software Design Document (SDD), unless an implementation constraint is explicitly required.
+
+Each committed requirement shall be associated with a development priority and an appropriate verification method.
+
+Existing requirement identifiers shall be preserved wherever practical to maintain traceability between the SRS, SDD, implementation, and verification documentation.
+
+Requirements assigned to later development tiers are not mandatory MVP requirements unless formally approved for inclusion.
+
+Stretch goals identified in Section 5 and Tier 4 are optional unless formally approved for inclusion in a committed release.
 
 ### 1.6 Style Language
 
@@ -133,6 +152,27 @@ Clothing Terminology
 - Layering: How people wear multiple pieces of clothing especially for colder weather to maintain body heat.
 - Fit: How tightly or loosely a piece of clothing is on your body. Slim fit clothes are more tight than loose fit clothes.
 
+### 1.7 Standards Alignment
+
+This Software Requirements Specification is developed with reference to ISO/IEC/IEEE 29148:2018, Systems and software engineering — Life cycle processes — Requirements engineering.
+
+The project team will use the standard to guide the organization, documentation, review, verification, validation, and management of software requirements.
+
+The requirements engineering process will emphasize:
+
+- Clear and consistent requirement identification.
+- Defined functional and nonfunctional requirements.
+- Understandable and verifiable requirements.
+- Requirements prioritization and release allocation.
+- Traceability between requirements, system design, and verification.
+- Documentation of assumptions, dependencies, limitations, and constraints.
+- Identification of external interface and logical data requirements.
+- Controlled requirements changes.
+- Review and validation of requirements against stakeholder needs and project objectives.
+
+The project will also consider applicable security, accessibility, privacy, regulatory, and mobile platform requirements identified throughout this document and its references in Section 7.
+
+This SRS is intended to align with relevant requirements engineering guidance. Formal conformance with ISO/IEC/IEEE 29148:2018 has not yet been established.
 ---
 
 ## 2. Overall Description
@@ -160,7 +200,11 @@ The system shall support both anonymous and authenticated access:
 - Authenticated users may choose whether to save their finalized styling attributes and analysis results.
 - Authentication alone shall not authorize persistent storage of analysis results.
 
-The backend will support applicable authentication, profile management, recommendation generation, authorized data storage, and external service integrations.
+The backend will support applicable authentication, profile management, authorized data storage, and external service integrations.
+
+Recommendation generation may occur locally, through the project backend, or through a combination of both approaches, subject to feasibility evaluation and applicable data-handling requirements.
+
+Image analysis shall remain on-device under the current requirements baseline unless an alternative processing approach is formally approved through the requirements change-management procedures established in Section 6.7.
 
 The on-device processing approach represents the team's current design direction. Alternative processing architectures may be evaluated based on technical feasibility, performance, device compatibility, and available computing resources.
 
@@ -181,7 +225,24 @@ At a high level, the system is expected to:
 
 ### 2.3 User Characteristics
 
-Users may have different levels of familiarity with color analysis, clothing terminology, cosmetics, and styling. The interface should use understandable language and explain specialized terms when practical.
+The application is intended for users seeking personalized guidance related to clothing, personal color palettes, hairstyles, makeup, grooming, and other styling preferences.
+
+Users may have different:
+
+- Levels of technical experience.
+- Levels of familiarity with styling terminology.
+- Gender identities and gender presentations.
+- Body shapes, sizes, and physical proportions.
+- Skin tones, hair characteristics, and facial characteristics.
+- Clothing preferences, budgets, and comfort requirements.
+- Visual, motor, cognitive, and other accessibility needs.
+- Privacy preferences regarding account creation and information storage.
+
+The system shall support users without requiring them to conform to a particular appearance, gender identity, body type, or personal style.
+
+The application shall provide understandable terminology, clear instructions, accessible navigation, and appropriate explanations of analysis results.
+
+Styling recommendations shall be presented as optional guidance rather than objective judgments about appearance or personal worth.
 
 ### 2.4 Assumptions and Constraints
 
@@ -232,11 +293,197 @@ Any proposed architectural change shall be evaluated for its technical, security
 
 ### 2.5 Minimum Viable Product
 
-The Minimum Viable Product or MVP, is the most simple and raw version of a product to the point that said product is capable of performing only essential functions. It is a very barebone, yet acceptable version of a product with only features that are absolutely necessary. For instance the MVP of a cell phone would likely be a device capable of performing phone calls, and nothing else, because when a cell phone loses the ability to perform phone calls, can it still be accepted as a cell phone? The MVP for the Personalized Style AI would need the following capabilities:
-- User Input: Users need to be able to upload images, enter measurements, and provide information to the AI
-- Color Analysis: One of, if not, the main features of the app. The AI needs to be able to successfully process and perform personal color analysis on the images of users.
-- Body Analysis/Style Recommendations: The AI needs to be capable of analyzing a user’s body either through an image or through entered measurements and then be able to provide clothing, hair, and makeup style recommendations based on the analysis.
+The Minimum Viable Product (MVP) for Personalized Style AI represents the initial functional version of the application that provides the essential capabilities necessary to deliver personalized styling guidance.
 
+The MVP shall prioritize:
+
+- Anonymous access and optional account creation.
+- User profile information and style preferences.
+- Image capture, selection, validation, and preprocessing.
+- On-device image analysis under the current processing requirements.
+- Personal color analysis.
+- Seasonal color palette classification.
+- Color palette and jewelry metal suggestions.
+- Color-based styling recommendations.
+- Body-shape analysis using photographs or supported measurements.
+- Clothing recommendations based on available analysis results and preferences.
+- A unified style profile.
+- Optional storage of finalized results for authenticated users.
+- Account and data-management functionality.
+- Analysis consent, status information, retry, and cancellation.
+- Accessible navigation and error recovery.
+- Applicable security, privacy, accessibility, and reliability requirements.
+
+#### Requirement Prioritization
+
+Functional requirements are organized into four development tiers based on their importance, dependencies, implementation complexity, and available project resources.
+
+| Tier | Name | Description |
+|---|---|---|
+| Tier 1 | Core Functionality | Essential capabilities required for the MVP. |
+| Tier 2 | Enhanced Personalization | Additional analysis and styling recommendations that build on the core functionality. |
+| Tier 3 | Advanced Styling and Contextual Features | Expanded styling categories, contextual recommendations, and additional saved recommendation tools. |
+| Tier 4 | Stretch Goals | Optional capabilities dependent on available development time and resources. |
+
+#### Functional Requirement Allocation
+
+| Tier | Requirement Identifiers | Total |
+|---|---|---:|
+| Tier 1 | FR-01, FR-02, FR-03, FR-04, FR-05, FR-12, FR-13, FR-14, FR-15, FR-26, FR-27, FR-29, FR-46, FR-47, FR-48, FR-49, FR-50, FR-51, FR-52, FR-53 | 20 |
+| Tier 2 | FR-06, FR-07, FR-08, FR-09, FR-10, FR-28, FR-30, FR-38 | 8 |
+| Tier 3 | FR-11, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-24, FR-25, FR-31, FR-32, FR-33, FR-34, FR-35, FR-44, FR-45 | 17 |
+| Tier 4 | FR-23, FR-36, FR-37, FR-39, FR-40, FR-41, FR-42, FR-43 | 8 |
+
+Applicable nonfunctional requirements shall be implemented and verified alongside the functional requirements they govern.
+
+Security, privacy, accessibility, and regulatory requirements shall not be deferred solely because they do not directly provide styling functionality.
+
+Dependencies necessary to implement Tier 1 requirements shall be included in the MVP to the extent required, even when the complete dependent feature is assigned to a later development tier.
+
+Basic recommendation transparency shall be provided in accordance with applicable nonfunctional requirements, even when advanced recommendation explanations are assigned to a later tier.
+
+Changes to requirement priorities shall follow the requirements change-management procedures established in Section 6.7.
+
+### 2.6 External Interface Requirements
+
+#### 2.6.1 User Interfaces
+
+The system shall provide a mobile user interface that allows users to access supported application features, enter information, submit analysis inputs, and view results.
+
+The MVP interface shall support:
+
+- Welcome and access selection.
+- Profile and preferences.
+- Image input and review.
+- Analysis progress and status information.
+- Personal style and analysis results.
+- Styling recommendations.
+- Profile, settings, and privacy controls.
+- Home navigation.
+- Analysis retry and error recovery.
+
+The interface shall provide clear navigation, understandable instructions, accessible controls, and meaningful feedback.
+
+Detailed screen layouts, navigation workflows, and wireframes shall be documented in the SDD.
+
+#### 2.6.2 Hardware Interfaces
+
+The application shall support applicable hardware capabilities of compatible mobile devices, including:
+
+- Touchscreen input.
+- Camera access for supported image capture.
+- Local processing resources for on-device analysis.
+- Network communication capabilities.
+- Device-supported accessibility technologies.
+
+The application shall support access to user-selected photographs through appropriate operating system interfaces.
+
+The system shall request applicable operating system permissions before accessing restricted hardware or device resources.
+
+Alternative input methods shall be provided where supported.
+
+#### 2.6.3 Software Interfaces
+
+The system shall support communication between the mobile application, local image-analysis components, backend application services, authentication services, data-storage components, and applicable external services.
+
+Software interfaces shall support:
+
+- Authentication and session management.
+- Profile information retrieval and updates.
+- Local image-analysis requests and results.
+- Secure transmission of approved derived styling attributes.
+- Recommendation requests and responses.
+- Authorized storage and retrieval of saved information.
+- Applicable contextual information.
+- Error handling and data deletion requests.
+
+Original photographs, raw landmark coordinates, and prohibited intermediate image-analysis data shall not be transmitted through backend or external service interfaces under the current processing requirements.
+
+Detailed software interfaces, API specifications, data formats, and authentication mechanisms shall be documented in the SDD.
+
+#### 2.6.4 Communication Interfaces
+
+The system shall use encrypted communication mechanisms when transmitting sensitive information.
+
+The system shall detect and appropriately handle communication failures, including unavailable network connections, request timeouts, and unavailable external services.
+
+The system shall communicate relevant transmission failures without exposing sensitive personal information or implementation details.
+
+Information transmitted between components shall be limited to the data necessary for the authorized operation.
+
+### 2.7 Logical Database and Data Requirements
+
+#### 2.7.1 Data Categories
+
+The system shall manage applicable information associated with the following logical data categories:
+
+| Data Category | Description |
+|---|---|
+| User Account | Information necessary to identify and authenticate registered users. |
+| User Profile | Authorized user-provided preferences, clothing sizes, budget, and other profile information. |
+| Style Profile | A collection of finalized styling attributes and relevant preferences. |
+| Analysis Results | Estimated personal color, body-shape, and other supported styling classifications. |
+| Recommendations | Styling suggestions generated using available analysis results and preferences. |
+| Temporary Image Data | Photographs, raw landmarks, and intermediate information used during local image analysis. |
+| Temporary Session Data | Information required to support active application sessions and unsaved results. |
+| Analysis Consent | Information necessary to document applicable user consent. |
+
+#### 2.7.2 Data Relationships and Ownership
+
+Persistent user profiles, saved analysis results, and saved recommendations shall be associated with the authorized account owner.
+
+Temporary analysis and recommendation information shall be associated with an authorized user or application session.
+
+The system shall prevent unauthorized access to another user's private information or analysis results.
+
+#### 2.7.3 Data Integrity
+
+The system shall validate information before storing or updating persistent records.
+
+The system shall maintain consistent relationships between user accounts, profiles, saved results, and recommendations.
+
+Updates to user preferences shall be reflected in subsequent recommendations where applicable.
+
+#### 2.7.4 Data Storage and Retention
+
+Anonymous analysis results and recommendations shall not be retained as persistent saved styling records.
+
+Authenticated users shall be able to choose whether approved finalized analysis results and recommendations are saved.
+
+Authentication alone shall not authorize persistent storage of analysis results.
+
+Original photographs, raw landmark coordinates, and unnecessary intermediate image-analysis data shall remain on the user's device under the current processing requirements.
+
+Temporary information shall be retained only for the duration necessary to complete authorized processing, deliver results, support permitted retries, and satisfy applicable documented obligations.
+
+Maximum retention periods and cleanup procedures shall be documented before the associated functionality is approved for release.
+
+#### 2.7.5 Data Deletion
+
+The system shall support authorized deletion of saved user information and associated account data.
+
+Deletion procedures shall address associated records, temporary information, backups, and applicable retention exceptions.
+
+Detailed database structures, data types, storage technologies, access controls, and deletion mechanisms shall be documented in the SDD.
+
+### 2.8 Operating Environment
+
+The application is intended to operate on supported mobile devices and communicate with applicable backend application services.
+
+The operating environment will include:
+
+- A supported mobile operating system.
+- Applicable camera and photo-selection capabilities.
+- Sufficient local processing and memory resources for supported on-device analyses.
+- Compatible mobile image-analysis models and libraries.
+- Network connectivity for backend-dependent functionality.
+- Authentication and data-storage services.
+- Applicable external service integrations.
+- Supported device-level accessibility features.
+
+Supported operating system versions, minimum device specifications, image-size limitations, local processing requirements, and backend resource requirements shall be established through prototype development and compatibility testing.
+
+The final operating environment and technology selections shall be documented in the SDD.
 ---
 
 ## 3. Functional Requirements
@@ -244,7 +491,12 @@ The Minimum Viable Product or MVP, is the most simple and raw version of a produ
 ### 3.1 Accounts and User Profiles
 
 #### FR-01 — Anonymous Access
-The system shall allow users to access the app without needing to create an account. 
+
+The system shall allow users to access supported core analysis and recommendation functionality without creating an account.
+
+Anonymous users shall be able to provide applicable profile information, complete supported analyses, and view their results during an active application session.
+
+Anonymous analysis results and recommendations shall not be persistently saved.
 
 #### FR-02 — User Profile
 The system shall allow users to provide and update optional profile information, including:
@@ -283,7 +535,7 @@ Under the current processing requirements, submitted photographs shall be analyz
 
 #### FR-04 — Image Quality Validation
 
-The system shall check uploaded images for supported file type, size, and basic quality requirements.
+The system shall check submitted images for supported file type, size, and applicable image-quality requirements directly on the user's device.
 
 For facial geometry analysis, the system shall provide guidance to help users position their face appropriately.
 
@@ -417,7 +669,14 @@ The system shall communicate that seasonal classification is a styling estimate 
 The system shall present recommended colors and may identify colors that are less likely to harmonize with the estimated palette. It shall provide guidance on silver, gold, or other metal tones when supported by the analysis method.
 
 #### FR-15 — Color-Based Recommendations
-The system shall use the user's estimated color palette when generating relevant clothing, outfit, hair-color, and makeup recommendations.
+
+The system shall use the user's estimated personal color palette when generating relevant styling recommendations.
+
+The MVP shall support color-based clothing and general styling recommendations.
+
+Color-based hair, makeup, outfit, and other recommendation categories shall be supported when their associated functional requirements are implemented.
+
+The system shall consider user preferences when generating color-based recommendations.
 
 ### 3.5 Makeup Recommendations
 
@@ -517,7 +776,14 @@ The system shall allow users to request styling recommendations using natural la
 When required information is missing or ambiguous, the system should ask a relevant follow-up question rather than making an unsupported assumption.
 
 #### FR-38 — Recommendation Explanations
-The system shall explain the main factors used to produce a recommendation, such as color palette, stated preferences, occasion, weather, or available measurements.
+
+The system shall provide explanations describing how relevant analysis results, personal preferences, and contextual information contributed to a styling recommendation.
+
+Explanations shall use understandable language and identify applicable limitations.
+
+Basic recommendation transparency required by NFR-16 shall be provided within the MVP.
+
+Additional detailed recommendation explanations may be introduced as part of enhanced personalization functionality.
 
 ### 3.10 Clothing Catalog and Outfits
 
@@ -539,10 +805,18 @@ The system should allow users to provide feedback on recommendations, such as li
 As a , the system may use user feedback to adjust future recommendations.
 
 #### FR-44 — Recommendation History
-The system should allow users to view previous recommendations, subject to user settings and data-retention rules.
+
+The system should allow authenticated users to view a history of previously saved recommendations, subject to user authorization and applicable data-retention requirements.
+
+Access to intentionally saved finalized analysis results under FR-49 shall not depend on implementation of advanced recommendation history functionality.
 
 #### FR-45 — Saved Styles
-The system should allow users to save and remove selected outfits, hairstyles, makeup looks, and color palettes.
+
+The system should allow authenticated users to individually save and remove selected outfits, hairstyles, makeup looks, color palettes, and other supported styling recommendations.
+
+Saved styles shall be associated with the authorized account owner.
+
+This functionality represents an additional personalization feature and is distinct from optional storage of finalized analysis results under FR-49.
 
 #### FR-46 — Profile Updates
 The system shall allow users to update their profile, measurements, and preferences. New recommendations shall use the latest available profile information.
@@ -647,21 +921,51 @@ The system shall clearly distinguish between information processed locally on th
 The system shall disclose applicable third-party data sharing, including sharing with external AI services.
 
 #### NFR-02 — Secure Credential Storage
-If account authentication is implemented, the system shall not store passwords in plaintext and shall use an established authentication and password-storage approach.
+
+The system shall use an established secure authentication approach for registered user accounts.
+
+The system shall not store passwords in plaintext.
+
+Authentication credentials, access tokens, and other authentication secrets shall be protected against unauthorized access, disclosure, and modification.
+
+Authentication information shall not be included in application logs or analytics records.
 
 #### NFR-03 — Access Control
 
-The system shall restrict private profile information, saved recommendations, stored images, and other persistent personal information to the authorized user or authorized application session and authorized system processes.
+The system shall restrict access to private profile information, saved styling attributes, analysis results, recommendations, temporary session information, and other personal data to authorized users and application processes.
 
-If information is stored in a cloud database, the system shall implement appropriate access controls to prevent unauthorized users from accessing another user's information.
+The system shall verify authorization before allowing access to protected information.
+
+The system shall prevent users from accessing, modifying, or deleting another user's private information without authorization.
+
+Persistent personal information shall be protected against unauthorized access and disclosure.
+
+Sensitive persistent personal information shall be protected using approved storage security controls, including encryption at rest where applicable.
+
+Access permissions shall follow the principle of least privilege.
+
+Temporary application sessions shall be protected against unauthorized access.
 
 #### NFR-04 — Data Deletion
 
-The system shall provide a way for users to request deletion of persistent personal data, including stored images, profile information, measurements, analysis results, derived styling attributes, and saved recommendations.
+The system shall provide authorized users with a mechanism to request deletion of persistent personal information.
 
-The system shall document its data-retention and deletion practices, including any legally permitted retention exceptions and backup-retention periods.
+Information eligible for deletion shall include, where applicable:
 
-If account creation is implemented in a future version, the system shall provide account deletion in accordance with applicable platform requirements.
+- User account information.
+- User profile information.
+- Saved measurements and preferences.
+- Finalized styling attributes.
+- Saved analysis results.
+- Saved recommendations.
+
+The system shall support account deletion in accordance with applicable mobile platform and regulatory requirements.
+
+The system shall document its data-retention and deletion practices, including applicable retention periods, legally permitted retention exceptions, and backup-retention periods.
+
+The system shall communicate the status or outcome of authorized deletion requests.
+
+Temporary image-analysis data shall be discarded according to NFR-20 and NFR-30.
 
 ### 4.2 Accuracy and Limitations
 
@@ -677,8 +981,24 @@ The team shall define evaluation cases to assess whether recommendations use the
 ### 4.3 Performance and Reliability
 
 #### NFR-08 — Response Time
-The team shall define and measure a response-time target for typical recommendation requests. A proposed initial target is 10 seconds under normal test conditions, excluding clearly identified external-service delays; the final target shall be confirmed after implementation testing.
 
+The project team shall establish and evaluate response-time targets for supported on-device analyses and recommendation requests.
+
+Performance measurements shall identify:
+
+- Supported device configurations.
+- Input image sizes and resolutions.
+- Analysis or recommendation type.
+- Network conditions, where applicable.
+- Concurrent backend workload, where applicable.
+- Measurement start and completion points.
+- Applicable external service delays.
+
+An initial proposed response-time target of 10 seconds shall be evaluated for typical recommendation requests under documented test conditions.
+
+Separate response-time targets may be established for different analysis and recommendation operations.
+
+Final performance targets and acceptance thresholds shall be established through prototype testing before the associated functionality is considered fully verified.
 #### NFR-09 — External Service Failure Handling
 The system shall handle unavailable or failed external services gracefully and provide a useful message or fallback where practical.
 
@@ -688,7 +1008,12 @@ The system design should support multiple users without requiring a complete arc
 ### 4.4 Accessibility and Usability
 
 #### NFR-11 — Responsive Interface
-The interface shall support common desktop and mobile-sized viewports.
+
+The system shall provide a usable interface across supported mobile screen sizes, resolutions, and orientations.
+
+Interface content and interactive controls shall remain accessible without unintended overlap, clipping, or loss of essential functionality.
+
+The interface shall accommodate supported operating system display and text-size settings.
 
 #### NFR-12 — Readability and Color Accessibility
 
@@ -839,6 +1164,7 @@ The system shall comply with applicable platform privacy, data collection, permi
 - The application shall clearly disclose applicable personal-data sharing with third-party services, including third-party AI providers, and obtain explicit permission before sharing where required by Apple's policies.
 - The privacy policy shall explain data use, sharing, retention, deletion, and how users may withdraw consent.
 - Facial information processed entirely on-device shall be distinguished from derived information transmitted off-device when determining privacy disclosures.
+- If the application supports account creation, it shall allow users to initiate account deletion from within the application in accordance with applicable Apple App Store requirements.
 
 Apple defines data collection for App Privacy Details in terms of data transmitted off-device that the developer or third-party partners can access beyond what is necessary to service the request in real time. The team shall evaluate actual data practices using Apple's current definitions rather than assuming that every data transmission is automatically classified the same way.
 
@@ -852,6 +1178,7 @@ Apple defines data collection for App Privacy Details in terms of data transmitt
 - The disclosure shall explain what information is accessed, how it is used, and whether it is shared.
 - The application shall obtain affirmative user consent where required by Google's User Data policy.
 - If the application supports account creation in a future version, it shall provide an in-app account-deletion process and an external web resource through which users can request account and associated data deletion.
+- The application shall provide an in-app account-deletion process and an external web resource through which users can request account and associated data deletion, in accordance with applicable Google Play requirements.
 
 The team shall verify that store disclosures, permission descriptions, privacy policies, and actual application behavior remain consistent.
 
@@ -950,6 +1277,15 @@ The system shall:
 - Provide alternatives to camera capture, such as selecting an existing photograph from the user's device.
 - Support applicable device-level accessibility features, including voice control and switch-based navigation.
 - Avoid unnecessary time limits for completing forms, uploading photographs, or viewing recommendations.
+
+The initial interactive touch-target design targets are:
+
+- A minimum touch-target size of 44 by 44 points for iOS interfaces.
+- A minimum touch-target size of 48 by 48 density-independent pixels for Android interfaces.
+
+Touch-target dimensions and spacing shall be evaluated according to applicable mobile platform accessibility guidance.
+
+Alternative accessible interactions shall be provided when a required gesture or precise movement cannot be performed.
 
 #### NFR-28 — Body-Size Representation and Clothing Availability
 
@@ -1147,8 +1483,6 @@ Changes to model processing locations or data-handling practices shall follow th
 
 ## 5. Stretch Goals
 
-## 5. Stretch Goals
-
 Stretch goals represent optional functionality that is not required for the initial MVP.
 
 These capabilities may be implemented following completion and verification of higher-priority requirements, subject to available development time, computing resources, project funding, and team approval.
@@ -1166,11 +1500,13 @@ Stretch goals shall not take priority over committed functional requirements or 
 | SG-07 | Shopping catalog or product-link integration. | FR-39 |
 | SG-08 | Advanced makeup placement visualization. | FR-23 |
 | SG-09 | Outfit or style image generation. | FR-40 |
-| SG-10 | Expanded recommendations for accessories, nails, and other styling details. | TBD |
+| SG-10 | Expanded recommendations for accessories, nails, and other styling details. | Future requirements |
 
 Functional requirements assigned to Tier 4 are also considered stretch goals.
 
 Related requirement identifiers are provided for traceability and do not automatically change the development priority of the associated functional requirement.
+
+Any stretch goal involving photographs or other image-based inputs shall follow applicable privacy, security, consent, and image-processing requirements.
 
 A stretch goal shall only become a committed requirement after review and approval through the requirements change-management procedures established in Section 6.7.
 
@@ -1238,10 +1574,10 @@ The following verification criteria establish an initial foundation for evaluati
 
 | Requirement | Verification Method | Acceptance Criteria |
 |---|---|---|
-| FR-01 | Test | Users can access supported core analysis functionality without creating an account. |
+| FR-01 | Test | Anonymous users can complete supported core analyses and view their recommendations during an active session without creating an account or persistently saving results. |
 | FR-02 | Test | Users can provide and update supported profile information without being required to enter unrelated optional information. |
 | FR-03 | Test | Users can capture or select supported photographs for on-device analysis. Unsupported image formats produce an appropriate error message. |
-| FR-04 | Test | Supported image-quality problems are identified, and users receive appropriate corrective instructions. |
+| FR-04 | Inspection/Test | Image-quality validation occurs locally and provides appropriate corrective feedback for supported image-quality problems. |
 | FR-05 | Inspection/Test | Image preprocessing occurs directly on the user's device without transmitting original photographs to the backend. |
 | FR-06 | Inspection/Test | Required visual features and landmarks are extracted locally without transmitting raw landmark coordinates. |
 | FR-07 | Analysis/Test | Supported facial characteristics are estimated locally, converted into generalized styling attributes, and presented with appropriate uncertainty information. |
@@ -1252,7 +1588,7 @@ The following verification criteria establish an initial foundation for evaluati
 | FR-12 | Analysis/Test | Personal color analysis occurs on the user's device and produces estimated color characteristics evaluated against reviewed reference cases. |
 | FR-13 | Analysis/Test | Supported seasonal classifications are generated and presented as styling estimates. |
 | FR-14 | Test | Recommended colors and supported jewelry metal suggestions are displayed. |
-| FR-15 | Test | Relevant personal color analysis results influence styling recommendations. |
+| FR-15 | Test | Personal color analysis results influence supported styling recommendations according to the applicable development tier. |
 | FR-16 | Test | Users can receive or decline personalized makeup recommendations. |
 | FR-17 | Test/Analysis | Supported foundation and concealer guidance communicates the limitations of determining exact cosmetic shades from photographs. |
 | FR-18 | Test | Blush and bronzer recommendations consider the user's estimated color palette and preferences. |
@@ -1275,14 +1611,14 @@ The following verification criteria establish an initial foundation for evaluati
 | FR-35 | Test | Weather information influences supported outfit recommendations, and unavailable weather information is communicated appropriately. |
 | FR-36 | Test | Users can submit supported natural-language styling requests. |
 | FR-37 | Test | Relevant follow-up questions are provided when required information is missing or ambiguous. |
-| FR-38 | Test | Recommendations identify the main factors that influenced their generation. |
+| FR-38 | Test | Supported detailed recommendation explanations identify relevant analysis results, preferences, contextual information, and limitations. |
 | FR-39 | Inspection/Test | If implemented, the clothing catalog stores and retrieves the required clothing item attributes. |
 | FR-40 | Test | If implemented, outfit generation combines supported clothing items into coordinated outfit suggestions. |
 | FR-41 | Test | If implemented, users can manage supported wardrobe items and use them in outfit recommendations. |
 | FR-42 | Test | Users can provide supported feedback on recommendations. |
 | FR-43 | Analysis/Test | If implemented, preference adaptation appropriately incorporates previously provided user feedback. |
-| FR-44 | Test | Authorized users can retrieve previously saved recommendations according to applicable retention rules. |
-| FR-45 | Test | Authorized users can save and remove supported styling recommendations. |
+| FR-44 | Test | Authenticated users can retrieve previously saved recommendation history when this functionality is implemented. |
+| FR-45 | Test | Authenticated users can individually save and remove supported favorite styles when this functionality is implemented. |
 | FR-46 | Test | Updated user preferences and profile information are reflected in subsequent recommendations. |
 | FR-47 | Test | Users can create an optional account without account creation being required for anonymous access. |
 | FR-48 | Test | Registered users can sign in and sign out securely, and protected information requires authentication. |
@@ -1305,17 +1641,17 @@ The following verification criteria establish an initial foundation for evaluati
 | Requirement | Verification Method | Acceptance Criteria |
 |---|---|---|
 | NFR-01 | Inspection | Privacy disclosures accurately describe on-device processing, derived information transmission, optional storage, retention, and deletion practices. |
-| NFR-02 | Inspection/Test | Passwords are not stored in plaintext, and account credentials are handled using the approved authentication approach. |
-| NFR-03 | Test | Unauthorized users cannot access another user's private profile, saved analysis results, recommendations, or temporary session information. |
-| NFR-04 | Test | Authorized deletion requests remove applicable persistent information according to the documented retention policy. |
+| NFR-02 | Inspection/Test | Passwords are not stored in plaintext, authentication secrets are protected, and authentication information is excluded from logs and analytics. |
+| NFR-03 | Inspection/Test | Authorization tests verify that users cannot access, modify, or delete another user's protected information. Stored personal information is protected according to approved storage security requirements. |
+| NFR-04 | Test | Authorized deletion requests remove applicable persistent information according to documented retention and deletion requirements. |
 | NFR-05 | Test/Analysis | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
 | NFR-06 | Test | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
 | NFR-07 | Analysis | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
-| NFR-08 | Analysis | Response times are measured against approved performance targets under documented test conditions. |
+| NFR-08 | Analysis | Local analysis and recommendation processing times are measured against approved targets under documented device, input, network, and workload conditions. |
 | NFR-09 | Test | External service failures produce appropriate messages or supported fallback behavior without unnecessarily preventing unrelated functionality. |
 | NFR-10 | Analysis/Test | The system supports the approved concurrent-user workload and associated resource requirements. |
-| NFR-11 | Test | Supported mobile screen sizes and orientations provide usable interfaces. |
-| NFR-12 | Inspection/Test | Text contrast, non-text contrast, color labeling, text resizing, and visual accessibility satisfy the approved accessibility criteria. |
+| NFR-11 | Test | Supported mobile screen sizes, resolutions, orientations, and display settings provide usable interfaces without loss of essential functionality. |
+| NFR-12 | Inspection/Test | Applicable text contrast, non-text contrast, color-independent communication, descriptive color labels, and text-resizing requirements are verified. |
 | NFR-13 | Inspection | Interface text and recommendations use clear, respectful, understandable, and inclusive language. |
 | NFR-14 | Analysis/Inspection | Representative evaluation cases assess recommendation inclusion across varied appearances, body sizes, proportions, gender presentations, and personal preferences. |
 | NFR-15 | Inspection/Test | The application does not produce numerical attractiveness scores or rank personal worth based on appearance. |
@@ -1324,13 +1660,13 @@ The following verification criteria establish an initial foundation for evaluati
 | NFR-18 | Inspection/Test | Network traffic and application behavior are inspected to verify that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted off-device. |
 | NFR-19 | Test | Analysis notices are displayed before applicable image analysis, affirmative consent is required, and operating system camera permissions are handled separately. |
 | NFR-20 | Inspection/Test | Device storage, caches, logs, and application behavior are evaluated to verify that temporary image-analysis data is discarded following successful, failed, cancelled, and abandoned analyses. |
-| NFR-21 | Inspection | Applicable mobile platform privacy disclosures and permissions accurately represent the implemented processing and data-handling practices. |
+| NFR-21 | Inspection/Test | Applicable platform privacy disclosures, permissions, account-deletion mechanisms, and data-handling practices are verified. |
 | NFR-22 | Inspection | Applicable biometric privacy requirements are evaluated against the current on-device processing workflow, with qualified legal review obtained before public release. |
 | NFR-23 | Inspection | Statements about local processing, information transmission, accuracy, storage, and deletion accurately reflect application behavior. |
 | NFR-24 | Inspection | Children's privacy applicability is evaluated and applicable obligations are addressed before public release. |
 | NFR-25 | Inspection | Health information privacy, breach notification, and other identified regulatory applicability are evaluated and documented. |
 | NFR-26 | Test | Supported screen readers and assistive technologies can identify and navigate essential application content and controls. |
-| NFR-27 | Test | Touch targets, alternative interactions, and applicable motor-accessibility controls meet approved criteria. |
+| NFR-27 | Inspection/Test | Touch-target dimensions, spacing, alternative interactions, and supported motor-accessibility controls satisfy approved criteria. |
 | NFR-28 | Inspection/Analysis | Clothing recommendations consider varied body sizes, respect user preferences, and avoid body-shaming language. |
 | NFR-29 | Inspection/Test | Approved derived styling attributes, authentication information, recommendations, and other sensitive information are transmitted through approved encrypted connections. |
 | NFR-30 | Inspection/Test | Temporary device-side analysis data and applicable backend session data are removed according to approved retention and cleanup requirements. |
@@ -1420,6 +1756,16 @@ Approved changes shall be documented in the revision history.
 Affected requirements, design documentation, implementation tasks, and verification procedures shall be updated to maintain consistency and traceability.
 
 Existing requirement identifiers shall be preserved wherever practical.
+
+Unresolved requirements, acceptance thresholds, and pending project decisions shall be tracked through version-controlled project documentation or issue tracking.
+
+Each unresolved requirements decision shall identify the affected requirements, responsible team member, target resolution milestone, and current resolution status.
+
+Implementation-specific decisions, technology evaluations, and architectural alternatives shall be documented in the SDD.
+
+Once approved, decisions affecting software requirements shall be incorporated into the SRS and associated verification documentation.
+
+Requirements containing unresolved mandatory values or acceptance thresholds shall not be considered fully verified until the associated decisions have been resolved.
 
 #### 6.7.1 Image Processing Architecture Changes
 
@@ -1592,6 +1938,45 @@ https://support.google.com/googleplay/android-developer/answer/13327111
   https://developer.android.com/guide/topics/ui/accessibility/apps  
   Reference for Android accessibility implementation, including screen-reader support, accessible controls, and touch-target considerations.
 
+### Software Engineering Standards
+
+[17] ISO/IEC/IEEE. *ISO/IEC/IEEE 29148:2018 — Systems and software engineering — Life cycle processes — Requirements engineering.*
+
+Reference for requirements engineering, software requirements specification content, requirement characteristics, verification, validation, traceability, and requirements management.
+
+https://www.iso.org/standard/72089.html
+
+### Software and Mobile Application Security
+
+[18] Open Worldwide Application Security Project (OWASP). *Mobile Application Security Verification Standard (MASVS).*
+
+Reference for mobile application security controls, including authentication, storage, cryptography, network communication, platform interaction, and privacy.
+
+https://mas.owasp.org/MASVS/
+
+[19] Open Worldwide Application Security Project (OWASP). *Mobile Application Security Testing Guide (MASTG).*
+
+Reference for evaluating and verifying mobile application security controls.
+
+https://mas.owasp.org/MASTG/
+
+[20] Open Worldwide Application Security Project (OWASP). *Application Security Verification Standard (ASVS).*
+
+Reference for application and backend security verification requirements.
+
+https://asvs.owasp.org/
+
+[21] Open Worldwide Application Security Project (OWASP). *OWASP API Security Top 10.*
+
+Reference for identifying common API security risks, including authentication, authorization, and resource consumption risks.
+
+https://owasp.org/www-project-api-security/
+
+### Related Project Documentation
+
+- Personalized Style AI Software Design Document (SDD).
+- Personalized Style AI Project README.
+- Senior Software Engineering Capstone course guidelines and project requirements.
 ---
 ## Revision History
 
@@ -1603,4 +1988,5 @@ https://support.google.com/googleplay/android-developer/answer/13327111
 | 1.3 | 2026-12-03 | Updating SRS to reflect SDD changes (SDD section 3) |
 | 1.3.1 | 2026-12-03 | Expanded nonfunctional requirements to address visual accessibility, screen-reader and assistive technology support, motor accessibility, inclusive language, gender identity, body-size representation, and inclusive clothing recommendations. |
 | 1.4 | 2026-12-06 | Revised the SRS to improve alignment with ISO/IEC/IEEE 29148:2018. Updated requirement-writing conventions, product perspective, assumptions and constraints, MVP scope, and functional requirement prioritization. Added external interface requirements, logical database requirements, operating environment requirements, FR-47 through FR-53, and NFR-29 through NFR-35. Clarified on-device image analysis as the current design direction, subject to feasibility evaluation and formal change management. Expanded privacy, security, optional result storage, accessibility, and AI model evaluation requirements. Revised Section 6 to include comprehensive verification criteria, requirements traceability, validation, change management, and MVP acceptance criteria. Reorganized Section 7 to distinguish current decisions, proposed technologies, and unresolved questions. Updated supporting standards and security references. |
+| 1.4 | 2026-12-06 | Revised the SRS to improve alignment with ISO/IEC/IEEE 29148:2018. Updated requirement-writing conventions, product perspective, assumptions and constraints, user characteristics, MVP scope, and requirement prioritization. Added external interface requirements, logical database requirements, operating environment requirements, FR-47 through FR-53, and NFR-29 through NFR-35. Clarified on-device image analysis as the current design direction, subject to feasibility evaluation and formal change management. Expanded privacy, security, accessibility, optional result storage, and AI model evaluation requirements. Revised Section 6 to include comprehensive verification criteria, requirements traceability, validation, change management, and MVP acceptance criteria. Removed the standalone Open Questions and Design Decisions section to maintain a requirements-focused specification and established separate tracking of unresolved decisions. Updated supporting standards and security references. |
 
