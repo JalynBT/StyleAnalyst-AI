@@ -896,7 +896,10 @@ User workflow with an account:
 
 | SRS Requirement | Test/Verification | Expected Result |
 |---|---|---|
+| FR-01 | Use app without signing in | User can use app anonymously |
+| FR-02 | Create and update profile information | Profile is accepted or updated successfully |
 | FR-03 | Upload a valid image | Image is accepted |
+| FR-04 | Upload images with poor quality | Quality problems can be identified and explained |
 | FR-15 | Generate recommendations using a color palette | Palette affects relevant suggestions |
 | FR-16–FR-25 | Request makeup recommendations | Supported makeup categories and explanations are returned |
 | FR-35 | Simulate weather service failure | System handles the failure gracefully |
