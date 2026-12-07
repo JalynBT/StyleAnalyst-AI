@@ -1301,64 +1301,48 @@ FR-33, FR-34, FR-35, FR-47, FR-48, FR-50, NFR-01, NFR-02, NFR-09, NFR-18, NFR-21
 
 ## 7.1 Analysis Pipeline
 
-*Describe how raw inputs become useful styling information.*
+`Photo upload → Image validation → Feature extraction → Color or body analysis → Working style profile → Recommendations`
 
-Example:
+After consent, the mobile app sends the photo to FastAPI. Redis/RQ queues the job ID for a backend worker. The proposed worker uses Pillow with pillow-heif to read and orient the image and OpenCV to check lighting, blur and framing.
 
-`Image → Image Validation → Feature Extraction → Color/Face Analysis → Style Profile → Recommendations`
+For a portrait, the selected pretrained Google MediaPipe Face Landmarker locates the cheeks. OpenCV samples color from those regions, and a proposed scikit-learn classifier estimates a seasonal palette. For body guidance, the proposed worker uses MediaPipe Pose Landmarker on a full-body photo or calculates proportions from measurements the user enters. If the input is unreliable, the app explains the problem and offers a retake, manual palette selection or entered measurements as appropriate.
+
+The backend combines usable estimates and the user’s choices into a temporary style profile for that request. Guests and signed-in users receive advice. If a signed-in user selected Save, the backend attempts to save the generated advice before returning it with the save status. Photos and raw features follow the cleanup rules in Section 5.3.
 
 ## 7.2 Recommendation Logic
 
-*Explain how the system combines user attributes.*
+The proposed design is **hybrid**. Machine learning estimates the palette and ranks color and metal suggestions. Reviewed rules enforce user choices and apply context. The core workflow requires no large language model (LLM). A conversational assistant is a stretch goal.
 
-Example:
+For the prototype, the team will train one scikit-learn logistic regression classifier per advice tag using a separate, authorized set of reviewer-labeled examples. Several tags can fit one example. If a category has too few labels or its trained model fails evaluation, the backend uses reviewed rules for that category. Routine user uploads are excluded from training.
 
-`Color Palette + Body Proportions + Style Preferences + Occasion + Weather → Outfit Recommendations`
-
-Document whether the implementation uses:
-- Rule-based recommendations
-- Machine-learning models
-- A large language model
-- A hybrid approach
+For planned outfit recommendations, the palette guides colors, available body proportions inform fit, and the user’s preferences determine eligible styles. Occasion guides formality. If the user requests weather-aware advice, the proposed Open-Meteo integration supplies forecast conditions. For example, a user who prefers navy and relaxed fits might receive a relaxed navy blazer for an interview. Rain could add a water-resistant outer layer. If the forecast is unavailable, the app can still use the occasion and preferences. **All styles** keeps explicit exclusions in effect. The system does not infer gender or interest in makeup from appearance.
 
 ## 7.3 Makeup Recommendation Logic
 
-*Explain how makeup suggestions are generated.*
+The user chooses which makeup categories to explore. The module uses the estimated or manually selected palette for color families, the desired look and intensity for finish, and the occasion when relevant. Budget applies when suggesting priced products. Facial landmarks are used only for supported shape or placement guidance.
 
-Potential inputs:
-- Estimated color palette
-- User’s makeup preferences
-- Supported facial characteristics
-- Desired look or intensity
-- Occasion
-- Budget, if relevant
-
-Potential outputs:
-- Eyebrow and eyelash styles
-- Blush, bronzer, and eyeshadow color families
-- Eyeliner and lip-color suggestions
-- Foundation/concealer guidance
-- Finish and placement suggestions
+| Scope | Proposed outputs |
+|---|---|
+| Tier 2 | Eyebrow and eyelash styles based on the requested look and supported facial features. |
+| Tier 3 | Blush, bronzer and eyeshadow color families, eyeliner and lip colors, finish options, and occasion-based alternatives. Foundation and concealer suggestions give a starting shade family to try. |
+| Tier 4 | General placement guidance, such as where to apply blush. The user may save an approved instruction. Facial coordinates expire with the job. |
 
 ## 7.4 Explainability
 
-*Describe how recommendations will include reasons and acknowledge uncertainty.*
+Show each suggestion with a plain-language reason tied to an input the system actually used. For example, “Soft taupe fits your muted palette. The matte finish matches the subtle daytime look you selected for your interview.” If the user chose the palette manually, identify it as their selection.
 
-For example, the system may explain that an eyeshadow color was suggested because it aligns with the estimated palette and requested occasion.
+Describe palette and body results as estimates. When a photo is unreliable, explain what the user can change: “One cheek is in shadow. Face a window with indirect light and try again.” Basic uncertainty messages belong in the core workflow. Detailed explanations and alternatives follow under FR-38.
 
 ## 7.5 AI Evaluation
 
-*Describe how you will assess the quality of the system.*
-
-Potential evaluation methods:
-- Curated test cases.
-- Consistency checks.
-- Review of recommendation relevance.
-- User feedback.
-- Testing across varied image conditions and appearances.
-- Verification that relevant context, such as weather and occasion, affects the result.
-
----
+| Check | Planned test |
+|---|---|
+| Classification quality | Keep each person’s photos in one data split. Set thresholds on validation data, then test the frozen model on unseen people. Report recall and sample counts for each season, macro-F1 across seasons, and retake rates. |
+| Recommendation relevance | Have reviewers rate the top three suggestions from the trained model and the rules baseline without knowing which produced them. Compare the proportion they approve. Use reviewed rules for a category if the model ties or falls below the baseline or has too few examples. |
+| Consistency and image conditions | Repeat curated cases with the same inputs and model version. Compare results and retake rates across lighting, cameras and represented skin tones. Compare photo-based body guidance with measurement-based cases. |
+| Context and user choice | Hold palette and preferences fixed. Change an interview to a casual outing and check formality. Change dry weather to rain and check the outer layer. Disable makeup and verify it stays excluded in every case. |
+| User feedback | Ask test users which suggestions they would try and whether the reasons match their stated preferences. Record why they reject a suggestion to distinguish poor advice from an unclear explanation. |
+| End-to-end behavior | Test guest, Save off, Save on, retry and failed-save paths. Verify owner access, cleanup after interruption and delivery of advice after a save failure. Measure typical response time against the proposed 10-second SRS target and report external-service delays separately. |
 
 # 8. Security and Privacy Design
 
