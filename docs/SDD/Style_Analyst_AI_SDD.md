@@ -2032,11 +2032,11 @@ Data deletion will be tested to verify that users have the options to delete the
 | FR-51 | Attempt to begin image analysis without providing consent, then repeat after affirmatively consenting | Applicable image analysis cannot begin without affirmative user consent. Declining consent does not prevent access to unrelated functionality where available. |
 | FR-52 | Monitor analysis preparation, validation, processing, recommendation generation, completion, failure, and cancellation | The application communicates local analysis progress, completion, failure, and applicable recommendation request status. |
 | FR-53 | Retry, replace, retake, and cancel an analysis | Users can retry or cancel supported analyses and return to the main interface without completing an analysis. |
-| NFR-01 |  | Privacy disclosures accurately describe on-device processing, derived information transmission, optional storage, retention, and deletion practices. |
-| NFR-02 |  | Passwords are not stored in plaintext, authentication secrets are protected, and authentication information is excluded from logs and analytics. |
+| NFR-01 | Review privacy policy and monitor data access | Privacy disclosures accurately describe on-device processing, derived information transmission, optional storage, retention, and deletion practices. |
+| NFR-02 | Review authentication implementation | Passwords are not stored in plaintext, authentication secrets are protected, and authentication information is excluded from logs and analytics. |
 | NFR-03 | Attempt cross-user data access | Access is denied |
-| NFR-04 |  | Authorized deletion requests remove applicable persistent information according to documented retention and deletion requirements. |
-| NFR-05 |  | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
+| NFR-04 | Request deletion of an account and associated personal information | Authorized deletion requests remove applicable persistent information according to documented retention and deletion requirements. |
+| NFR-05 | Submit images with different quality levels and compare confidence of analysis | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
 | NFR-06 |  | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
 | NFR-07 |  | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
 | NFR-08 |  | Local analysis and recommendation processing times are measured against approved targets under documented device, input, network, and workload conditions. |
