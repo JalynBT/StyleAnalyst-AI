@@ -2023,8 +2023,130 @@ Data deletion will be tested to verify that users have the options to delete the
 
 ## 11.3 Logging and Monitoring
 
-*Describe what errors and system events will be logged. Avoid logging passwords, private images, or unnecessary sensitive user data.*
+## 11.3 Logging and Monitoring
 
+Personalized Style AI will implement logging and monitoring mechanisms to support application reliability, security, troubleshooting, performance evaluation, and maintenance.
+
+Logging will occur within the Flutter mobile application and backend services where appropriate. The collection of diagnostic information will follow the security and privacy requirements established in Section 8 and the error-logging restrictions established in Section 9.4.
+
+### 11.3.1 Application Logging
+
+Application logs will record relevant operational events without collecting unnecessary personal information.
+
+| Log Category | Information Recorded | Purpose |
+|---|---|---|
+| Application Events | Application startup, shutdown, and component initialization. | Monitor application behavior. |
+| Authentication Events | Successful and failed authentication attempts and session expiration. | Identify authentication issues and potential security concerns. |
+| Authorization Events | Denied access attempts and unauthorized operations. | Identify potential access-control violations. |
+| Analysis Events | Analysis type, execution status, duration, and non-sensitive error identifiers. | Evaluate analysis reliability and performance. |
+| API Events | Request method, endpoint template, response status, and execution time. | Monitor backend communication. |
+| Database Events | Connection failures, unsuccessful transactions, and operation status. | Identify database reliability issues. |
+| Data Management Events | Save and deletion operation status. | Verify successful execution of authorized data operations. |
+| External Service Events | Service availability, request failures, and response times. | Monitor external integration reliability. |
+| Security Events | Suspicious requests, rate-limit violations, and input-validation failures. | Identify potential security threats. |
+| Model Events | Model version, inference duration, and execution status. | Monitor model compatibility and performance. |
+
+Logging will exclude request bodies, sensitive URL parameters, authentication secrets, and prohibited personal information.
+
+### 11.3.2 Logging Severity Levels
+
+The application will use severity levels to distinguish routine operational events from significant failures.
+
+| Severity Level | Purpose |
+|---|---|
+| DEBUG | Detailed diagnostic information used during development and troubleshooting. |
+| INFO | Normal application operations and successful events. |
+| WARNING | Unexpected conditions that do not immediately prevent operation. |
+| ERROR | Failures affecting individual operations or components. |
+| CRITICAL | Significant failures affecting application availability, security, privacy, or data integrity. |
+
+Detailed debug logging will be restricted or disabled in production environments.
+
+Privacy and sensitive-data restrictions will apply to all severity levels, including development and debugging logs.
+
+### 11.3.3 Monitoring
+
+Monitoring will focus on identifying application failures, performance limitations, security concerns, and resource-management issues.
+
+The following areas will be monitored where applicable:
+
+| Monitoring Area | Proposed Metrics |
+|---|---|
+| Application Reliability | Application crashes, failed operations, and error frequency. |
+| On-Device Analysis | Analysis duration, successful and failed analyses, and resource consumption. |
+| Model Performance | Inference time, model version, and unsuccessful inference operations. |
+| Backend Performance | API response times, request volume, and error rates. |
+| Backend Availability | Health-check responses and service availability. |
+| Resource Usage | CPU usage, memory consumption, storage usage, and battery impact where measurable. |
+| Database Reliability | Connection availability, transaction failures, and query performance. |
+| External Services | Availability, request failures, response times, and rate-limit violations. |
+| Security | Failed authentication attempts, denied access requests, and unusual request patterns. |
+| Data Management | Successful and unsuccessful save, deletion, and cleanup operations. |
+
+On-device performance measurements will be evaluated locally during development and testing.
+
+Remote collection of mobile diagnostic information will not be enabled without an appropriate security and privacy review.
+
+Performance thresholds and monitoring criteria will be established through prototype testing.
+
+### 11.3.4 Proposed Logging and Monitoring Technologies
+
+The team will prioritize built-in, free, and open-source logging and monitoring solutions where feasible.
+
+| Technology | Proposed Use | Status |
+|---|---|---|
+| Dart Logging and Developer Tools | Mobile application logging and debugging. | Proposed |
+| Flutter DevTools | Mobile performance profiling, memory analysis, and troubleshooting. | Proposed |
+| Python Logging Module | Structured backend application logging. | Proposed |
+| Uvicorn Access and Error Logs | Backend request and server error monitoring if Uvicorn is selected. | Proposed |
+| PostgreSQL Logging | Database error and performance monitoring. | Proposed |
+| Backend Health-Check Endpoint | Basic backend availability monitoring. | Proposed |
+
+Additional monitoring platforms may be evaluated if built-in tools do not satisfy the application's operational requirements.
+
+External monitoring and crash-reporting services will require review of their data collection, transmission, retention, security, privacy, and cost implications before integration.
+
+### 11.3.5 Log Security and Retention
+
+Application logs will be treated as potentially sensitive operational information.
+
+Log-management procedures will include:
+
+- Restricting log access to authorized personnel and application processes.
+- Excluding prohibited personal information and authentication secrets.
+- Sanitizing diagnostic information before recording it.
+- Preventing sensitive information from appearing in stack traces and error messages.
+- Establishing maximum log-retention periods.
+- Rotating or removing older logs to prevent unnecessary storage consumption.
+- Protecting logs against unauthorized access, modification, and disclosure.
+- Reviewing third-party diagnostic tools for unintended data collection.
+
+Original photographs, raw landmark coordinates, temporary image crops, and prohibited intermediate image-analysis data will not be included in logs or transmitted to remote monitoring services.
+
+Finalized styling attributes and personal measurements will not be collected for routine monitoring.
+
+Log-retention periods, storage limits, access permissions, and disposal procedures will be established before deployment.
+
+### 11.3.6 Monitoring and Incident Response
+
+When monitoring identifies a significant application failure or potential security concern, the development team will:
+
+1. Identify the affected application component.
+2. Review available authorized diagnostic information.
+3. Determine the severity and potential impact of the issue.
+4. Restrict affected functionality when necessary to prevent further harm.
+5. Document the issue through the project's issue-tracking system.
+6. Implement and test an appropriate corrective action.
+7. Verify that the issue has been resolved.
+8. Update affected documentation and verification procedures where necessary.
+
+Potential privacy or security incidents will be evaluated according to applicable response and reporting obligations.
+
+Monitoring and incident-response procedures will be reviewed throughout development and updated as the system approaches deployment.
+
+### Related SRS Requirements
+
+NFR-01, NFR-02, NFR-03, NFR-08, NFR-09, NFR-10, NFR-18, NFR-20, NFR-29, NFR-30, NFR-31, NFR-32, NFR-33, NFR-35.
 ## 11.4 Maintenance
 
 The development team will be responsible for the maintenance of the application, focusing on app dependencies, AI model, recommendation rules, and API integrations. User feedback may also be used to bring light to any issues that need to be fixed or any poor design choices that need to be reconsidered. 
@@ -2276,7 +2398,57 @@ The wireframes represent preliminary interface designs and may be revised during
 
 ## Appendix D — API Specifications
 
-[Link to detailed API documentation, if maintained separately.]
+## Appendix D — API Specifications
+
+This appendix identifies the API specifications and supporting documentation for communication between the Flutter mobile application, backend services, and approved external services.
+
+### D.1 Internal API Specifications
+
+The proposed backend API design is documented in [Section 6.2](#62-backend-api-design).
+
+Detailed API specifications will be maintained alongside the backend implementation using FastAPI's OpenAPI documentation capabilities.
+
+The specifications will include:
+
+- API endpoints and HTTP methods.
+- Authentication and authorization requirements.
+- Request parameters and data schemas.
+- Response schemas.
+- Input validation requirements.
+- HTTP status codes and error responses.
+- API versioning.
+- Example requests and responses.
+
+Once the backend is implemented, the generated API documentation will be accessible through the configured documentation endpoints.
+
+| Documentation | Proposed Location |
+|---|---|
+| Swagger UI | `/docs` |
+| ReDoc | `/redoc` |
+| OpenAPI Specification | `/openapi.json` |
+
+The final API documentation location will be established during backend development and deployment.
+
+### D.2 External API Specifications
+
+External service integrations are described in [Section 6.3](#63-external-api-interfaces).
+
+| External Service | Official Documentation | Status |
+|---|---|---|
+| Supabase Auth | [Authentication Documentation](https://supabase.com/docs/guides/auth) | Proposed |
+| Supabase Flutter SDK | [Dart and Flutter API Reference](https://supabase.com/docs/reference/dart/) | Proposed |
+| Open-Meteo Forecast API | [Weather API Documentation](https://open-meteo.com/en/docs) | Proposed |
+| Open-Meteo Geocoding API | [Geocoding API Documentation](https://open-meteo.com/en/docs/geocoding-api) | Proposed |
+
+### D.3 API Documentation Maintenance
+
+API specifications will be updated as endpoints, data schemas, authentication mechanisms, and external integrations are implemented or modified.
+
+API changes will be reviewed for compatibility with the mobile application, security and privacy requirements, database design, and associated SRS requirements.
+
+Access to deployed API documentation will be configured according to the application's security requirements.
+
+All API specifications and associated documentation will be maintained through the project's version-control system.
 
 ## Appendix E — Revision History
 
@@ -2289,3 +2461,4 @@ The wireframes represent preliminary interface designs and may be revised during
 | 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations. |
 | 0.7 | 2026-12-06 | Aligned the SDD with SRS Version 1.4. Revised MVP scope, architectural responsibilities, and component communication to reflect on-device image analysis. Selected Flutter and Dart for initial mobile development. Updated proposed backend, database, AI, and computer vision technologies. Expanded backend API design and external service interfaces. Revised security and privacy design to address anonymous sessions, optional result storage, consent management, temporary-data cleanup, authorization, and threat modeling. Expanded the design decision log, technical risk register, pending design decisions, and change-management procedures. Updated Appendices A and C to reference the architecture diagram and UI wireframes. |
 | 0.8 | 2026-12-06 | Updated error handling section |
+| 0.9 | 2026-12-06 | Updated logging and monitoring section and appendix D|
