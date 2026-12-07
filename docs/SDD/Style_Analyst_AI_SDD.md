@@ -1848,24 +1848,173 @@ User workflow with an account:
 
 # 12. Design Decisions and Risks
 
+This section documents the architectural decisions, technology selections, unresolved design decisions, and technical risks associated with Personalized Style AI.
+
+Design decisions will be evaluated based on functional requirements, technical feasibility, security, privacy, accessibility, maintainability, performance, available resources, and the capstone development schedule.
+
 ## 12.1 Design Decision Log
 
-| Decision | Alternatives | Selected Approach | Reason |
-|---|---|---|---|
-| Frontend framework | [Options] | [TBD] | [Reason] |
-| Database | [Options] | [TBD] | [Reason] |
-| Image analysis | [Options] | [TBD] | [Reason] |
-| Recommendation approach | [Options] | [TBD] | [Reason] |
+The following table documents the current design decisions and proposed implementation approaches.
+
+| ID | Decision Area | Alternatives Considered | Current Approach | Status | Rationale |
+|---|---|---|---|---|---|
+| DD-01 | Application Type | Web application, desktop application, mobile application | Mobile application | Selected | Provides convenient access to personal styling recommendations, device cameras, and mobile functionality. |
+| DD-02 | System Architecture | Monolithic, modular monolithic, microservices | Client-server architecture with a modular monolithic backend | Selected | Separates client and server responsibilities while reducing deployment and maintenance complexity. |
+| DD-03 | Frontend Framework | Flutter, React Native, native mobile development | Flutter with Dart | Selected for initial development | Supports cross-platform development through a shared codebase and reduces development overhead. |
+| DD-04 | Backend Language | Python, JavaScript/TypeScript | Python | Proposed | Provides access to machine-learning libraries, backend frameworks, and development tools. |
+| DD-05 | Backend Framework | FastAPI, Flask, Django | FastAPI | Proposed | Supports structured API development, request validation, and integration with Python components. |
+| DD-06 | Database | PostgreSQL, MySQL, SQLite, document databases | PostgreSQL | Proposed | Supports relational data, structured queries, constraints, and relationships between user-associated records. |
+| DD-07 | Authentication | Custom authentication, managed authentication services | Supabase Auth | Proposed | Reduces the need to develop and maintain a custom authentication system. |
+| DD-08 | Image Processing Location | On-device processing, backend processing, hybrid processing | On-device processing | Selected; subject to feasibility evaluation | Reduces the transmission and exposure of sensitive photographs and raw image-analysis information. |
+| DD-09 | Facial Landmark Detection | MediaPipe Face Landmarker, alternative compatible computer vision models | MediaPipe Face Landmarker | Prototype candidate | Provides facial landmark information that may support styling-related feature extraction. |
+| DD-10 | Body Analysis | Image-based analysis, measurement-based analysis, combined approach | Image-based and measurement-based analysis | Current design direction | Supports multiple input methods and reduces dependence on photographs. |
+| DD-11 | Recommendation Generation | Rule-based systems, machine-learning models, large language models, hybrid systems | Reviewed styling rules combined with machine learning where appropriate | Proposed | Supports explainability while allowing more advanced personalization when sufficient data is available. |
+| DD-12 | Recommendation Processing Location | On-device, backend, hybrid | TBD | Under evaluation | Selection depends on model complexity, mobile performance, privacy, and available backend resources. |
+| DD-13 | Image Storage | Persistent storage, temporary backend storage, temporary on-device processing | Temporary on-device processing | Current design constraint | Minimizes unnecessary retention and transmission of sensitive image information. |
+| DD-14 | User Access | Required account, anonymous access, combined access | Anonymous access with optional accounts | Selected | Allows users to access core functionality without requiring account creation. |
+| DD-15 | Analysis Result Storage | Automatic storage, no persistent storage, optional storage | Explicit Save selection for authenticated users | Current design requirement | Provides users with control over persistent storage of personal styling information. |
+| DD-16 | Weather Integration | Open-Meteo, alternative weather APIs | Open-Meteo | Proposed for a later development tier | Supports contextual outfit recommendations while accounting for project funding constraints. |
+| DD-17 | Background Processing | Synchronous processing, local asynchronous processing, backend job queues | Local asynchronous processing for image analysis; backend queues deferred | Proposed | Prevents unnecessary backend infrastructure while supporting responsive application behavior. |
+| DD-18 | Version Control | GitHub, GitLab, other repository services | GitHub | Established | Supports team collaboration, version control, issue tracking, and project documentation. |
+| DD-19 | Development Approach | Complete feature implementation, incremental development | Tier-based incremental development | Selected | Prioritizes MVP completion within the available development timeline and resources. |
+
+Technology selections identified as proposed or under evaluation are not considered finalized.
+
+The design decision log will be updated as prototype development, technical evaluation, and team review are completed.
 
 ## 12.2 Technical Risks
 
-| Risk | Potential Impact | Mitigation |
+Technical risks will be evaluated throughout development to identify conditions that could affect application functionality, performance, security, privacy, accessibility, or project completion.
+
+### 12.2.1 Risk Evaluation
+
+Risks will be evaluated using the following qualitative classifications.
+
+| Classification | Likelihood | Impact |
 |---|---|---|
-| Inconsistent lighting | Less reliable color analysis | Image checks and uncertainty messaging |
-| AI service unavailable | Recommendations may fail | Error handling and fallback behavior |
-| Scope too large | MVP may not be completed | Prioritize committed requirements |
-| Limited training/evaluation data | Uncertain recommendation quality | Define test cases and document limitations |
-| Sensitive image data | Privacy risk | Minimize storage and restrict access |
+| Low | Unlikely to occur. | Limited effect on functionality or development. |
+| Medium | May occur during development or operation. | May require additional development effort or changes to individual components. |
+| High | Likely to occur or represents a significant unresolved concern. | May affect core functionality, privacy, security, or MVP completion. |
+
+Risk classifications are preliminary and will be reviewed as additional technical information becomes available.
+
+### 12.2.2 Risk Register
+
+| ID | Risk | Likelihood | Impact | Mitigation Strategy |
+|---|---|---|---|---|
+| R-01 | Project scope exceeds available development time. | High | High | Prioritize Tier 1 requirements and defer advanced features until the MVP is complete. |
+| R-02 | Flutter integration with selected computer vision libraries is difficult. | Medium | High | Develop early prototypes and evaluate native plugins, platform channels, and compatible alternative libraries. |
+| R-03 | On-device image analysis exceeds mobile processing capabilities. | Medium | High | Evaluate inference performance, optimize models, limit image sizes, and consider alternative local implementations. |
+| R-04 | Selected models are incompatible with mobile inference environments. | Medium | High | Evaluate model conversion, compatible runtimes, alternative models, and simpler analysis methods. |
+| R-05 | Mobile device memory or battery limitations affect analysis. | Medium | Medium | Optimize resource usage, release temporary data, and evaluate performance across supported devices. |
+| R-06 | Inconsistent lighting or image quality produces unreliable color analysis. | High | High | Provide image-quality validation, capture instructions, uncertainty communication, and retry options. |
+| R-07 | Camera angles, clothing, or positioning affect body-shape analysis. | High | Medium | Provide positioning guidance, validate inputs, and support measurement-based alternatives. |
+| R-08 | Insufficient authorized training or evaluation data. | High | High | Evaluate available datasets, obtain appropriate permissions, document limitations, and use reviewed styling rules where necessary. |
+| R-09 | Models produce inconsistent or inaccurate classifications. | Medium | High | Establish reference cases, evaluate model performance, and communicate uncertainty. |
+| R-10 | Recommendations do not adequately represent diverse users. | Medium | High | Evaluate representative appearances, skin tones, body sizes, proportions, and styling preferences. |
+| R-11 | Sensitive photographs or raw landmarks are unintentionally transmitted off-device. | Medium | High | Restrict request schemas, review SDK behavior, and inspect network communication. |
+| R-12 | Temporary image-analysis data is not properly discarded. | Medium | High | Implement cleanup procedures and verify successful, failed, cancelled, and abandoned analysis workflows. |
+| R-13 | Unauthorized access to user information or saved results. | Medium | High | Use established authentication, secure session management, and backend authorization checks. |
+| R-14 | Analysis results are persistently stored without user authorization. | Medium | High | Require an affirmative Save selection and verify storage authorization before database writes. |
+| R-15 | Applicable biometric privacy or data protection obligations are not adequately addressed. | Medium | High | Conduct appropriate privacy and regulatory reviews, minimize sensitive-data processing, and update disclosures and safeguards as necessary. |
+| R-16 | Third-party libraries collect unexpected telemetry or personal information. | Medium | High | Review dependency privacy practices and verify actual network and storage behavior. |
+| R-17 | External services become unavailable or introduce usage restrictions. | Medium | Medium | Provide fallback behavior, evaluate service limitations, and avoid unnecessary dependencies. |
+| R-18 | Hosting or external service costs exceed available project resources. | Medium | Medium | Prioritize local development, affordable hosting, and free or open-source technologies where appropriate. |
+| R-19 | Backend resource limitations affect application performance. | Medium | Medium | Establish request limits, evaluate workload requirements, and optimize backend operations. |
+| R-20 | Application functionality is inaccessible to users with disabilities. | Medium | High | Incorporate accessibility requirements during interface development and perform assistive technology testing. |
+| R-21 | Changes to dependencies introduce compatibility or security issues. | Medium | Medium | Manage dependency versions, review updates, and perform regression testing. |
+| R-22 | Requirements and design documentation become inconsistent. | Medium | High | Maintain requirements traceability and update affected documentation following approved changes. |
+| R-23 | Component integration issues delay development. | Medium | High | Define component interfaces, conduct incremental integration testing, and coordinate development through GitHub. |
+
+Risks affecting core functionality, security, privacy, or MVP completion will receive priority during development.
+
+Risk likelihood, impact, and mitigation effectiveness will be reevaluated following prototype development, testing, and significant architectural changes.
+
+## 12.3 Pending Design Decisions
+
+The following table identifies technical decisions that require additional research, prototype development, or team approval.
+
+| ID | Pending Decision | Required Evaluation | Related Sections |
+|---|---|---|---|
+| PDD-01 | Supported mobile operating systems and versions | Device availability, operating system compatibility, and Flutter support. | 2, 3.1 |
+| PDD-02 | Mobile inference runtime | Model compatibility, inference performance, memory usage, and Flutter integration. | 3.4, 7 |
+| PDD-03 | Image-processing libraries | Supported image formats, preprocessing functionality, performance, and mobile compatibility. | 3.4, 4.2 |
+| PDD-04 | Personal color classification method | Color features, classification algorithms, reference classifications, and evaluation results. | 4.4, 7 |
+| PDD-05 | Facial feature classification methods | Landmark selection, proportion calculations, and supported styling attributes. | 4.3, 7 |
+| PDD-06 | Body-shape classification method | Measurement definitions, landmark calculations, classification thresholds, and uncertainty. | 4.7, 7 |
+| PDD-07 | Recommendation generation approach | Rule-based and machine-learning alternatives, explainability, and available training data. | 3.4, 7 |
+| PDD-08 | Recommendation processing location | Mobile performance, backend resources, privacy, and implementation complexity. | 2, 3.4 |
+| PDD-09 | Training and evaluation datasets | Availability, authorization, representativeness, and data quality. | 7 |
+| PDD-10 | Persistent database schema | Required fields, relationships, validation constraints, and data sensitivity. | 5 |
+| PDD-11 | Approved styling attributes for transmission and storage | Functional necessity, consent, data minimization, and privacy implications. | 5, 8 |
+| PDD-12 | Authentication and session management implementation | Provider compatibility, secure storage, session expiration, and account deletion. | 3.5, 8.1 |
+| PDD-13 | Temporary-data retention and cleanup limits | Processing requirements, retry behavior, session expiration, and privacy requirements. | 5.3, 8.3 |
+| PDD-14 | Backend API specifications | Request and response schemas, authorization, validation, and error handling. | 6.2 |
+| PDD-15 | Performance and resource limits | Supported image sizes, analysis execution time, memory usage, and backend workload. | 2.4, 10 |
+| PDD-16 | Model evaluation thresholds | Classification quality, consistency, recommendation relevance, and representative evaluation cases. | 7, 10 |
+| PDD-17 | Hosting and deployment environment | Available funding, resource requirements, security, and maintenance complexity. | 11 |
+| PDD-18 | Regulatory and public release readiness | Applicable privacy obligations, intended user age, platform requirements, and security review. | 8, 11 |
+
+Each pending decision will be assigned to a responsible team member and tracked through version-controlled project documentation or GitHub issues.
+
+Pending decisions affecting the approved requirements baseline will also be tracked according to the requirements change-management procedures established in the SRS.
+
+Decisions affecting the MVP architecture, on-device processing feasibility, security, privacy, or core analysis functionality will be prioritized.
+
+Once a decision is approved, the associated design sections, diagrams, implementation tasks, and verification procedures will be updated.
+
+## 12.4 Design Change Management
+
+The software design may evolve throughout development as the team evaluates technologies, develops prototypes, and identifies implementation limitations.
+
+Proposed design changes will be evaluated based on:
+
+- Compatibility with the approved SRS.
+- Impact on the current architecture.
+- Technical feasibility.
+- Security and privacy implications.
+- Accessibility and usability implications.
+- Model accuracy and recommendation quality.
+- Performance and resource requirements.
+- Development time and available funding.
+- Impact on existing components and interfaces.
+- Associated testing and verification requirements.
+
+Approved design changes will be recorded in the design decision log and revision history.
+
+Affected architecture diagrams, component descriptions, data structures, interface specifications, implementation tasks, and testing documentation will be updated accordingly.
+
+### 12.4.1 Changes to the Image Processing Architecture
+
+On-device image analysis represents the current design direction for Personalized Style AI.
+
+If prototype development identifies significant compatibility, performance, accuracy, or resource limitations, the team may evaluate alternative approaches.
+
+Before considering off-device image processing, the team will evaluate alternatives such as:
+
+- More efficient computer vision models.
+- Reduced image resolutions.
+- Compatible mobile inference runtimes.
+- Optimized image-processing operations.
+- Simpler classification methods.
+- Reviewed rule-based analysis methods.
+- Changes to supported device requirements.
+
+Any proposed transition to partial or complete backend image processing will require:
+
+- Documented technical justification.
+- Evaluation of alternative approaches.
+- Security and privacy risk assessment.
+- Applicable biometric privacy and regulatory review.
+- Evaluation of data transmission, storage, retention, and deletion practices.
+- Review of applicable third-party data-handling practices.
+- Updates to user notices and consent procedures.
+- Updates to the SRS, SDD, architecture diagrams, and verification documentation.
+- Project team approval.
+
+The current on-device processing requirements will remain applicable until an alternative approach has been formally reviewed and approved.
+
+Changes affecting committed software requirements will follow the requirements change-management procedures established in Section 6.7 of the SRS.
 
 ---
 
