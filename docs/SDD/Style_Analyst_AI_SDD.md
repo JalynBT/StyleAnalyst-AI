@@ -1993,12 +1993,80 @@ Data deletion will be tested to verify that users have the options to delete the
 | FR-02 | Create and update profile information | Profile is accepted or updated successfully |
 | FR-03 | Upload a valid image | Image is accepted |
 | FR-04 | Upload images with poor quality | Quality problems can be identified and explained |
+| FR-05 | Upload images that need to be resized or adjusted in someway | Images are correctly preprocessed and discarded afterwards |
+| FR-06 | Upload face and full body images | Face and body features are correctly identified |
+| FR-07 | Upload face image | Facial features are correctly identified |
+| FR-08 | Complete analysis and request hair style recommendations | Hair recommendations are provided using analysis results |
+| FR-09-FR10 | Complete analysis and request eyelash or eyebrow recommendations  | Eyelash and eyebrow recommendations are provided |
+| FR-11 | Request eyewear recommendations | Eyewear recommendations are provided |
+| FR-12 | Upload an acceptable face image | App can perform a successful color analysis using the image |
+| FR-13 | Upload several images of the the faces of different people | App can successfully perform seasonal color classification |
+| FR-14 | Generate a personal color palette and request metal-tone recommendations | Recommended colors and supported jewelry metal suggestions are displayed. |
 | FR-15 | Generate recommendations using a color palette | Palette affects relevant suggestions |
 | FR-16–FR-25 | Request makeup recommendations | Supported makeup categories and explanations are returned |
+| FR-26 | Upload a full-body image or enter body measurements | Supported full-body photographs or measurements produce styling-related body-shape estimates without transmitting original photographs off-device. |
+| FR-27 | Request clothing recommendations and upload full-body image or enter body measurements | Clothing recommendations consider available body-shape information and user preferences. |
+| FR-28 | Request to view alternative clothing recommendations | Supported clothing alternatives are provided using respectful and preference-oriented language. |
+| FR-29 | Complete an analysis and save profile preferences | Available analysis results and user preferences are combined into a unified style profile. |
+| FR-30 | Requests recommendations using multiple attributes | Integrated recommendations consider multiple relevant styling attributes when available. |
+| FR-31 | Enter a variety of different occasions | Users can specify an occasion or context for supported recommendations. |
+| FR-32 | Request outfits of different occasions | Outfit recommendations consider the requested occasion and relevant available styling information. |
+| FR-33 | Enter a location | Users can enter or select a location for supported weather-aware recommendations. |
+| FR-34 | Request weather information for specific locations and times | Relevant weather information is retrieved from the selected weather service when available. |
 | FR-35 | Simulate weather service failure | System handles the failure gracefully |
+| FR-36 | Enter natural-language styling questions | Users can submit supported natural-language styling requests. |
+| FR-37 | Submit a styling request with incomplete information | Relevant follow-up questions are provided when required information is missing or ambiguous. |
+| FR-38 | Request recommendations | Supported detailed recommendation explanations identify relevant analysis results, preferences, contextual information, and limitations. |
+| FR-39 | Request clothing attributes | If implemented, the clothing catalog stores and retrieves the required clothing item attributes. |
+| FR-40 | Generate an outfit using available clothing | If implemented, outfit generation combines supported clothing items into coordinated outfit suggestions. |
+| FR-41 | User enters clothes they already own | If implemented, users can manage supported wardrobe items and use them in outfit recommendations. |
+| FR-42 | User selects feedback option after receiving recommendations | Users can provide supported feedback on recommendations. |
+| FR-43 | User feedback is accepted | If implemented, preference adaptation appropriately incorporates previously provided user feedback. |
+| FR-44 | User sign into account and views their profile | Authenticated users can retrieve previously saved recommendation history when this functionality is implemented. |
+| FR-45 | User selects save or remove options on their profile style preferences | Authenticated users can individually save and remove supported favorite styles when this functionality is implemented. |
+| FR-46 | User updates their profile | Updated user preferences and profile information are reflected in subsequent recommendations. |
+| FR-47 | Create an account using valid and invalid registration information. | Users can create an optional account without account creation being required for anonymous access. |
+| FR-48 | Sign in and sign out using valid and invalid credentials. | Registered users can sign in and sign out securely, and protected information requires authentication. |
+| FR-49 | Attempt to save results with an account and without an account | Anonymous users cannot persistently save analysis results. Authenticated users can save approved finalized results only after affirmatively selecting Save. |
+| FR-50 | Submit account deletion and saved-data deletion requests | Authorized users can request deletion of their account and associated personal information. |
+| FR-51 | Attempt to begin image analysis without providing consent, then repeat after affirmatively consenting | Applicable image analysis cannot begin without affirmative user consent. Declining consent does not prevent access to unrelated functionality where available. |
+| FR-52 | Monitor analysis preparation, validation, processing, recommendation generation, completion, failure, and cancellation | The application communicates local analysis progress, completion, failure, and applicable recommendation request status. |
+| FR-53 | Retry, replace, retake, and cancel an analysis | Users can retry or cancel supported analyses and return to the main interface without completing an analysis. |
+| NFR-01 |  | Privacy disclosures accurately describe on-device processing, derived information transmission, optional storage, retention, and deletion practices. |
+| NFR-02 |  | Passwords are not stored in plaintext, authentication secrets are protected, and authentication information is excluded from logs and analytics. |
 | NFR-03 | Attempt cross-user data access | Access is denied |
-
-*Update the requirement identifiers above to match the final SRS before submission.*
+| NFR-04 |  | Authorized deletion requests remove applicable persistent information according to documented retention and deletion requirements. |
+| NFR-05 |  | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
+| NFR-06 |  | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
+| NFR-07 |  | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
+| NFR-08 |  | Local analysis and recommendation processing times are measured against approved targets under documented device, input, network, and workload conditions. |
+| NFR-09 |  | External service failures produce appropriate messages or supported fallback behavior without unnecessarily preventing unrelated functionality. |
+| NFR-10 |  | The system supports the approved concurrent-user workload and associated resource requirements. |
+| NFR-11 |  | Supported mobile screen sizes, resolutions, orientations, and display settings provide usable interfaces without loss of essential functionality. |
+| NFR-12 |  | Applicable text contrast, non-text contrast, color-independent communication, descriptive color labels, and text-resizing requirements are verified. |
+| NFR-13 |  | Interface text and recommendations use clear, respectful, understandable, and inclusive language. |
+| NFR-14 |  | Representative evaluation cases assess recommendation inclusion across varied appearances, body sizes, proportions, gender presentations, and personal preferences. |
+| NFR-15 |  | The application does not produce numerical attractiveness scores or rank personal worth based on appearance. |
+| NFR-16 |  | Supported recommendations identify the main available factors that influenced their generation. |
+| NFR-17 | | Users can express preferences that differ from conventional styling guidance. |
+| NFR-18 |  | Network traffic and application behavior are inspected to verify that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted off-device. |
+| NFR-19 |  | Analysis notices are displayed before applicable image analysis, affirmative consent is required, and operating system camera permissions are handled separately. |
+| NFR-20 |  | Device storage, caches, logs, and application behavior are evaluated to verify that temporary image-analysis data is discarded following successful, failed, cancelled, and abandoned analyses. |
+| NFR-21 |  | Applicable platform privacy disclosures, permissions, account-deletion mechanisms, and data-handling practices are verified. |
+| NFR-22 |  | Applicable biometric privacy requirements are evaluated against the current on-device processing workflow, with qualified legal review obtained before public release. |
+| NFR-23 |  | Statements about local processing, information transmission, accuracy, storage, and deletion accurately reflect application behavior. |
+| NFR-24 |  | Children's privacy applicability is evaluated and applicable obligations are addressed before public release. |
+| NFR-25 |  | Health information privacy, breach notification, and other identified regulatory applicability are evaluated and documented. |
+| NFR-26 |  | Supported screen readers and assistive technologies can identify and navigate essential application content and controls. |
+| NFR-27 |  | Touch-target dimensions, spacing, alternative interactions, and supported motor-accessibility controls satisfy approved criteria. |
+| NFR-28 |  | Clothing recommendations consider varied body sizes, respect user preferences, and avoid body-shaming language. |
+| NFR-29 |  | Approved derived styling attributes, authentication information, recommendations, and other sensitive information are transmitted through approved encrypted connections. |
+| NFR-30 |  | Temporary device-side analysis data and applicable backend session data are removed according to approved retention and cleanup requirements. |
+| NFR-31 |  | Application logs do not contain prohibited personal information, original photographs, raw landmarks, passwords, or authentication secrets. |
+| NFR-32 |  | Approved mobile processing, memory, image-size, backend request, and resource limits are evaluated and enforced. |
+| NFR-33 |  | Component responsibilities, interfaces, and version-controlled project changes are documented. |
+| NFR-34 |  | The application operates on supported mobile devices and operating system versions. |
+| NFR-35 |  | Selected analysis and recommendation models are evaluated against approved quality criteria, with documented limitations, authorized datasets, and evaluation results. |
 
 ---
 
