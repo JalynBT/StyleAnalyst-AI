@@ -903,7 +903,6 @@ The system shall allow users to:
 - Cancel the analysis.
 - Return to the Home Screen without completing the analysis.
 
-Temporary image-analysis data that is no longer required shall be discarded according to applicable privacy and data-retention requirements.
 ---
 
 ## 4. Nonfunctional Requirements
@@ -1805,7 +1804,6 @@ The MVP shall be considered ready for project acceptance when:
 
 Features assigned to later development tiers or stretch goals shall not prevent MVP acceptance unless formally added to the committed MVP scope.
 
-Capstone MVP acceptance shall be distinguished from approval for public distribution. Public release shall additionally require satisfaction of applicable legal, regulatory, security, privacy, and mobile platform requirements.
 ---
 
 ## 7. References
