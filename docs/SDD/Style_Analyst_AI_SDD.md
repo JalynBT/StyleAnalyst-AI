@@ -1760,14 +1760,18 @@ Weather integration will need to be tested to ensure that recommendations can ca
 
 ## 10.2 Integration Testing
 
-*Test interactions between components.*
+Integration testing will be conducted to ensure that the components of the app are able to successfully communicate information with each other and work together to complete tasks.
+Integration testing will be conducted between the following componenets:
 
-Examples:
-- Image processing to color analysis.
-- Color analysis to makeup recommendations.
-- Profile data to outfit recommendations.
-- Weather API to outfit generation.
-- Backend to database.
+The image processing and analysis need to be tested to ensure that images are being sent to the correct analysis module, for instance a face image should not be sent to the body analysis module or an unacceptable or low quality image should not be sent to any analysis module and should be rejected. It also needs to be verified that the image data acquired from processing to be used in the analysis is properly deleted.
+
+The analysis component needs to be tested with the recommendation module to ensure that the analysis information is correctly reflected in the recommendations and explained in detail. Color, face, and body analysis results as well as user preferences need to be factored into the recommendations.
+
+The frontend needs to be tested with the backend to ensure that all user inputs and uploads are transferred to the backend to be processed. The backend must also be able to communicate the analysis progress as well as any errors that come up.
+
+The backend and database needs to be tested together to ensure that users with accounts can successfully save their user profile, personal preferences, and recommendations. Also saved information from the databases needs to be associated with the correct user. It needs to be verified that users without accounts do not have their information stored or saved in any way.
+
+The integrated weather module needs to be tested with the recommendation module to verify that external weather information is correctly used to influence clothing recommendations. It needs to be tested that the app can still function and produce recommendations even when the weather information is not provided.
 
 ## 10.3 System Testing
 
