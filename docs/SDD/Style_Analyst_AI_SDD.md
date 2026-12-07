@@ -262,7 +262,7 @@ Any proposed transition to off-device image processing will require review and a
 
 The high-level architecture diagram is based on the client-server/modular monolithic architecture that the team chose. The diagram divides the system into four components: the frontend, modular monolith backend, databases, and external services.
 
-[High-Level Architecture Diagram](../../Images/Diagrams/High-level-architecture-diagram.pdf)
+[View High-Level Architecture Diagram — Appendix A](#appendix-a--architecture-diagram)
 
 ## 2.3 Component Communication
 
@@ -2022,7 +2022,13 @@ Changes affecting committed software requirements will follow the requirements c
 
 ## Appendix A — Architecture Diagram
 
-[Insert final architecture diagram.]
+The high-level architecture diagram illustrates the proposed system architecture, component responsibilities, communication pathways, and data-processing boundaries for Personalized Style AI.
+
+[View High-Level Architecture Diagram (PDF)](../../Images/Diagrams/High-level-architecture-diagram.pdf)
+
+The architectural approach and component interactions are described in Section 2.
+
+The architecture diagram will be maintained alongside the SDD and updated as architectural decisions are approved throughout development.
 
 ## Appendix B — Database Diagram
 
