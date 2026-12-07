@@ -499,13 +499,13 @@ Potential entities:
 
 ## 5.3 Image Storage
 
-*Explain whether images will be stored, processed temporarily, or deleted after analysis.*
+**Storage approach.** After the user consents, the mobile app sends the selected photo to the backend over HTTPS. The proposed FastAPI service writes the upload under a generated filename in a private directory for that job. Redis/RQ queues only the job ID. The backend worker reads the photo from the directory to run the analysis.
 
-- Storage approach: [TBD]
-- Supported file types: [TBD]
-- Maximum file size: [TBD]
-- Retention policy: [TBD]
-- Deletion behavior: [TBD]
+**Supported formats and size.** The backend accepts JPG/JPEG, PNG and HEIC/HEIF. The proposed limit is 10 MB (10,000,000 bytes) per image. The API enforces the limit during upload and validates the actual file type and decoded image dimensions before analysis.
+
+**Retention and deletion.** When a job succeeds, fails, is cancelled or expires, the backend deletes the uploaded photo and crops and clears the working landmarks, color samples and measurements. It removes partial uploads and runs a scheduled cleanup for abandoned jobs. These inputs stay out of PostgreSQL, logs, analytics and backups. The user keeps the original photo in their camera roll. Before public uploads begin, the team will test and publish the maximum image lifetime and the separate window for retrieving results.
+
+**Optional saving.** Save is off by default. If a signed-in user selects **Save this advice**, the backend attempts to write the generated recommendation to PostgreSQL before returning the advice and save status. Guests and users who leave Save off receive their advice without creating a saved record. All three paths use the same image cleanup rules.
 
 ## 5.4 Recommendation Data
 
