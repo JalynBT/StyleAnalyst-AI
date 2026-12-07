@@ -1784,7 +1784,15 @@ User workflow with an account:
 
 ## 10.4 Security and Privacy Testing
 
-*Verify authentication, access controls, image deletion, and protection of sensitive data.*
+Security and privacy testing will be conducted to ensure that user's information is protected while using the app. With the app handling the information  and images of potentially vulnerable users, security and privacy needs to be the primary focus of the development team.
+
+User Authentication will need to be verified for users that choose to own an account. Only authenticated users can view, update, or delete their account information and accounts should not be accessible by using the same style preferences. The only way to access an account should be through the use of the correct credentials.
+
+Data protection will need to be tested to ensure that data is correctly communicated between the backend and the databases, and sensitive information is not unprotected in some way. Information stored in user's profiles needs to be protected using database access controls. External service requests should contain only the information that is necessary, for instance the recommendation module should only call the external weather service for the current weather conditions and nothing more.
+
+Error handling will be tested to ensure that invalid or unaccepted requests are rejected and that the entry of an invalid request does not create vulnerabilities. Repeated failed authentication attempts are to be considered suspicious and may result in a warning message or the account being locked.
+
+Data deletion will be tested to verify that users have the options to delete their profile information, analysis results, uploaded images, and recommendations. An account could also be deleted and this would result in the deletion of all the account information as well as the deletion of access to the account. It will need to be tested that deletion requests will only work and delete the information of the user that makes the request.
 
 ## 10.5 Acceptance Criteria
 
