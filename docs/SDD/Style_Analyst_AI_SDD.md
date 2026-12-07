@@ -4,13 +4,13 @@
 
 | Document Information | Details |
 |---|---|
-| Document Version | 0.6 |
-| Status | Draft |
+| Document Version | 0.7 |
+| Status | Draft for Capstone Review |
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
 | Authors | Jalyn Thompson, Will Miller, Cole Milam |
-| Last Updated | 2026-12-03 |
-
+| Last Updated | 2026-12-06 |
+| Associated SRS Version | 1.4 |
 ---
 
 ## Table of Contents
@@ -2084,8 +2084,9 @@ The wireframes represent preliminary interface designs and may be revised during
 
 | Version | Date | Changes |
 |---|---|---|
-| 0.1 | 2026-10-29 | Initial SDD template |
-| 0.2 | 2026-11-23 | Updated Sections 2 and 5 |
+| 0.1 | 2026-10-29 | Initial SDD template. |
+| 0.2 | 2026-11-23 | Updated Sections 2 and 5. |
 | 0.5 | 2026-12-02 | Updated Section 1.4 with security and privacy references. Revised Section 8 to document on-device image analysis, temporary image-data disposal, storage of finalized styling attributes, data protection, external service security, and user data deletion. |
-| 0.6 | 2026-12-03 | Updated Section 3 |
-| 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations |
+| 0.6 | 2026-12-03 | Updated Section 3. |
+| 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations. |
+| 0.7 | 2026-12-06 | Aligned the SDD with SRS Version 1.4. Revised MVP scope, architectural responsibilities, and component communication to reflect on-device image analysis. Selected Flutter and Dart for initial mobile development. Updated proposed backend, database, AI, and computer vision technologies. Expanded backend API design and external service interfaces. Revised security and privacy design to address anonymous sessions, optional result storage, consent management, temporary-data cleanup, authorization, and threat modeling. Expanded the design decision log, technical risk register, pending design decisions, and change-management procedures. Updated Appendices A and C to reference the architecture diagram and UI wireframes. |
