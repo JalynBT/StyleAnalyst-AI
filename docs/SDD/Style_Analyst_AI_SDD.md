@@ -2030,7 +2030,47 @@ Changes affecting committed software requirements will follow the requirements c
 
 ## Appendix C — UI Wireframes
 
-[Insert screen mockups.]
+## Appendix C — UI Wireframes
+
+The following wireframes illustrate the proposed mobile application interface for the Minimum Viable Product (MVP). Screen functionality and navigation are described in Section 6.1.
+
+### C.1 Welcome and Access Selection Screen
+
+<img src="../../Images/UI_Wireframes/6.1.1%20-%20Welcome.png" alt="Welcome and Access Selection Screen" width="300" />
+
+### C.2 Profile and Preferences Screen
+
+<img src="../../Images/UI_Wireframes/6.1.2%20-%20Profile%20and%20preferences.png" alt="Profile and Preferences Screen" width="300" />
+
+### C.3 Image Input and Review Screen
+
+<img src="../../Images/UI_Wireframes/6.1.3%20-%20Photo%20upload%20and%20review.png" alt="Image Input and Review Screen" width="300" />
+
+### C.4 Analysis Progress Screen
+
+<img src="../../Images/UI_Wireframes/6.1.4%20-%20Analysis%20progress.png" alt="Analysis Progress Screen" width="300" />
+
+### C.5 My Style and Results Screen
+
+<img src="../../Images/UI_Wireframes/6.1.5%20-%20My%20style%20and%20results.png" alt="My Style and Results Screen" width="300" />
+
+### C.6 Recommendations Screen
+
+<img src="../../Images/UI_Wireframes/6.1.6%20-%20Recommendations.png" alt="Recommendations Screen" width="300" />
+
+### C.7 Profile, Settings, and Privacy Screen
+
+<img src="../../Images/UI_Wireframes/6.1.7%20-%20Profile%2C%20settings%20and%20privacy.png" alt="Profile, Settings, and Privacy Screen" width="300" />
+
+### C.8 Home Screen
+
+<img src="../../Images/UI_Wireframes/6.1.8%20-%20Home.png" alt="Home Screen" width="300" />
+
+### C.9 Analysis Retry State Screen
+
+<img src="../../Images/UI_Wireframes/6.1.9%20-%20Analysis%20retry%20state.png" alt="Analysis Retry State Screen" width="300" />
+
+The wireframes represent preliminary interface designs and may be revised during Flutter development to accommodate usability, accessibility, technical feasibility, and approved requirements changes.
 
 ## Appendix D — API Specifications
 
