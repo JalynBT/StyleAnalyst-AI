@@ -219,18 +219,45 @@ Depending on the user's request, the system may use one or more modules. This ca
 
 ## 2.4 Architectural Constraints
 
-The design and implementation of Personalized Style AI will be influenced by the project's development timeline, available resources, privacy requirements, technical limitations, and the scope of the features the team can complete. These constraints may affect the selection of frameworks, AI models, APIs, and the overall architecture.
+The design and implementation of Personalized Style AI will be influenced by the project's development timeline, available resources, technical limitations, privacy requirements, accessibility requirements, and committed feature scope.
 
-- Development timeline: August 2026 – April 2027
-- Project Scope: The application includes several complex features, including image analysis, color analysis, makeup recommendations, body-shape styling, clothing recommendations, and outfit generation. Not all features may be fully implemented in the initial version.
-- AI and image-processing limitations: Image-based analysis may be affected by lighting, image quality, camera angles, obstructions, and differences in the images provided by users. The system must account for unreliable inputs and avoid presenting uncertain analysis as guaranteed results.
-- External services: Weather services and AI-related APIs may have usage limits, subscription costs, rate limits, or downtime. The system should be designed to handle unavailable services without causing the entire application to fail.
-- Privacy and security: The application may process personal profile information, facial photographs, full-body photographs, and body measurements. The architecture must account for secure data handling, restricted access, and image/data deletion requirements.
-- User input: Some features may depend on information the user chooses to provide, such as measurements, preferred styles, budget, location, occasion, or wardrobe items. The system should still function when optional information is unavailable.
-- Computing resources: The available hardware and hosting resources may limit the size or complexity of AI models, image processing, and the number of simultaneous requests the application can handle.
+| Constraint | Architectural Impact |
+|---|---|
+| Development Timeline | Development is planned from August 2026 through April 2027. The architecture must support incremental implementation and testing. |
+| Limited Funding | Technology selections will prioritize affordable, free, and open-source alternatives where feasible. |
+| MVP Scope | Core functionality will be developed before advanced styling features and stretch goals. |
+| Mobile Compatibility | Selected frameworks and libraries must support the intended mobile operating systems and device configurations. |
+| On-Device Processing | Image-analysis models must be evaluated for mobile inference compatibility and performance. |
+| Memory and Storage | Image processing and model execution must account for mobile device resource limitations. |
+| Battery Consumption | Analysis operations must be evaluated for excessive processing and battery usage. |
+| Image Quality | Analysis reliability may be affected by lighting, camera angle, resolution, positioning, and obstructions. |
+| Privacy | Original photographs and raw landmarks must remain on-device under the current processing requirements. |
+| Data Retention | Temporary analysis information must be discarded according to approved cleanup and retention procedures. |
+| Network Availability | Backend-dependent features must handle unavailable or unreliable network connections. |
+| Backend Resources | Available hosting and computing resources may limit concurrent requests and server-side model complexity. |
+| External Services | External integrations may introduce rate limits, usage costs, licensing restrictions, or downtime. |
+| Accessibility | Component interfaces and user workflows must support the applicable accessibility requirements established in the SRS. |
+| Training Data | Model development and evaluation depend on the availability of appropriate and authorized datasets. |
 
-**Design considerations**
-These constraints will be considered when selecting the technology stack and determining which features belong in the MVP. The team will aim to use technologies that are accessible, affordable, maintainable, and appropriate for the project's requirements. Features that require significant additional resources or are outside the initial scope may be considered future enhancements.
+### Architectural Feasibility
+
+The team will evaluate whether selected on-device analysis components can satisfy functional, performance, compatibility, and privacy requirements.
+
+Prototype evaluation will consider:
+
+- Model compatibility with supported mobile platforms.
+- Analysis execution time.
+- Memory and storage consumption.
+- Image-processing reliability.
+- Model accuracy and recommendation quality.
+- Battery and computing resource usage.
+- Supported device capabilities.
+
+If on-device processing cannot satisfy the approved requirements, alternative architectural approaches may be evaluated.
+
+Any proposed off-device processing approach must undergo documented technical, security, privacy, and applicable regulatory review before implementation.
+
+Approved architectural changes will be reflected in the SRS, SDD, associated diagrams, and verification documentation.
 
 ---
 
