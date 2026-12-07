@@ -482,7 +482,6 @@ The operating environment will include:
 
 Supported operating system versions, minimum device specifications, image-size limitations, local processing requirements, and backend resource requirements shall be established through prototype development and compatibility testing.
 
-The final operating environment and technology selections shall be documented in the SDD.
 ---
 
 ## 3. Functional Requirements
