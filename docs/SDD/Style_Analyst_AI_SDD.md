@@ -2006,20 +2006,347 @@ Data deletion will be tested to verify that users have the options to delete the
 
 ## 11.1 Development Environment
 
-- Operating system: [TBD]
-- Programming language: [TBD]
-- Frameworks: [TBD]
-- AI libraries/models: [TBD]
-- Database: [TBD]
+Personalized Style AI will be developed using a combination of mobile application development tools, backend development frameworks, computer vision libraries, database technologies, and version-control tools.
+
+The development environment will prioritize affordability, compatibility, reproducibility, maintainability, and collaboration.
+
+### 11.1.1 Development Technologies
+
+| Category | Technology | Status |
+|---|---|---|
+| Development Operating System | Windows, macOS, or Linux, depending on development requirements | Supported as applicable |
+| Mobile Framework | Flutter | Selected |
+| Mobile Programming Language | Dart | Selected |
+| Backend Programming Language | Python | Proposed |
+| Backend Framework | FastAPI | Proposed |
+| Backend Application Server | Uvicorn | Proposed |
+| Database | PostgreSQL | Proposed |
+| Authentication Provider | Supabase Auth | Proposed |
+| Facial Landmark Detection | MediaPipe Face Landmarker | Prototype candidate |
+| Body Landmark Detection | MediaPipe Pose Landmarker | Prototype candidate |
+| Image Processing | OpenCV and compatible mobile libraries | Under evaluation |
+| Machine Learning Development | Python and scikit-learn | Proposed |
+| Mobile Inference Runtime | LiteRT, Core ML, ONNX Runtime Mobile, or compatible alternatives | Under evaluation |
+| Version Control | Git | Selected |
+| Repository Hosting | GitHub | Selected |
+| Documentation | Markdown | Selected |
+| Weather Integration | Open-Meteo | Proposed for a later development tier |
+
+Final technology versions and dependency requirements will be established during implementation.
+
+### 11.1.2 Development Tools
+
+| Tool | Purpose |
+|---|---|
+| Visual Studio Code | Source-code development and debugging. |
+| Android Studio | Android SDK management, emulator configuration, and mobile testing. |
+| Xcode | iOS development, compilation, and testing where macOS resources are available. |
+| Flutter DevTools | Mobile application debugging and performance evaluation. |
+| Jupyter Notebook or Google Colab | Model development, experimentation, training, and evaluation. |
+| Swagger UI | Backend API documentation and endpoint testing. |
+| Postman or curl | API request testing and troubleshooting. |
+| pgAdmin or PostgreSQL CLI | Database development and management. |
+| GitHub Issues | Development tasks, defect tracking, and unresolved design decisions. |
+
+The listed development tools represent proposed options. Individual team members may use alternative compatible tools.
+
+### 11.1.3 Mobile Development and Testing
+
+The Flutter application will be developed and tested using supported mobile emulators and physical devices.
+
+Mobile development and testing will evaluate:
+
+- User interface functionality.
+- Navigation and application state management.
+- Camera and photograph selection.
+- Image validation and preprocessing.
+- On-device computer vision and model inference.
+- Memory and processing resource usage.
+- Secure backend communication.
+- Accessibility and mobile platform compatibility.
+
+Physical devices will be used where available to evaluate camera behavior, inference performance, battery usage, and hardware-specific limitations.
+
+iOS compilation and device testing will depend on access to the necessary Apple development hardware and software.
+
+Supported operating system versions and minimum device requirements will be established through prototype testing.
+
+### 11.1.4 Backend Development
+
+The proposed FastAPI backend will initially be developed and tested within a local development environment.
+
+Backend development will include:
+
+- Local API execution.
+- Authentication and authorization testing.
+- Database communication.
+- Request and response validation.
+- Saved-result management.
+- Account and data deletion.
+- External service integration.
+- Error handling and logging.
+
+Python virtual environments and dependency-management files will be used to isolate backend dependencies and support reproducible development environments.
+
+The backend may be accessed by mobile emulators or authorized physical test devices through appropriately configured development connections.
+
+### 11.1.5 Database Development
+
+PostgreSQL will be evaluated as the application's persistent database.
+
+Database development will include:
+
+- Entity and relationship implementation.
+- Database schema creation.
+- Field and relationship validation.
+- Access-control testing.
+- Authorized record creation, retrieval, modification, and deletion.
+- Database migration management.
+- Backup and recovery testing.
+
+Development and testing databases will use synthetic or appropriately authorized test information.
+
+Sensitive production information will not be copied into development environments without appropriate authorization and safeguards.
+
+### 11.1.6 Model Development Environment
+
+Computer vision and machine-learning models may be developed, trained, and evaluated using local development computers or approved computing environments such as Google Colab.
+
+Model development will include:
+
+- Authorized dataset preparation.
+- Feature extraction and preprocessing.
+- Classification and recommendation model development.
+- Model training and evaluation.
+- Model conversion for compatible inference environments.
+- Model accuracy and performance testing.
+- Model version management.
+
+Only authorized datasets will be used for training and evaluation.
+
+Photographs submitted through normal application use will not automatically be collected or reused for model training.
+
+Approved model artifacts will be integrated into the mobile application or backend according to their designated processing locations.
+
+### 11.1.7 Development Configuration and Collaboration
+
+Development configuration will be maintained to support consistent application setup across team members.
+
+Configuration documentation will include:
+
+- Required software and dependency versions.
+- Mobile SDK requirements.
+- Backend installation and execution procedures.
+- Database configuration.
+- Model dependencies and artifacts.
+- Environment variable requirements.
+- Testing procedures.
+
+Sensitive credentials, authentication tokens, database passwords, and confidential API keys will not be committed to the project repository.
+
+The team will use Git and GitHub to maintain source code, documentation, development tasks, and approved design decisions.
+
+Development setup instructions will be maintained in the project README or associated development documentation.
+
+### Related SRS Requirements
+
+NFR-08, NFR-10, NFR-18, NFR-31, NFR-32, NFR-33, NFR-34, NFR-35.
 
 ## 11.2 Deployment Environment
 
-*Describe where and how the application will run.*
+Personalized Style AI will use a deployment approach that separates the mobile application, backend services, persistent database, and external service integrations.
 
-- Hosting platform: [TBD]
-- Environment variables: [TBD]
-- Database hosting: [TBD]
-- Deployment steps: [TBD]
+The deployment environment will prioritize affordability, security, privacy, reliability, maintainability, and compatibility with the selected architecture.
+
+Because the project currently has no dedicated funding, initial development and testing will primarily occur within local development environments.
+
+A hosted deployment may be established after the core components have been implemented and evaluated.
+
+### 11.2.1 Deployment Components
+
+| Component | Proposed Deployment Location | Status |
+|---|---|---|
+| Flutter Mobile Application | Supported user mobile devices | Selected approach |
+| Image Preprocessing | User's mobile device | Selected approach |
+| Image Analysis Models | User's mobile device | Selected; subject to feasibility |
+| Recommendation Engine | Mobile device, backend, or hybrid | Under evaluation |
+| FastAPI Backend | Local development environment or approved hosting service | Proposed |
+| PostgreSQL Database | Local database or approved managed database service | Proposed |
+| Supabase Auth | Managed authentication service | Proposed |
+| Open-Meteo | External weather service | Proposed for a later development tier |
+| Model Training Environment | Local development computers or approved computing environment | Under evaluation |
+
+Original photographs, raw landmark coordinates, and prohibited intermediate image-analysis data will remain on-device under the current architecture.
+
+Backend and database deployment environments will only process information authorized for their respective responsibilities.
+
+### 11.2.2 Deployment Stages
+
+Deployment will occur incrementally as application components are implemented and verified.
+
+| Stage | Purpose | Environment |
+|---|---|---|
+| Development | Implement and test individual components. | Local computers, emulators, and development databases. |
+| Integration | Verify communication between application components. | Controlled local or shared testing environment. |
+| Prototype | Evaluate core application workflows and technical feasibility. | Physical test devices and approved backend environments. |
+| Capstone Demonstration | Demonstrate completed MVP functionality. | Controlled demonstration environment. |
+| Production | Provide application access to intended users if approved. | Approved mobile distribution and hosted services. |
+
+Progression between deployment stages will depend on the completion of applicable functional, security, privacy, accessibility, performance, and verification requirements.
+
+Public application distribution is not automatically required for completion of the capstone MVP.
+
+### 11.2.3 Mobile Application Deployment
+
+The Flutter mobile application will be compiled into platform-compatible application builds.
+
+During development, the application may be installed on supported emulators and authorized physical devices.
+
+Potential mobile distribution methods include:
+
+- Android application packages for controlled testing.
+- Android development and testing distribution channels.
+- Apple development and testing distribution channels, subject to available resources.
+- Official mobile application stores if public release is approved.
+
+Platform-specific signing, distribution, developer account, and application-store requirements will be evaluated before public deployment.
+
+Mobile application builds will include the approved on-device image-analysis components and model artifacts required for supported functionality.
+
+Application updates will be evaluated for compatibility with existing backend interfaces, model versions, and supported device configurations.
+
+### 11.2.4 Backend and Database Hosting
+
+The proposed FastAPI backend and PostgreSQL database will initially be developed and tested locally.
+
+Hosted deployment alternatives will be evaluated when remote backend access becomes necessary.
+
+| Hosting Alternative | Potential Advantages | Considerations |
+|---|---|---|
+| Local Development Computer | Minimal hosting costs and direct development control. | Limited availability and unsuitable for unrestricted public access. |
+| University-Provided Infrastructure | May provide computing resources within the academic environment. | Availability, authorization, and institutional restrictions must be evaluated. |
+| Free-Tier Cloud Hosting | May support remote testing and prototype deployment with limited costs. | Resource limits, service availability, and usage restrictions must be evaluated. |
+| Managed Database Hosting | Reduces database administration and maintenance responsibilities. | Storage limits, access controls, backup availability, and costs must be evaluated. |
+| Virtual Private Server | Provides greater control over deployment and configuration. | Introduces hosting costs and additional security and maintenance responsibilities. |
+
+A final hosting provider has not been selected.
+
+Hosting selection will consider:
+
+- Available funding.
+- Backend computing requirements.
+- Database storage requirements.
+- Network availability.
+- Secure communication support.
+- Access-control capabilities.
+- Backup and recovery functionality.
+- Data-handling and retention practices.
+- Service reliability.
+- Maintenance requirements.
+
+### 11.2.5 Environment Configuration
+
+Development, testing, and deployed environments will use appropriately separated configuration settings.
+
+Environment variables or approved configuration-management mechanisms will be used for backend and service configuration.
+
+Potential configuration values include:
+
+| Configuration Variable | Purpose |
+|---|---|
+| `APP_ENV` | Identifies the development, testing, or production environment. |
+| `DATABASE_URL` | Provides the authorized database connection configuration. |
+| `SUPABASE_URL` | Identifies the configured authentication service. |
+| `SUPABASE_PUBLISHABLE_KEY` | Provides the client-compatible authentication service configuration. |
+| `SUPABASE_SECRET_KEY` | Supports privileged backend operations where required. |
+| `WEATHER_API_BASE_URL` | Identifies the configured weather service endpoint. |
+| `LOG_LEVEL` | Controls the application logging severity threshold. |
+| `API_REQUEST_TIMEOUT` | Defines applicable backend request timeout behavior. |
+| `SESSION_EXPIRATION` | Defines applicable temporary session expiration behavior. |
+
+Configuration variable names are preliminary and may change during implementation.
+
+Confidential configuration values will be excluded from version control and protected using environment-specific secret-management mechanisms.
+
+Privileged service keys and database credentials will not be included in distributed mobile application builds.
+
+A sanitized configuration template may be maintained within the repository to document required configuration values without exposing actual credentials.
+
+### 11.2.6 Proposed Deployment Procedure
+
+The following procedure represents the anticipated deployment workflow.
+
+1. Verify that the application source code and dependencies are current.
+
+2. Run applicable unit, integration, system, security, and performance tests.
+
+3. Review and approve required model versions and artifacts.
+
+4. Configure the selected deployment environment.
+
+5. Configure authentication and authorized external services.
+
+6. Configure the persistent database and apply approved schema migrations.
+
+7. Deploy the backend services.
+
+8. Verify backend availability, secure communication, and authorization behavior.
+
+9. Configure and build the Flutter mobile application.
+
+10. Install the mobile application on authorized test devices or distribute it through an approved channel.
+
+11. Verify communication between the mobile application, backend, database, and external services.
+
+12. Evaluate complete user workflows, including anonymous access, local image analysis, recommendation generation, optional saving, and data deletion.
+
+13. Document the deployed application, backend, database, and model versions.
+
+Detailed deployment commands and environment-specific procedures will be established after the technology stack and hosting environment are finalized.
+
+### 11.2.7 Deployment Security
+
+Deployment environments will follow the security and privacy controls established in Section 8.
+
+Deployment security measures will include:
+
+- HTTPS/TLS for deployed network communication.
+- Restricted database access.
+- Secure management of authentication and service credentials.
+- Appropriate network and application access controls.
+- Separation of development and production information.
+- Controlled access to administrative functionality.
+- Dependency and vulnerability review.
+- Secure logging and monitoring.
+- Backup and recovery procedures.
+- Verification of on-device image-processing restrictions.
+
+Development-only debugging features will be restricted or disabled in production environments.
+
+Before public distribution, the team will evaluate applicable security, privacy, biometric data-handling, accessibility, and mobile platform requirements.
+
+### 11.2.8 Updates and Recovery
+
+Application and backend updates will be managed through version-controlled release procedures.
+
+Before deploying significant updates, the team will evaluate:
+
+- Compatibility with existing application components.
+- Database schema changes.
+- Model accuracy and inference compatibility.
+- Security and privacy implications.
+- API compatibility.
+- Regression testing results.
+
+Where feasible, previous approved application versions, backend configurations, and compatible model artifacts will be retained to support recovery from unsuccessful deployments.
+
+Database backup, migration recovery, and restoration procedures will account for data-retention and deletion requirements.
+
+Detailed maintenance procedures will be established in Section 11.4.
+
+### Related SRS Requirements
+
+FR-49, FR-50, NFR-02, NFR-03, NFR-04, NFR-08, NFR-09, NFR-10, NFR-18, NFR-20, NFR-21, NFR-29, NFR-30, NFR-31, NFR-32, NFR-33, NFR-34, NFR-35.
 
 ## 11.3 Logging and Monitoring
 
@@ -2461,4 +2788,5 @@ All API specifications and associated documentation will be maintained through t
 | 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations. |
 | 0.7 | 2026-12-06 | Aligned the SDD with SRS Version 1.4. Revised MVP scope, architectural responsibilities, and component communication to reflect on-device image analysis. Selected Flutter and Dart for initial mobile development. Updated proposed backend, database, AI, and computer vision technologies. Expanded backend API design and external service interfaces. Revised security and privacy design to address anonymous sessions, optional result storage, consent management, temporary-data cleanup, authorization, and threat modeling. Expanded the design decision log, technical risk register, pending design decisions, and change-management procedures. Updated Appendices A and C to reference the architecture diagram and UI wireframes. |
 | 0.8 | 2026-12-06 | Updated error handling section |
-| 0.9 | 2026-12-06 | Updated logging and monitoring section and appendix D|
+| 0.8.2 | 2026-12-06 | Updated logging and monitoring section and appendix D|
+| 0.9 | 2026-12-06 | Expanded Sections 11.1 and 11.2 to document development technologies, local development environments, mobile testing, model development, deployment stages, hosting alternatives, environment configuration, deployment security, and recovery procedures. |
