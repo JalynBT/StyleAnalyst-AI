@@ -11,7 +11,7 @@
 
 **Last Updated:** 2026-12-06
 
-**Reference Standard:** ISO/IEC/IEEE 29148:2018\
+**Reference Standard:** ISO/IEC/IEEE 29148:2018
 
 ---
 
@@ -68,7 +68,7 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 | Facial Landmark | A computer-generated coordinate representing a specific location on a face, such as an eye corner, nose tip, or chin. |
 | Facial Geometry | The spatial arrangement and proportions of facial features, which may be estimated using facial landmarks. |
 | On-Device Processing | Processing information locally on the user's device instead of transmitting the raw information to a remote server. |
-| Derived Styling Attributes | Generalized characteristics calculated from facial landmarks, such as face shape, eyelid type, canthal tilt, and eyebrow arch. |
+| Derived Styling Attributes | Generalized styling-related characteristics obtained from image analysis or user-provided information, such as face shape, seasonal color classification, eyelid type, eyebrow characteristics, and body-shape classification. |
 | Data Minimization | Limiting the collection, processing, transmission, and storage of information to what is necessary for the application's functionality. |
 | MediaPipe | A Google AI Edge framework that provides machine-learning solutions, including facial landmark detection. |
 | HIPAA | Health Insurance Portability and Accountability Act, a federal law whose privacy and security requirements apply to covered entities and business associates. |
@@ -76,6 +76,21 @@ The system is intended to offer styling guidance, not medical advice or objectiv
 | FTC Act | Federal Trade Commission Act, particularly Section 5, which prohibits unfair or deceptive acts or practices in or affecting commerce. |
 | App Privacy Details | Apple's required privacy disclosures in App Store Connect describing an application's data collection and usage practices. |
 | Data Safety | Google Play's required disclosure describing an application's data collection, use, sharing, and security practices. |
+| SDD | Software Design Document |
+| RTM | Requirements Traceability Matrix |
+| TBD | To Be Determined |
+| SDK | Software Development Kit |
+| UI | User Interface |
+| WCAG | Web Content Accessibility Guidelines |
+| IEEE | Institute of Electrical and Electronics Engineers |
+| SG | Stretch Goal |
+| Requirements Baseline | A reviewed and approved set of requirements subject to controlled changes. |
+| Verification | Evaluation of whether specified requirements have been satisfied. |
+| Validation | Evaluation of whether requirements or software address intended user needs and project objectives. |
+| Anonymous Session | Temporary application access without requiring a registered user account. |
+| Finalized Analysis Results | Styling-related estimates produced after successful analysis, excluding original photographs and raw landmark data. |
+| Acceptance Criteria | Observable or measurable conditions used to determine whether a requirement has been satisfied. |
+| Data Retention | The duration for which information is maintained before deletion or disposal. |
 
 ### 1.5 Requirement Language
 
