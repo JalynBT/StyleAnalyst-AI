@@ -200,22 +200,105 @@ The high-level architecture diagram is based on the client-server/modular monoli
 
 ## 2.3 Component Communication
 
-This section explains in further detail how the frontend, backend, databases, and external services communicate and share information in order to create personalized styling recommendations. The frontend will serve as the primary interface for users to upload images, enter preferences, request recommendations, and view results.
-The backend will process these requests and coordinate with the appropriate analysis and recommendation components.
-Depending on the user's request, the system may use one or more modules. This can depend on the user's color analysis, facial characteristics, body proportions, and weather information.
+The mobile application, local analysis components, backend modules, database, and external services will communicate through defined interfaces.
 
-**General Workflow**
-1. The user interacts with the frontend by entering information, uploading an image, or requesting a recommendation.
-2. The frontend sends the request and relevant information to the backend.
-3. The backend validates the input and determines which components are needed.
-4. If image analysis is required, the image processing module prepares the image before sending it to the appropriate analysis component.
-5. The analysis components return their results to the backend.
-6. The backend pulls information from the external weather service to be used by the recommendation system.
-7. The backend combines the analysis results with the user's saved profile, preferences, and any relevant context, such as occasion, budget, wardrobe items, or weather.
-8. The recommendation system generates personalized suggestions based on the analysis results, user provided information such as occasion, and weather information.
-9. The backend returns the recommendations to the frontend, where they are displayed to the user.
-10. Users can view and interact with their results as they are displayed.
-11. If implemented, the recommendation and user feedback may be saved to the database for future reference and personalization.
+Communication between local components will occur through application-defined data structures and function interfaces.
+
+Communication between the mobile application and backend will use secure network requests containing only information authorized for the requested operation.
+
+### 2.3.1 Image Analysis Workflow
+
+1. The user selects a supported analysis and provides relevant preferences or measurements.
+
+2. The application displays the applicable analysis notice and obtains affirmative consent.
+
+3. The user captures or selects a photograph when image-based analysis is requested.
+
+4. The mobile application validates the image format, size, quality, and supported framing conditions.
+
+5. The image-processing component prepares the image for the requested analysis.
+
+6. The feature-extraction component identifies relevant visual features.
+
+7. The appropriate analysis components perform personal color, facial, or body-shape analysis locally.
+
+8. The analysis components convert extracted features into generalized styling attributes.
+
+9. The style profile component combines finalized analysis results with relevant user preferences.
+
+10. The application releases temporary photographs, landmarks, and intermediate data when they are no longer required.
+
+11. Finalized results are made available to the recommendation components and user interface.
+
+### 2.3.2 Recommendation Workflow
+
+1. The recommendation component receives available finalized styling attributes and relevant user preferences.
+
+2. The component identifies the supported recommendation categories associated with the user's request.
+
+3. Additional contextual information, such as occasion or weather, is obtained when required and available.
+
+4. The recommendation component applies the selected rules, machine-learning models, or combination of methods.
+
+5. Generated recommendations are associated with relevant explanations and limitations.
+
+6. The application displays the recommendations and available analysis results.
+
+If recommendation generation requires backend processing, the mobile application will transmit only approved derived styling attributes and information necessary to complete the request.
+
+Original photographs and raw image-analysis data will not be included in recommendation requests.
+
+### 2.3.3 Anonymous Access Workflow
+
+Anonymous users will be permitted to complete supported analyses and receive recommendations without creating an account.
+
+Profile inputs, finalized analysis results, and generated recommendations will be retained temporarily for the active application session.
+
+Anonymous requests requiring backend functionality will be associated with a temporary authorized session.
+
+Anonymous analysis results will not be written to persistent saved-result records.
+
+Applicable temporary information will be discarded when the session expires, terminates, or is otherwise no longer required.
+
+### 2.3.4 Authenticated Access Workflow
+
+Authenticated users will be able to access account-related functionality and authorized profile information.
+
+The application will distinguish between authenticated access and authorization to persistently save analysis results.
+
+The Save selection will determine whether finalized analysis results and recommendations are persistently retained.
+
+| Access Type | Save Selection | Result Handling |
+|---|---|---|
+| Anonymous | Not available | Results remain temporary during the active session. |
+| Authenticated | Disabled | Results remain temporary during the active session. |
+| Authenticated | Enabled | Approved finalized results may be stored in association with the authorized account. |
+
+When a user selects Save, the backend will verify authentication, authorization, and the requested data before creating a persistent record.
+
+The application will communicate whether the save operation succeeds or fails.
+
+The user's account identifier will be determined from the authenticated session rather than trusting an account identifier supplied by the client.
+
+### 2.3.5 External Service Communication
+
+External service requests will be initiated only when required for authorized application functionality.
+
+The backend will manage applicable service credentials and external communication.
+
+For weather-aware recommendations, only relevant location and forecast request information will be provided to the selected weather service.
+
+External service failures will be handled without unnecessarily preventing unrelated application functionality.
+
+### 2.3.6 Component Communication Constraints
+
+- Original photographs and raw landmark coordinates will remain on the mobile device.
+- Temporary analysis information will not be included in backend requests.
+- Backend communication containing sensitive information will use encrypted connections.
+- Persistent database operations will require appropriate authorization.
+- Component interfaces will validate received information before processing it.
+- Error responses will not expose sensitive personal information or internal implementation details.
+- Data shared between components will be limited to information necessary for their responsibilities.
 
 ## 2.4 Architectural Constraints
 
