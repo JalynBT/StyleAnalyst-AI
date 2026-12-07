@@ -172,7 +172,6 @@ The requirements engineering process will emphasize:
 
 The project will also consider applicable security, accessibility, privacy, regulatory, and mobile platform requirements identified throughout this document and its references in Section 7.
 
-This SRS is intended to align with relevant requirements engineering guidance. Formal conformance with ISO/IEC/IEEE 29148:2018 has not yet been established.
 ---
 
 ## 2. Overall Description
