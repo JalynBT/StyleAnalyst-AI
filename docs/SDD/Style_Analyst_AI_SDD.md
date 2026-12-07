@@ -4,7 +4,7 @@
 
 | Document Information | Details |
 |---|---|
-| Document Version | 0.7 |
+| Document Version | 1.0 |
 | Status | Draft for Capstone Review |
 | Project Name | Personalized Style AI |
 | Course | Senior Software Engineering Capstone (SWEG) |
@@ -1985,8 +1985,6 @@ Data deletion will be tested to verify that users have the options to delete the
 
 ## 10.5 Acceptance Criteria
 
-*Link each requirement in the SRS to a test or other verification method.*
-
 | SRS Requirement | Test/Verification | Expected Result |
 |---|---|---|
 | FR-01 | Use app without signing in | User can use app anonymously |
@@ -1997,7 +1995,7 @@ Data deletion will be tested to verify that users have the options to delete the
 | FR-06 | Upload face and full body images | Face and body features are correctly identified |
 | FR-07 | Upload face image | Facial features are correctly identified |
 | FR-08 | Complete analysis and request hair style recommendations | Hair recommendations are provided using analysis results |
-| FR-09-FR10 | Complete analysis and request eyelash or eyebrow recommendations  | Eyelash and eyebrow recommendations are provided |
+| FR-09-FR10 | Complete analysis and request eyelash or eyebrow recommendations | Eyelash and eyebrow recommendations are provided |
 | FR-11 | Request eyewear recommendations | Eyewear recommendations are provided |
 | FR-12 | Upload an acceptable face image | App can perform a successful color analysis using the image |
 | FR-13 | Upload several images of the the faces of different people | App can successfully perform seasonal color classification |
@@ -2037,36 +2035,36 @@ Data deletion will be tested to verify that users have the options to delete the
 | NFR-03 | Attempt cross-user data access | Access is denied |
 | NFR-04 | Request deletion of an account and associated personal information | Authorized deletion requests remove applicable persistent information according to documented retention and deletion requirements. |
 | NFR-05 | Submit images with different quality levels and compare confidence of analysis | Unreliable or uncertain classifications are communicated as estimates rather than guaranteed facts. |
-| NFR-06 |  | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
-| NFR-07 |  | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
-| NFR-08 |  | Local analysis and recommendation processing times are measured against approved targets under documented device, input, network, and workload conditions. |
-| NFR-09 |  | External service failures produce appropriate messages or supported fallback behavior without unnecessarily preventing unrelated functionality. |
-| NFR-10 |  | The system supports the approved concurrent-user workload and associated resource requirements. |
-| NFR-11 |  | Supported mobile screen sizes, resolutions, orientations, and display settings provide usable interfaces without loss of essential functionality. |
-| NFR-12 |  | Applicable text contrast, non-text contrast, color-independent communication, descriptive color labels, and text-resizing requirements are verified. |
-| NFR-13 |  | Interface text and recommendations use clear, respectful, understandable, and inclusive language. |
-| NFR-14 |  | Representative evaluation cases assess recommendation inclusion across varied appearances, body sizes, proportions, gender presentations, and personal preferences. |
-| NFR-15 |  | The application does not produce numerical attractiveness scores or rank personal worth based on appearance. |
-| NFR-16 |  | Supported recommendations identify the main available factors that influenced their generation. |
-| NFR-17 | | Users can express preferences that differ from conventional styling guidance. |
-| NFR-18 |  | Network traffic and application behavior are inspected to verify that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted off-device. |
-| NFR-19 |  | Analysis notices are displayed before applicable image analysis, affirmative consent is required, and operating system camera permissions are handled separately. |
-| NFR-20 |  | Device storage, caches, logs, and application behavior are evaluated to verify that temporary image-analysis data is discarded following successful, failed, cancelled, and abandoned analyses. |
-| NFR-21 |  | Applicable platform privacy disclosures, permissions, account-deletion mechanisms, and data-handling practices are verified. |
-| NFR-22 |  | Applicable biometric privacy requirements are evaluated against the current on-device processing workflow, with qualified legal review obtained before public release. |
-| NFR-23 |  | Statements about local processing, information transmission, accuracy, storage, and deletion accurately reflect application behavior. |
-| NFR-24 |  | Children's privacy applicability is evaluated and applicable obligations are addressed before public release. |
-| NFR-25 |  | Health information privacy, breach notification, and other identified regulatory applicability are evaluated and documented. |
-| NFR-26 |  | Supported screen readers and assistive technologies can identify and navigate essential application content and controls. |
-| NFR-27 |  | Touch-target dimensions, spacing, alternative interactions, and supported motor-accessibility controls satisfy approved criteria. |
-| NFR-28 |  | Clothing recommendations consider varied body sizes, respect user preferences, and avoid body-shaming language. |
-| NFR-29 |  | Approved derived styling attributes, authentication information, recommendations, and other sensitive information are transmitted through approved encrypted connections. |
-| NFR-30 |  | Temporary device-side analysis data and applicable backend session data are removed according to approved retention and cleanup requirements. |
-| NFR-31 |  | Application logs do not contain prohibited personal information, original photographs, raw landmarks, passwords, or authentication secrets. |
-| NFR-32 |  | Approved mobile processing, memory, image-size, backend request, and resource limits are evaluated and enforced. |
-| NFR-33 |  | Component responsibilities, interfaces, and version-controlled project changes are documented. |
-| NFR-34 |  | The application operates on supported mobile devices and operating system versions. |
-| NFR-35 |  | Selected analysis and recommendation models are evaluated against approved quality criteria, with documented limitations, authorized datasets, and evaluation results. |
+| NFR-06 | [TBD] | Supported image-quality problems produce understandable feedback and appropriate corrective instructions. |
+| NFR-07 | [TBD] | Recommendations consistently consider relevant available analysis results, preferences, and contextual information. |
+| NFR-08 | [TBD] | Local analysis and recommendation processing times are measured against approved targets under documented device, input, network, and workload conditions. |
+| NFR-09 | [TBD] | External service failures produce appropriate messages or supported fallback behavior without unnecessarily preventing unrelated functionality. |
+| NFR-10 | [TBD] | The system supports the approved concurrent-user workload and associated resource requirements. |
+| NFR-11 | [TBD] | Supported mobile screen sizes, resolutions, orientations, and display settings provide usable interfaces without loss of essential functionality. |
+| NFR-12 | [TBD] | Applicable text contrast, non-text contrast, color-independent communication, descriptive color labels, and text-resizing requirements are verified. |
+| NFR-13 | [TBD] | Interface text and recommendations use clear, respectful, understandable, and inclusive language. |
+| NFR-14 | [TBD] | Representative evaluation cases assess recommendation inclusion across varied appearances, body sizes, proportions, gender presentations, and personal preferences. |
+| NFR-15 | [TBD] | The application does not produce numerical attractiveness scores or rank personal worth based on appearance. |
+| NFR-16 | [TBD] | Supported recommendations identify the main available factors that influenced their generation. |
+| NFR-17 | [TBD] | Users can express preferences that differ from conventional styling guidance. |
+| NFR-18 | [TBD] | Network traffic and application behavior are inspected to verify that original photographs, raw landmarks, and prohibited intermediate image data are not transmitted off-device. |
+| NFR-19 | [TBD] | Analysis notices are displayed before applicable image analysis, affirmative consent is required, and operating system camera permissions are handled separately. |
+| NFR-20 | [TBD] | Device storage, caches, logs, and application behavior are evaluated to verify that temporary image-analysis data is discarded following successful, failed, cancelled, and abandoned analyses. |
+| NFR-21 | [TBD] | Applicable platform privacy disclosures, permissions, account-deletion mechanisms, and data-handling practices are verified. |
+| NFR-22 | [TBD] | Applicable biometric privacy requirements are evaluated against the current on-device processing workflow, with qualified legal review obtained before public release. |
+| NFR-23 | [TBD] | Statements about local processing, information transmission, accuracy, storage, and deletion accurately reflect application behavior. |
+| NFR-24 | [TBD] | Children's privacy applicability is evaluated and applicable obligations are addressed before public release. |
+| NFR-25 | [TBD] | Health information privacy, breach notification, and other identified regulatory applicability are evaluated and documented. |
+| NFR-26 | [TBD] | Supported screen readers and assistive technologies can identify and navigate essential application content and controls. |
+| NFR-27 | [TBD] | Touch-target dimensions, spacing, alternative interactions, and supported motor-accessibility controls satisfy approved criteria. |
+| NFR-28 | [TBD] | Clothing recommendations consider varied body sizes, respect user preferences, and avoid body-shaming language. |
+| NFR-29 | [TBD] | Approved derived styling attributes, authentication information, recommendations, and other sensitive information are transmitted through approved encrypted connections. |
+| NFR-30 | [TBD] | Temporary device-side analysis data and applicable backend session data are removed according to approved retention and cleanup requirements. |
+| NFR-31 | [TBD] | Application logs do not contain prohibited personal information, original photographs, raw landmarks, passwords, or authentication secrets. |
+| NFR-32 | [TBD] | Approved mobile processing, memory, image-size, backend request, and resource limits are evaluated and enforced. |
+| NFR-33 | [TBD] | Component responsibilities, interfaces, and version-controlled project changes are documented. |
+| NFR-34 | [TBD] | The application operates on supported mobile devices and operating system versions. |
+| NFR-35 | [TBD] | Selected analysis and recommendation models are evaluated against approved quality criteria, with documented limitations, authorized datasets, and evaluation results. |
 
 ---
 
@@ -2858,3 +2856,4 @@ All API specifications and associated documentation will be maintained through t
 | 0.8 | 2026-12-06 | Updated error handling section |
 | 0.8.2 | 2026-12-06 | Updated logging and monitoring section and appendix D|
 | 0.9 | 2026-12-06 | Expanded Sections 11.1 and 11.2 to document development technologies, local development environments, mobile testing, model development, deployment stages, hosting alternatives, environment configuration, deployment security, and recovery procedures. |
+|1.0 | 2026-12-06 | Finished version of SDD|
