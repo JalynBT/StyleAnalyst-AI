@@ -1857,7 +1857,15 @@ Data deletion will be tested to verify that users have the options to delete the
 
 ## 11.4 Maintenance
 
-*Describe how dependencies, models, recommendation rules, and external API integrations will be maintained.*
+The development team will be responsible for the maintenance of the application, focusing on app dependencies, AI model, recommendation rules, and API integrations. User feedback may also be used to bring light to any issues that need to be fixed or any poor design choices that need to be reconsidered. 
+
+App dependencies used by the backend and databases along with external services such as the weather and authentication services will be constantly monitored to ensure that they work as intended. App dependency may be faced with occasional updates or rebranding/renaming which should all be taken note of. 
+
+The AI model too is something that will need to be closely monitored and updated or replaced when necessary. The model may grow obsolete and become replaceable by another model that is better suite for performing the tasks needed for the app.
+
+Recommendation rules will likely change as time goes on and style and fashion trends change. The same styles and appearances that are in the picture now may be a thing of the past 10 years from now. This is why it is important to keep the rules for the style recommendation maintained and up-to-date.
+
+API integrations will need to be maintained on the backend to ensure the modules remain properly functioning. Image processing, user authentication, color analysis, facial analysis, body analysis, and recommendations all need to the maintained or replaced with better tools for the job for the core functionality of the app.
 
 ---
 
