@@ -2036,8 +2036,6 @@ The architecture diagram will be maintained alongside the SDD and updated as arc
 
 ## Appendix C — UI Wireframes
 
-## Appendix C — UI Wireframes
-
 The following wireframes illustrate the proposed mobile application interface for the Minimum Viable Product (MVP). Screen functionality and navigation are described in Section 6.1.
 
 ### C.1 Welcome and Access Selection Screen
