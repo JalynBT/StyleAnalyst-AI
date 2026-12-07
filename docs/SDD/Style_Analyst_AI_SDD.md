@@ -756,7 +756,7 @@ Each recommendation should be associated with the user who requested it and cont
 - Only relevant information should be included for each recommendation category. For example, makeup recommendations may use color and facial analysis data, while outfit recommendations may use color, body proportions, occasion, weather, and clothing preferences.
 - Optional information should not be required if the user has not provided it.
 - If implemented, saved recommendations and feedback may be used to improve future recommendations and better match the user's preferences.
-- - Recommendations should be stored in a format that allows them to be retrieved, updated, or deleted as appropriate.
+- Recommendations should be stored in a format that allows them to be retrieved, updated, or deleted as appropriate.
 
 ---
 
