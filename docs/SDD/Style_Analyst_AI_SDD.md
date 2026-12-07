@@ -51,32 +51,54 @@ The goal of Personalized Style AI is to bring multiple aspects of personal styli
 
 ## 1.3 Scope
 
+The design of Personalized Style AI will follow the functional and nonfunctional requirements established in the Software Requirements Specification (SRS).
+
+Development will be organized according to the four development tiers defined in the SRS, with initial development focusing on the Minimum Viable Product (MVP).
+
 ### Included in the MVP
-- User account creation, login, and profile preferences.
-- Uploading photos for supported analysis.
-- Personal color analysis and personalized color recommendations.
-- Basic facial characteristic analysis.
-- Hair color and hairstyle recommendations.
-- Makeup recommendations based on color analysis and preferences.
-- Body styling recommendations based on body shape or provided measurements.
-- Clothing recommendations based on color, style preferences, and body styling information.
-- Basic outfit recommendations.
-- A way to view and understand recommendation results.
+
+- Anonymous access and optional account creation.
+- User authentication and profile management.
+- Image capture, selection, validation, and preprocessing.
+- On-device image analysis under the current processing architecture.
+- Personal color analysis and seasonal palette classification.
+- Personalized color palette and jewelry metal recommendations.
+- Body-shape analysis using photographs or supported measurements.
+- Clothing and color-based styling recommendations.
+- A unified style profile containing available analysis results and preferences.
+- Optional storage of finalized results for authenticated users.
+- Analysis consent, progress reporting, retry, and cancellation.
+- Account and personal-data management.
+- Applicable security, privacy, accessibility, and reliability functionality.
 
 ### Future Enhancements
-- Conversational AI styling assistant.
-- Digital wardrobe containing users' own clothing.
-- Advanced outfit generation using wardrobe items.
-- Weather-based outfit recommendations.
-- Occasion-specific styling.
-- Saving favorite outfits and recommendations.
-- Learning from user feedback over time.
-- Advanced facial/body analysis capabilities.
-- Shopping/product recommendations or integration with retailers.
+
+Additional functionality may be introduced as higher-priority requirements are completed and verified.
+
+Potential enhancements include:
+
+- Detailed facial characteristic analysis.
+- Hair and hairstyle recommendations.
+- Eyebrow and eyelash recommendations.
+- Personalized makeup recommendations.
+- Eyewear recommendations.
+- Advanced clothing and outfit recommendations.
+- Occasion-aware and weather-aware styling.
+- Natural-language styling assistant.
+- Digital wardrobe and clothing catalog functionality.
+- Recommendation history and individually saved styles.
+- Preference adaptation using user feedback.
+- Virtual styling previews and image generation.
+
+The SRS shall serve as the authoritative source for requirement priorities and committed release scope.
+
+Components necessary to support MVP requirements may be developed before the complete features associated with later development tiers.
+
+The design may evolve based on technical feasibility, model performance, mobile device compatibility, available computing resources, and approved requirements changes.
 
 ## 1.4 References
 
-- Software Requirements Specification (SRS): `SRS.md`
+- Software Requirements Specification (SRS), Version 1.4: `Style_Analyst_AI_SRS.md`
 - Project README: `README.md`
 - Senior Software Engineering Capstone course guidelines and project requirements
 
@@ -98,6 +120,62 @@ The goal of Personalized Style AI is to bring multiple aspects of personal styli
 
 - [Google MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) — Technical documentation for detecting facial landmarks and related facial features using on-device image processing.
 - [Google MediaPipe Tasks Privacy Notice](https://developers.google.com/edge/mediapipe/solutions/privacy) — Describes MediaPipe's handling of input data and its collection of performance and usage metrics.
+
+## 1.5 Definitions and Acronyms
+
+| Term | Definition |
+|---|---|
+| SRS | Software Requirements Specification |
+| SDD | Software Design Document |
+| MVP | Minimum Viable Product |
+| AI | Artificial Intelligence |
+| ML | Machine Learning |
+| CV | Computer Vision |
+| API | Application Programming Interface |
+| SDK | Software Development Kit |
+| UI | User Interface |
+| DBMS | Database Management System |
+| ERD | Entity-Relationship Diagram |
+| REST | Representational State Transfer |
+| JSON | JavaScript Object Notation |
+| HTTPS | Hypertext Transfer Protocol Secure |
+| TLS | Transport Layer Security |
+| RTM | Requirements Traceability Matrix |
+| Client | The mobile application installed on the user's device. |
+| Backend | Application services responsible for authorized data management and other server-side functionality. |
+| Modular Monolith | An application organized into distinct functional modules within a unified backend codebase and deployment. |
+| On-Device Processing | Processing performed locally on the user's device rather than transmitting raw inputs to a remote server. |
+| Inference | Using a trained model to generate predictions or classifications from new inputs. |
+| Derived Styling Attributes | Generalized styling characteristics produced from analysis or user-provided information. |
+| Temporary Analysis Data | Photographs, landmarks, intermediate features, and other information retained only as needed for analysis. |
+| Persistent Data | Authorized information retained beyond the current application session. |
+| Authentication | Verification of a user's identity or account credentials. |
+| Authorization | Verification that a user or application component has permission to perform a requested operation. |
+| TBD | To Be Determined |
+
+Additional styling, privacy, and requirements-related terminology is defined in the SRS.
+
+## 1.6 Stakeholders and Design Concerns
+
+The design of Personalized Style AI shall consider the needs of its intended users, development team, testers, maintainers, and academic reviewers.
+
+| Stakeholder | Primary Design Concerns |
+|---|---|
+| Application Users | Usability, accessibility, privacy, recommendation relevance, and processing performance. |
+| Development Team | Modular architecture, implementation feasibility, maintainability, component integration, and available resources. |
+| Testers | Verifiable behavior, predictable interfaces, reproducible evaluation procedures, and requirements traceability. |
+| Maintainers | Documentation, dependency management, model updates, troubleshooting, and secure operation. |
+| Capstone Reviewers | Requirements satisfaction, design justification, technical feasibility, project scope, and development progress. |
+
+The software design shall address the following primary concerns:
+
+- Separation of application responsibilities.
+- Protection of sensitive personal and potentially biometric information.
+- Compatibility with supported mobile devices.
+- Reliable and accessible application functionality.
+- Maintainability and testability.
+- Accuracy and transparency of analysis and recommendations.
+- Development feasibility within the capstone schedule and available funding.
 
 ---
 
