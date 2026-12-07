@@ -1726,17 +1726,187 @@ Threats and mitigation strategies will be reviewed as the architecture and techn
 
 # 9. Error Handling
 
-Document expected errors and the system’s response.
+Personalized Style AI will implement consistent error-handling procedures across the mobile application, on-device analysis components, backend services, database, and external service integrations.
 
-| Error Scenario | Expected Behavior |
+Error handling will prioritize application reliability, user understanding, accessibility, security, privacy, and recovery from unsuccessful operations.
+
+## 9.1 Error Handling Approach
+
+Errors will be handled by the component responsible for the affected operation and communicated to other components through defined interfaces when necessary.
+
+The application will:
+
+- Validate user input before processing.
+- Detect and handle expected processing failures.
+- Provide clear, understandable, and accessible error messages.
+- Provide corrective instructions when the cause of an error can be identified.
+- Allow users to retry or cancel unsuccessful operations where appropriate.
+- Preserve unaffected application functionality.
+- Avoid presenting incomplete or unreliable analysis results as finalized results.
+- Prevent disclosure of sensitive information and internal implementation details.
+- Release temporary data and processing resources when they are no longer required.
+
+The Flutter application will present user-facing error messages, while local analysis components and backend services will provide structured error information.
+
+Backend API errors will follow the response conventions established in Section 6.2.5.
+
+## 9.2 Error Scenarios and Responses
+
+### 9.2.1 User Input and Image Analysis Errors
+
+| Error Scenario | Expected System Response |
 |---|---|
-| Unsupported image type | Explain supported formats |
-| Poor image quality | Explain the issue and request another image |
-| Missing measurements | Request measurements or offer another input method |
-| Weather API unavailable | Explain that weather data is unavailable |
-| AI service failure | Display a useful message and avoid inventing results |
-| Database error | Handle the failure without exposing sensitive details |
-| Unauthorized access | Deny access to private information |
+| Unsupported image format | Reject the image and identify supported formats. |
+| Image exceeds supported file size | Reject the image or offer an appropriate resizing option. |
+| Corrupted or unreadable image | Inform the user and request another photograph. |
+| Insufficient lighting | Explain the image-quality issue and provide corrective guidance. |
+| Blurry or obstructed image | Request a clearer or unobstructed photograph. |
+| Incorrect facial or body positioning | Provide positioning instructions and allow another attempt. |
+| Multiple faces detected | Request a photograph containing only the intended individual. |
+| Missing required measurements | Identify missing information or offer an alternative input method. |
+| Invalid measurements | Identify invalid values and allow the user to correct them. |
+| Camera permission denied | Explain the permission requirement and offer existing photo selection where available. |
+| Analysis consent declined | Prevent image analysis while preserving unrelated functionality. |
+| Unsupported device capabilities | Explain the limitation and provide alternative input methods where available. |
+| Insufficient memory or processing resources | Safely terminate the affected operation and release unnecessary resources. |
+| Analysis timeout | Notify the user and provide retry or cancellation options. |
+| Model inference failure | Prevent invalid results from being finalized and provide appropriate recovery options. |
+| Uncertain classification | Communicate uncertainty and offer another analysis attempt or supported alternative input. |
+| Analysis cancelled | Terminate the affected operation and perform applicable temporary-data cleanup. |
+
+### 9.2.2 Authentication and Data Management Errors
+
+| Error Scenario | Expected System Response |
+|---|---|
+| Invalid login credentials | Display an appropriate authentication error without exposing sensitive account information. |
+| Authentication service unavailable | Explain temporary unavailability and preserve supported anonymous functionality. |
+| Expired authenticated session | Require session renewal or sign-in before protected operations continue. |
+| Expired anonymous session | Terminate access to the expired session and discard applicable temporary information. |
+| Unauthorized data access | Reject the request without exposing protected information. |
+| Database connection failure | Communicate temporary service unavailability without exposing database details. |
+| Save operation unsuccessful | Inform the user that the results were not saved and provide an appropriate retry option. |
+| Profile update unsuccessful | Inform the user and prevent incomplete or invalid persistent updates. |
+| Data deletion unsuccessful | Communicate the deletion status and provide an appropriate recovery procedure. |
+| Requested record unavailable | Inform the authorized user that the requested information is unavailable. |
+
+### 9.2.3 Network and External Service Errors
+
+| Error Scenario | Expected System Response |
+|---|---|
+| Network connection unavailable | Preserve supported on-device functionality and identify unavailable backend-dependent features. |
+| Backend request timeout | Inform the user and allow an appropriate retry. |
+| Backend service unavailable | Communicate temporary unavailability without unnecessarily interrupting local analysis. |
+| Invalid API response | Reject the invalid response and prevent unreliable information from being displayed. |
+| API request limit exceeded | Inform the user and restrict repeated requests according to the applicable rate limit. |
+| Weather service unavailable | Continue generating recommendations without weather information where practical. |
+| Location cannot be resolved | Request clarification or allow the user to select another location. |
+| Requested forecast unavailable | Explain that weather information is unavailable for the requested date or time. |
+| External recommendation service failure | Use an approved fallback method where available or communicate the limitation. |
+
+External service error handling will apply when the corresponding integrations are implemented.
+
+### 9.2.4 Recommendation Errors
+
+| Error Scenario | Expected System Response |
+|---|---|
+| Insufficient analysis information | Request necessary information or generate supported recommendations using available attributes. |
+| Conflicting user preferences | Request clarification or provide appropriate alternatives. |
+| Unsupported recommendation category | Explain that the requested functionality is unavailable. |
+| No suitable recommendations generated | Communicate the limitation and provide alternative suggestions where supported. |
+| Low-confidence recommendation | Communicate relevant uncertainty and limitations. |
+| Recommendation generation failure | Prevent unsupported suggestions from being presented as valid results and provide recovery options. |
+
+## 9.3 Error Recovery and Resource Cleanup
+
+### 9.3.1 Retry and Cancellation
+
+The application will provide recovery options appropriate to the unsuccessful operation.
+
+Available recovery options may include:
+
+- Correcting invalid input.
+- Replacing or retaking a photograph.
+- Retrying an analysis.
+- Retrying a backend request.
+- Selecting an alternative input method.
+- Cancelling the current operation.
+- Returning to the Home Screen.
+
+Automatic retries may be used for temporary network or external service failures when repeating the request is safe.
+
+Retry attempts will be limited to avoid excessive resource consumption and unnecessary service requests.
+
+Operations involving persistent storage or data deletion will be designed to prevent unintended duplicate records or repeated side effects during retries.
+
+### 9.3.2 Temporary Data Cleanup
+
+Temporary data and processing resources will be released when an operation completes, fails, is cancelled, or is abandoned.
+
+Cleanup procedures will address:
+
+- Temporary photographs.
+- Intermediate image-processing data.
+- Raw facial and body landmark coordinates.
+- Temporary model inputs and outputs.
+- Unnecessary application-managed files.
+- Expired session information.
+- Associated memory and processing resources.
+
+Temporary photographs may remain available for an explicitly requested retry when necessary and permitted by the approved retention policy.
+
+Original photographs, raw landmarks, and prohibited intermediate analysis information will remain on-device under the current processing architecture.
+
+Cleanup operations will not delete original photographs from the user's personal photo library solely because they were selected for analysis.
+
+### 9.3.3 Application State Recovery
+
+The application will maintain a consistent state following unsuccessful operations.
+
+If an operation fails:
+
+- Previously completed valid results will not be unintentionally overwritten.
+- Incomplete analysis results will not be presented as finalized results.
+- Failed storage operations will not be reported as successful.
+- Unauthorized or incomplete database updates will be prevented.
+- Unaffected application components will remain available where practical.
+
+Interrupted operations and abandoned temporary data will be addressed when the application resumes or restarts.
+
+## 9.4 Error Logging
+
+Application components will record appropriate error information to support troubleshooting, maintenance, performance evaluation, and security monitoring.
+
+Error records may include:
+
+- Date and time of the error.
+- Affected application component.
+- Error category or identifier.
+- Severity level.
+- Operation status.
+- Non-sensitive diagnostic information.
+- A request or correlation identifier where appropriate.
+
+Error records will not contain:
+
+- Plaintext passwords.
+- Authentication tokens.
+- Confidential API keys.
+- Original user photographs.
+- Raw facial or body landmark coordinates.
+- Unnecessary personal measurements.
+- Unnecessary sensitive personal information.
+
+User-facing error messages will not expose stack traces, database connection information, internal file paths, or confidential implementation details.
+
+Access to diagnostic information will be restricted to authorized personnel and application processes.
+
+Detailed logging and monitoring procedures will be documented in Section 11.3.
+
+Error-handling behavior will be evaluated through the testing procedures established in Section 10.
+
+### Related SRS Requirements
+
+FR-03, FR-04, FR-05, FR-26, FR-35, FR-48, FR-49, FR-50, FR-51, FR-52, FR-53, NFR-03, NFR-05, NFR-06, NFR-09, NFR-13, NFR-18, NFR-19, NFR-20, NFR-26, NFR-30, NFR-31, NFR-32.
 
 ---
 
@@ -2118,3 +2288,4 @@ The wireframes represent preliminary interface designs and may be revised during
 | 0.6 | 2026-12-03 | Updated Section 3. |
 | 0.6.1 | 2026-12-03 | Updated Section 6.1 with MVP wireframe explanations. |
 | 0.7 | 2026-12-06 | Aligned the SDD with SRS Version 1.4. Revised MVP scope, architectural responsibilities, and component communication to reflect on-device image analysis. Selected Flutter and Dart for initial mobile development. Updated proposed backend, database, AI, and computer vision technologies. Expanded backend API design and external service interfaces. Revised security and privacy design to address anonymous sessions, optional result storage, consent management, temporary-data cleanup, authorization, and threat modeling. Expanded the design decision log, technical risk register, pending design decisions, and change-management procedures. Updated Appendices A and C to reference the architecture diagram and UI wireframes. |
+| 0.8 | 2026-12-06 | Updated error handling section |
