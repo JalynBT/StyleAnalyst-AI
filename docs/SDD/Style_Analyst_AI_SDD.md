@@ -414,11 +414,56 @@ Approved architectural changes will be reflected in the SRS, SDD, associated dia
 
 ## 3.1 Frontend
 
-**Selected technology:** [TBD]
+## 3.1 Frontend
 
-**Purpose:** Display analysis results, collect user input, and allow users to interact with the styling assistant.
+**Selected Technology:** Flutter
 
-**Alternatives considered:** [List alternatives]
+**Programming Language:** Dart
+
+**Selection Status:** Selected for initial development; subject to feasibility evaluation.
+
+Flutter will be used to develop the mobile application and provide a consistent user interface across supported mobile platforms.
+
+The frontend will be responsible for:
+
+- User interface and navigation.
+- Account access and profile management.
+- Camera access and photograph selection.
+- Local image validation and preprocessing.
+- Integration with on-device computer vision and machine-learning components.
+- Analysis progress, retry, and cancellation.
+- Displaying analysis results and styling recommendations.
+- Secure communication with backend services.
+- Accessibility and mobile device compatibility.
+
+### Selection Rationale
+
+Flutter was selected for the following reasons:
+
+- Free and open-source framework.
+- Support for Android and iOS development using a shared codebase.
+- Reduced development and maintenance effort compared to separate native applications.
+- Customizable user interface components.
+- Support for mobile accessibility features.
+- Integration with native platform functionality through plugins and platform channels.
+- Compatibility with REST APIs and backend application services.
+- Support for asynchronous operations.
+
+### Technical Considerations
+
+The team will evaluate Flutter's compatibility with the selected image-processing libraries, computer vision models, and on-device inference technologies.
+
+Native platform integrations may be necessary if required analysis functionality is not directly supported through existing Flutter packages.
+
+### Alternatives Considered
+
+| Technology | Reason Not Currently Selected |
+|---|---|
+| React Native | Remains a viable alternative, but Flutter is currently preferred for cross-platform development and interface customization. |
+| Native Android Development | Would require additional development effort to support iOS. |
+| Native iOS Development | Would require additional development effort to support Android. |
+
+Flutter represents the team's current frontend technology selection. This decision may be reconsidered if prototype development identifies significant compatibility, performance, or implementation limitations.
 
 ## 3.2 Backend
 
