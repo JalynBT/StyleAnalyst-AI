@@ -668,18 +668,13 @@ The system shall present recommended colors and may identify colors that are les
 
 #### FR-15 — Color-Based Recommendations
 
-The system shall use the user's estimated personal color palette when generating relevant styling recommendations.
-
-The MVP shall support color-based clothing and general styling recommendations.
-
-Color-based hair, makeup, outfit, and other recommendation categories shall be supported when their associated functional requirements are implemented.
-
-The system shall consider user preferences when generating color-based recommendations.
+The system shall use the user's estimated or manually selected palette when generating color-based recommendations. The MVP shall support clothing and general styling suggestions. Hair, makeup and outfit suggestions shall become available according to their assigned development tiers. Recommendations shall respect the user's stated preferences and enabled categories.
 
 ### 3.5 Makeup Recommendations
 
 #### FR-16 — Personalized Makeup Recommendations
-The system shall provide optional makeup recommendations based on the user's estimated color palette, stated preferences, and relevant facial characteristics. Users shall be able to skip makeup recommendations.
+
+The system shall provide makeup suggestions only for categories the user selects. Suggestions shall consider the estimated or manually selected palette, the user's desired look or intensity, and supported facial characteristics relevant to the request. Occasion shall be considered when provided. Budget shall apply when priced products are suggested. Users shall be able to skip makeup entirely.
 
 #### FR-17 — Foundation and Concealer Color Guidance
 The system should provide general foundation and concealer shade guidance based on available image analysis and user-provided information. The system shall communicate that photographs may not reliably determine an exact commercial product shade, especially when lighting or camera processing affects color.
@@ -768,20 +763,18 @@ The system shall consider available weather information when generating outfit r
 ### 3.9 Conversational Assistant and Explanations
 
 #### FR-36 — Natural-Language Style Assistant
-The system shall allow users to request styling recommendations using natural language, such as asking what to wear to an event or which hair or makeup colors may suit their preferences.
+
+If the team implements the Tier 4 conversational assistant, users shall be able to request styling advice in natural language, such as asking what to wear to an interview. The core photo-to-recommendation workflow shall be usable without the assistant.
 
 #### FR-37 — Follow-Up Questions
-When required information is missing or ambiguous, the system should ask a relevant follow-up question rather than making an unsupported assumption.
+
+If the Tier 4 conversational assistant is implemented, it should ask a relevant follow-up question when missing information would materially change its answer. For example, it may ask whether an event is indoors or outdoors before suggesting an outer layer.
 
 #### FR-38 — Recommendation Explanations
 
-The system shall provide explanations describing how relevant analysis results, personal preferences, and contextual information contributed to a styling recommendation.
+The MVP shall provide basic transparency under NFR-16. The system shall identify whether the palette was estimated from a photo or selected by the user. When an image cannot support a reliable estimate, the app shall explain the issue and offer a retake or a supported manual option.
 
-Explanations shall use understandable language and identify applicable limitations.
-
-Basic recommendation transparency required by NFR-16 shall be provided within the MVP.
-
-Additional detailed recommendation explanations may be introduced as part of enhanced personalization functionality.
+Tier 2 explanations shall identify the factors that actually influenced a suggestion. For example, the system may explain that it suggested a rain jacket because rain was forecast for the selected location and time. It shall mention weather or occasion only when that information contributed to the result.
 
 ### 3.10 Clothing Catalog and Outfits
 
