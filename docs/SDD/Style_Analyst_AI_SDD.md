@@ -183,13 +183,79 @@ The software design shall address the following primary concerns:
 
 ## 2.1 Architectural Approach
 
-Style Analyst AI will use a client-server architecture with a modular monolithic backend. 
+Personalized Style AI will use a client-server architecture with a modular monolithic backend and on-device image-analysis components.
 
-The client-server architecture will separate the mobile user interface from backend processing and data management, while the modular structure will organize backend functionality into components responsible for specific application features.
-The mobile application will provide the user interface for account management, profile customization, image capture and uploads, requesting recommendations, and viewing results. The backend will handle application logic, coordinate analysis and recommendation components, manage communication with external services, and interact with the database.
+The client-server architecture separates the mobile application from backend application services and persistent data management. The modular design organizes functionality into components with defined responsibilities and interfaces.
 
-The backend will be organized into modules based on their responsibilities, including image processing, facial analysis, personal color analysis, hair and makeup recommendations, body analysis, clothing recommendations, outfit generation, and weather integration. These modules will be designed to work together and share relevant information when generating personalized recommendations.
-This architecture will allow team members to develop and test individual components while maintaining a unified application. It will also reduce the complexity of deploying and maintaining multiple independent services, making it appropriate for the project's development timeline and available resources. The application will prioritize free and open-source technologies and support local development and testing to minimize project costs.
+### Mobile Application
+
+The mobile application will provide the user interface and coordinate interactions between users, local analysis components, and backend services.
+
+The mobile application will be responsible for:
+
+- User navigation and application interactions.
+- Account access and profile management interfaces.
+- Image capture and selection.
+- Analysis notices and consent collection.
+- Image validation and preprocessing.
+- On-device visual feature extraction.
+- On-device personal color analysis.
+- On-device facial characteristic analysis.
+- On-device body-shape analysis.
+- Temporary analysis-data management.
+- Analysis progress, retry, and cancellation.
+- Displaying styling results and recommendations.
+
+Original photographs, raw landmark coordinates, and prohibited intermediate image-analysis data will remain on the user's device under the current processing architecture.
+
+### Modular Monolithic Backend
+
+The backend will organize server-side functionality into modules within a unified application codebase.
+
+The backend will support:
+
+- Authentication integration.
+- Authorization and session management.
+- User profile management.
+- Authorized persistent data storage and retrieval.
+- Saved analysis and recommendation management.
+- Account and personal-data deletion.
+- External service integration.
+- Server-side recommendation generation, if selected.
+
+Recommendation generation may occur on the mobile device, through backend modules, or through a combination of both approaches.
+
+The final recommendation-processing location will be determined through feasibility, performance, privacy, and compatibility evaluation.
+
+### Database
+
+The database will provide persistent storage for authorized account information, profile preferences, and intentionally saved styling results.
+
+Original photographs, raw facial or body landmarks, and unnecessary intermediate image-analysis data will not be stored in the persistent backend database.
+
+Anonymous analysis results and authenticated results for which Save is disabled will not be persistently stored as saved styling records.
+
+### External Services
+
+External services may support authentication, weather information, and other approved functionality.
+
+The system will restrict information shared with external services to the approved information necessary for the requested operation.
+
+### Architectural Rationale
+
+The selected architecture is intended to:
+
+- Reduce unnecessary transmission of sensitive image data.
+- Separate local analysis from backend data-management responsibilities.
+- Support modular development and testing.
+- Reduce backend image-processing resource requirements.
+- Support independent evaluation of analysis and recommendation components.
+- Reduce deployment and maintenance complexity compared with a microservice architecture.
+- Accommodate the project's limited funding and development timeline.
+
+On-device image analysis represents the team's current design direction and remains subject to feasibility evaluation.
+
+Any proposed transition to off-device image processing will require review and approval through the requirements change-management procedures established in the SRS.
 
 
 ## 2.2 High-Level Architecture Diagram
