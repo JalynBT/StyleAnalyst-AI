@@ -2047,7 +2047,12 @@ The architecture diagram will be maintained alongside the SDD and updated as arc
 
 ## Appendix B — Database Diagram
 
-[Insert entity-relationship diagram.]
+```mermaid
+erDiagram
+    ACCOUNT ||--o| PROFILE_SETTINGS : has
+    ACCOUNT ||--o{ SAVED_RECOMMENDATION : owns
+    SAVED_RECOMMENDATION ||--|{ SAVED_ADVICE_ITEM : contains
+```
 
 ## Appendix C — UI Wireframes
 
