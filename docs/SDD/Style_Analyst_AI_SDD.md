@@ -783,8 +783,6 @@ The Welcome Screen will introduce the application and allow users to select how 
 
 The user will be able to access the application's core analysis features through either anonymous or account access.
 
-<img src="../../UI_Wireframes/6.1.1 - Welcome.png" alt="Welcome Screen" width="300" />
-
 ### 6.1.2 Profile and Preferences Screen
 
 This screen will collect the information needed to personalize the user's analysis and recommendations.
@@ -796,8 +794,6 @@ This screen will collect the information needed to personalize the user's analys
 - Option to review and update previously entered information.
 
 For anonymous users, profile information and preferences will only be retained temporarily during the active session. For account users, permitted profile information and preferences may be saved for future sessions.
-
-<img src="../../UI_Wireframes/6.1.2 - Profile and preferences.png" alt="Profile and preferences" width="300" />
 
 ### 6.1.3 Image Upload and Review Screen
 
@@ -813,8 +809,6 @@ This screen will allow users to provide the images needed for their style analys
 
 Images will be processed on the user's device. Original photographs and temporary image-analysis data will not be intentionally saved as persistent application data.
 
-<img src="../../UI_Wireframes/6.1.3 - Photo upload and review.png" alt="Photo upload and review" width="300" />
-
 ### 6.1.4 Analysis Progress Screen
 
 This screen will appear while the application processes the user's submitted information and photographs.
@@ -824,8 +818,6 @@ This screen will appear while the application processes the user's submitted inf
 - Explanation that image analysis is performed on the device.
 - Notification when analysis is completed.
 - Appropriate error messages and options to retry when analysis cannot be completed.
-
-<img src="../../UI_Wireframes/6.1.4 - Analysis progress.png" alt="Analysis progress" width="300" />
 
 ### 6.1.5 My Style and Results Screen
 
@@ -843,8 +835,6 @@ For account users, the finalized styling attributes and analysis results will be
 
 For anonymous users, results will only be available during the active session. They will not be saved persistently and will be discarded when the session ends.
 
-<img src="../../UI_Wireframes/6.1.5 - My style and results.png" alt="My style and results" width="300" />
-
 ### 6.1.6 Recommendations Screen
 
 This screen will present styling recommendations generated using the user's finalized style attributes.
@@ -859,8 +849,6 @@ Recommendations will be available to both anonymous and account users during the
 
 Additional recommendation categories, such as detailed makeup, hairstyle, and clothing recommendations, may be added as later development tiers are implemented.
 
-<img src="../../UI_Wireframes/6.1.6 - Recommendations.png" alt="Recommendations" width="300" />
-
 ### 6.1.7 Profile, Settings, and Privacy Screen
 
 This screen will allow account users to manage their profile and saved styling information. It will also provide privacy information to all users.
@@ -874,8 +862,6 @@ This screen will allow account users to manage their profile and saved styling i
 - Option to sign out for account users.
 
 Anonymous users will have access to relevant privacy information but will not have saved analysis data or a persistent profile to manage.
-
-<img src="../../UI_Wireframes/6.1.7 - Profile, settings and privacy.png" alt="Profile, settings and privacy" width="300" />
 
 ### 6.1.8 Home Screen
 
@@ -896,8 +882,6 @@ The primary navigation will include:
 
 The available features will depend on the user's access type. Account users can revisit saved analysis results, while anonymous users can only access results during their active session.
 
-<img src="../../UI_Wireframes/6.1.8 - Home.png" alt="Home" width="300" />
-
 ### 6.1.9 Analysis Retry State Screen
 
 The Analysis Retry State Page will be displayed when the application cannot successfully complete an image analysis. It will inform users that an issue occurred and allow them to correct the problem or attempt the analysis again.
@@ -912,36 +896,404 @@ The Analysis Retry State Page will be displayed when the application cannot succ
 
 The application will not display incomplete or unsuccessful analysis results as finalized recommendations. Temporary image-analysis data will be discarded when no longer needed, including when the user abandons or restarts the analysis.
 
-<img src="../../UI_Wireframes/6.1.9 - Analysis retry state.png" alt="Analysis retry state" width="300" />
-
 These screens represent the proposed MVP interface. Additional screens and navigation options may be introduced as enhanced personalization and advanced styling features are developed.
 
 ## 6.2 Backend API Design
 
-*List the endpoints the application expects to use if a backend API is implemented.*
+The backend API will provide a communication interface between the Flutter mobile application and the proposed FastAPI backend.
 
-| Endpoint | Method | Purpose |
+The API will follow a REST-based architecture and primarily use JSON for exchanging structured information.
+
+Under the current processing architecture, original photographs, raw landmark coordinates, and prohibited intermediate image-analysis data will not be transmitted to the backend.
+
+Image validation, preprocessing, feature extraction, and image-based analysis will occur locally on the mobile device.
+
+### 6.2.1 Proposed API Endpoints
+
+The following endpoints represent the proposed backend interface. Endpoint names and request structures may be refined during implementation.
+
+| Endpoint | Method | Access | Purpose |
+|---|---|---|---|
+| `/api/v1/health` | GET | Public | Check backend availability. |
+| `/api/v1/sessions/anonymous` | POST | Public | Establish a temporary anonymous session when backend functionality is needed. |
+| `/api/v1/sessions/anonymous` | DELETE | Anonymous | Terminate the current anonymous session and initiate applicable cleanup. |
+| `/api/v1/profile` | GET | Authenticated | Retrieve the user's profile and preferences. |
+| `/api/v1/profile` | PUT | Authenticated | Update the user's profile and preferences. |
+| `/api/v1/analyses` | POST | Authenticated | Save approved finalized analysis results following an affirmative Save selection. |
+| `/api/v1/analyses` | GET | Authenticated | Retrieve the user's saved analysis results. |
+| `/api/v1/analyses/{analysis_id}` | GET | Authenticated | Retrieve a specific saved analysis. |
+| `/api/v1/analyses/{analysis_id}` | DELETE | Authenticated | Delete a specific saved analysis. |
+| `/api/v1/recommendations` | POST | Anonymous or Authenticated | Generate recommendations using approved styling attributes if backend recommendation generation is selected. |
+| `/api/v1/recommendations` | GET | Authenticated | Retrieve authorized saved recommendations. |
+| `/api/v1/recommendations/{recommendation_id}` | DELETE | Authenticated | Delete a specific saved recommendation. |
+| `/api/v1/account` | DELETE | Authenticated | Request deletion of the user's account and associated personal information. |
+| `/api/v1/weather` | GET | Anonymous or Authenticated | Retrieve weather information for supported contextual recommendations. |
+
+Weather integration and advanced recommendation history will be implemented according to their assigned development tiers in the SRS.
+
+Account registration, sign-in, password recovery, and session refresh may be handled through the selected authentication provider rather than through custom backend endpoints.
+
+### 6.2.2 Request and Response Design
+
+Requests and responses will use structured JSON data where applicable.
+
+Backend requests may contain:
+
+- Approved derived styling attributes.
+- User preferences.
+- Authorized profile information.
+- Relevant user-provided measurements.
+- Recommendation categories.
+- Applicable occasion and weather context.
+- Explicit Save selections.
+- Authorized record identifiers.
+
+Backend requests shall not contain:
+
+- Original facial or full-body photographs.
+- Raw facial or body landmark coordinates.
+- Temporary image crops.
+- Prohibited intermediate image-analysis data.
+- Unnecessary sensitive personal information.
+
+Authentication credentials and session tokens will be transmitted using the appropriate authentication mechanism rather than being included in recommendation request bodies.
+
+#### Example Recommendation Request
+
+The following example represents a possible request for clothing recommendations generated through the backend.
+
+{
+    "recommendation_category": "clothing",
+    "style_attributes": {
+        "color_season": "Soft Summer",
+        "body_shape": "Rectangle"
+    },
+    "preferences": {
+        "preferred_styles": ["casual", "minimalist"],
+        "preferred_colors": ["blue", "gray"]
+    }
+}
+
+#### Example Recommendation Response
+
+{
+    "status": "success",
+    "recommendations": [
+        {
+            "category": "clothing",
+            "suggestion": "Muted blue clothing with a relaxed fit.",
+            "explanation": "The suggested color aligns with the estimated seasonal palette and stated style preferences."
+        }
+    ],
+    "limitations": []
+}
+
+These examples represent proposed data structures. Final field names, supported values, validation rules, and required fields will be established during implementation.
+
+### 6.2.3 Authentication and Authorization
+
+Protected backend operations will require a valid authenticated session.
+
+The mobile application will include the appropriate access token when communicating with protected endpoints.
+
+The backend will:
+
+- Validate authentication tokens and session credentials.
+- Determine account identity from the verified session.
+- Verify ownership of requested records.
+- Reject unauthorized operations.
+- Restrict anonymous sessions to permitted functionality.
+- Validate authorization before saving or deleting information.
+
+The backend will not rely solely on restrictions implemented within the mobile application.
+
+Anonymous sessions will not be authorized to create persistent saved analysis or recommendation records.
+
+### 6.2.4 Data Validation and Security
+
+The backend will validate incoming requests before processing them.
+
+Validation will include:
+
+- Required fields and supported data types.
+- Permitted field values and data ranges.
+- Authorized recommendation categories.
+- Maximum request sizes.
+- Authentication and authorization requirements.
+- Ownership of requested records.
+- Eligibility of information for persistent storage.
+
+Requests containing prohibited or unexpected information will be rejected.
+
+Sensitive communication will use HTTPS/TLS. Confidential credentials and privileged service keys will remain protected within approved backend environments.
+
+Rate limiting and request-size restrictions will be evaluated to reduce resource exhaustion and unauthorized service usage.
+
+### 6.2.5 API Error Handling
+
+The backend will return appropriate HTTP status codes and structured error information.
+
+| HTTP Status Code | Meaning | Expected Application Behavior |
 |---|---|---|
-| `/users` | POST | Create a user account |
-| `/profile` | GET | Retrieve the current user’s profile |
-| `/profile` | PUT | Update profile information |
-| `/analysis/color` | POST | Request color analysis |
-| `/analysis/body` | POST | Request body analysis |
-| `/recommendations` | POST | Generate recommendations |
-| `/recommendations` | GET | Retrieve previous recommendations |
-| `/images/{id}` | DELETE | Delete an image, if stored |
+| 200 | OK | Display the requested information or successful operation. |
+| 201 | Created | Confirm successful record creation. |
+| 202 | Accepted | Indicate that an asynchronous operation has been accepted for processing. |
+| 204 | No Content | Confirm successful completion without a response body. |
+| 400 | Bad Request | Inform the user that the request contains invalid information. |
+| 401 | Unauthorized | Request authentication or session renewal. |
+| 403 | Forbidden | Deny access to the requested functionality or information. |
+| 404 | Not Found | Explain that the requested resource is unavailable. |
+| 413 | Content Too Large | Reject requests exceeding approved size limits. |
+| 422 | Unprocessable Content | Provide appropriate input-validation feedback. |
+| 429 | Too Many Requests | Inform the user that the request limit has been reached. |
+| 500 | Internal Server Error | Display a general error without exposing implementation details. |
+| 503 | Service Unavailable | Communicate temporary service unavailability. |
 
-*These are proposed examples. Finalize endpoint names, request/response formats, authentication, and error codes during implementation.*
+Error responses will not expose authentication secrets, private user information, database details, or sensitive implementation information.
+
+Detailed error-handling behavior is described in Section 9.
+
+### 6.2.6 API Documentation and Versioning
+
+The backend API will use versioned endpoint paths to support controlled interface changes.
+
+FastAPI's OpenAPI documentation capabilities may be used to maintain endpoint specifications, supported parameters, request and response schemas, authentication requirements, and error responses.
+
+API documentation will be maintained alongside the backend implementation.
+
+Changes to API interfaces will be reviewed for compatibility with the Flutter application, security requirements, database design, and associated verification procedures.
+
+### Related SRS Requirements
+
+FR-01, FR-02, FR-29, FR-33, FR-34, FR-35, FR-46, FR-47, FR-48, FR-49, FR-50, NFR-02, NFR-03, NFR-09, NFR-18, NFR-29, NFR-31, NFR-32.
 
 ## 6.3 External API Interfaces
 
-For each external service, document:
-- Service name and purpose.
-- Request parameters.
-- Response fields used.
-- Authentication requirements, if applicable.
-- Rate limits and costs.
-- Timeout and failure behavior.
+Personalized Style AI may communicate with approved external services to support authentication, weather-aware recommendations, and other authorized functionality.
+
+External integrations will be evaluated based on functionality, compatibility, security, privacy, reliability, licensing requirements, usage limitations, and available project funding.
+
+### 6.3.1 External Service Overview
+
+| Service | Purpose | Integration Location | Development Scope | Status |
+|---|---|---|---|---|
+| Supabase Auth | Account registration, authentication, and session management. | Flutter application and backend | MVP | Proposed |
+| Open-Meteo Forecast API | Weather information for contextual styling recommendations. | Backend | Tier 3 | Proposed |
+| Open-Meteo Geocoding API | Convert user-entered locations into geographic coordinates. | Backend | Tier 3 | Proposed |
+| External AI Services | Potential enhancement of recommendation functionality. | Backend, if approved | Future enhancement | Not currently required |
+
+External services will not be responsible for processing original user photographs under the current architecture.
+
+### 6.3.2 Supabase Auth Integration
+
+**Proposed Service:** Supabase Auth
+
+**Purpose:** Provide account registration, authentication, session management, and account-related authentication functionality.
+
+**Documentation:** https://supabase.com/docs/guides/auth
+
+**Flutter Integration:** https://supabase.com/docs/reference/dart/
+
+The Flutter application may use the Supabase Flutter SDK to communicate with the authentication service.
+
+#### Supported Operations
+
+- Account registration.
+- User sign-in.
+- User sign-out.
+- Session management and renewal.
+- Password recovery.
+- Applicable account verification.
+- Authorized authentication-account deletion.
+
+#### Information Transmitted
+
+| Information | Purpose |
+|---|---|
+| Email Address | Account identification and applicable verification. |
+| Password or Supported Authentication Credential | User authentication. |
+| Access Token | Authorization of protected requests. |
+| Refresh Token | Renewal of authenticated sessions. |
+| Account Identifier | Association of authorized application records with the authenticated user. |
+
+Only information necessary for the applicable authentication operation will be transmitted.
+
+Original photographs, analysis results, body measurements, and styling attributes will not be included in authentication requests.
+
+#### Authentication Workflow
+
+1. The user selects account registration or sign-in through the Flutter application.
+2. The application communicates with Supabase Auth.
+3. The authentication service validates the submitted authentication information.
+4. Following successful authentication, the application receives the applicable session information.
+5. The mobile application protects authentication tokens using an approved secure-storage mechanism.
+6. The application includes the access token when requesting protected backend functionality.
+7. The backend verifies the token and determines the authenticated account identity.
+8. The backend performs the appropriate authorization checks before accessing protected application information.
+
+Privileged account-management operations, including authentication-account deletion, will be performed through authorized backend operations.
+
+#### Failure Handling
+
+If the authentication service is unavailable or authentication fails, the application will:
+
+- Display an appropriate error message.
+- Prevent unauthorized access to protected information.
+- Allow the user to retry authentication where appropriate.
+- Preserve unrelated anonymous functionality where available.
+
+#### Usage and Cost Considerations
+
+The team will evaluate the available Supabase service plans, authentication limits, supported security features, and applicable costs before finalizing the integration.
+
+### 6.3.3 Open-Meteo Weather Integration
+
+**Proposed Service:** Open-Meteo Forecast API
+
+**Purpose:** Retrieve weather information for weather-aware outfit and styling recommendations.
+
+**Documentation:** https://open-meteo.com/en/docs
+
+**Proposed Endpoint:**
+
+https://api.open-meteo.com/v1/forecast
+
+**Request Method:** GET
+
+The weather integration module will retrieve forecast information when a user requests a supported weather-aware recommendation.
+
+#### Proposed Request Parameters
+
+| Parameter | Description |
+|---|---|
+| `latitude` | Latitude of the selected weather location. |
+| `longitude` | Longitude of the selected weather location. |
+| `hourly` | Requested hourly forecast variables. |
+| `timezone` | Time zone used to interpret forecast times. |
+| `forecast_days` | Number of forecast days requested. |
+| `temperature_unit` | Preferred temperature measurement unit. |
+
+The application will select the relevant forecast time based on the user's requested date and time.
+
+#### Proposed Weather Variables
+
+| Response Field | Purpose |
+|---|---|
+| `temperature_2m` | Determine appropriate clothing for expected temperatures. |
+| `apparent_temperature` | Consider how warm or cold conditions may feel. |
+| `precipitation_probability` | Consider the likelihood of precipitation. |
+| `precipitation` | Consider expected precipitation amounts. |
+| `wind_speed_10m` | Consider wind conditions when recommending clothing. |
+| `relative_humidity_2m` | Consider humidity when generating relevant recommendations. |
+| `weather_code` | Identify general weather conditions. |
+| `time` | Associate weather information with the requested forecast time. |
+
+Only the weather variables relevant to supported styling functionality will be requested.
+
+#### Weather Integration Workflow
+
+1. The user provides or selects a location and applicable date and time.
+2. The weather integration module obtains the geographic coordinates of the selected location.
+3. The backend submits a forecast request to Open-Meteo.
+4. The returned weather information is validated and normalized.
+5. Relevant weather conditions are selected for the requested time.
+6. Weather information is provided to the recommendation component.
+7. The application displays styling recommendations that account for available weather conditions.
+
+The weather service will not receive original photographs, styling attributes, account identifiers, or other unnecessary personal information.
+
+#### Failure Handling
+
+If weather information is unavailable, the application will:
+
+- Inform the user that weather information could not be retrieved.
+- Avoid presenting unavailable weather information as known.
+- Continue generating recommendations using other available information where practical.
+- Allow the user to retry the request.
+
+Requests outside the supported forecast range will be handled by explaining that forecast information is not yet available.
+
+#### Usage and Cost Considerations
+
+Open-Meteo provides a free API option for eligible noncommercial use, subject to its applicable usage limits and terms.
+
+The team will review rate limits, licensing conditions, attribution requirements, and applicable costs before implementing the integration.
+
+Weather integration will not be required for MVP completion.
+
+### 6.3.4 Location Resolution
+
+**Proposed Service:** Open-Meteo Geocoding API
+
+**Purpose:** Convert user-entered location names into geographic coordinates for weather requests.
+
+**Documentation:** https://open-meteo.com/en/docs/geocoding-api
+
+**Proposed Endpoint:**
+
+https://geocoding-api.open-meteo.com/v1/search
+
+**Request Method:** GET
+
+| Parameter | Description |
+|---|---|
+| `name` | User-entered location name. |
+| `count` | Maximum number of location matches requested. |
+| `language` | Preferred language for location results. |
+| `format` | Requested response format. |
+
+The application will use relevant returned information, including location names, geographic coordinates, administrative regions, and time zones.
+
+If multiple locations match the user's input, the application will allow the user to select the intended location.
+
+Precise device location will not be required when a manually entered location is sufficient.
+
+Location information will only be transmitted when necessary for authorized weather-related functionality.
+
+### 6.3.5 External AI and Computer Vision Services
+
+External AI services are not required for the current MVP.
+
+The application currently intends to perform image-based analysis locally using compatible computer vision libraries and on-device inference technologies.
+
+MediaPipe and other on-device analysis technologies will be treated as software dependencies rather than remote image-analysis APIs.
+
+If an external recommendation service is considered in the future, the team will document:
+
+- The purpose of the integration.
+- Information transmitted to the service.
+- Authentication and request requirements.
+- Expected responses.
+- Data collection and retention practices.
+- Security and privacy implications.
+- Usage limitations and costs.
+- Failure-handling behavior.
+
+Any external recommendation integration will be restricted to approved derived styling attributes and necessary contextual information.
+
+Original photographs, raw landmarks, and prohibited intermediate analysis data will remain on-device unless an alternative architecture is formally approved.
+
+### 6.3.6 External Service Security and Reliability
+
+External service integrations will follow the security and privacy design established in Section 8.
+
+The application will:
+
+- Use HTTPS/TLS for external communication.
+- Protect confidential credentials and privileged service keys.
+- Limit transmitted information to necessary and authorized fields.
+- Validate external service responses.
+- Establish appropriate request timeouts.
+- Handle rate limits and service failures.
+- Avoid unnecessary repeated requests.
+- Review third-party privacy and data-retention practices.
+- Evaluate dependency and API changes before deployment.
+
+External service configuration, usage limitations, and integration behavior will be documented and maintained throughout development.
+
+### Related SRS Requirements
+
+FR-33, FR-34, FR-35, FR-47, FR-48, FR-50, NFR-01, NFR-02, NFR-09, NFR-18, NFR-21, NFR-29, NFR-32.
 
 ---
 
